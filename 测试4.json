@@ -47,13 +47,13 @@
       "playerType": 1
     },
     {
-      "key": "Dubk",
-      "name": "🍎小苹果线路二",
+      "key": "NCat",
+      "name": "🍎网飞猫",
       "type": 3,
-      "api": "csp_Dubk",
+      "api": "csp_NCat",
       "searchable": 1,
       "filterable": 1,
-      "jar": "http://118.89.172.248:8025/jar/tan.php",
+      "jar": "https://raw.githubusercontent.com/wsc7758/suoye/main/jar/ncat.jar",
       "timeout": 8,
       "changeable": 1,
       "playerType": 1
