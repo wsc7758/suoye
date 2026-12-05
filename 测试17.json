@@ -27,7 +27,7 @@
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1,
-      "jar": "https://fastly.jsdelivr.net/gh/wsc7758/suoye@main/jar/gaoqingdianbo_v2.json",
+      "jar": "https://fastly.jsdelivr.net/gh/wsc7758/suoye@main/jar/gaoqingdianbo_v3.json",
       "timeout": 10,
       "changeable": 1,
       "playerType": 1
