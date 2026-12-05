@@ -53,8 +53,8 @@
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1,
-      "jar": "https://fastly.jsdelivr.net/gh/wsc7758/suoye@main/jar/jisuzhuiju_v1.json",
-      "timeout": 10,
+      "jar": "https://cdn.jsdelivr.net/gh/wsc7758/suoye@main/jar/jisuzhuiju_v1.json",
+      "timeout": 8,
       "changeable": 1,
       "playerType": 1
     },
