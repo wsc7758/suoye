@@ -20,66 +20,86 @@
       "changeable": 0
     },
     {
-      "key": "HqVod",
-      "name": "🎬高清点播",
+      "key": "AppDramaPingguo",
+      "name": "🍎小苹果线路一",
       "type": 3,
-      "api": "csp_HqVod",
+      "api": "csp_AppDrama",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1,
-      "jar": "https://fastly.jsdelivr.net/gh/wsc7758/suoye@main/jar/gaoqingdianbo_v3.json",
-      "timeout": 10,
-      "changeable": 1,
-      "playerType": 1
-    },
-    {
-      "key": "AiDianYing",
-      "name": "🍎爱电影",
-      "type": 3,
-      "api": "csp_AiDianYing",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1,
-      "jar": "https://cdn.jsdelivr.net/gh/wsc7758/suoye@main/jar/idianying_v1.json",
+      "ext": {
+        "appName": "小苹果",
+        "commonKey": "ed5fdsgucxumegqa",
+        "publicKey": "MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQCduNEnfxGaLuQRk5ABzXHhPV43zi00sCHjLo8BYc+Wi6xXm2b4v0i28Sq4WlNCKhseft9fz8kO/qLr6/022o1RcuOU7e4GFL3U9WnNODwRBYSYWd+K8nqpI/tAUDmZEBGRWqjrc7x6aMl3A+xpnWkLbPCLsuhbuuUE3tv09oeOpwIDAQAB",
+        "dataKey": "S0VNDTJHOFHHCNMRAW5IV2TOS2PBPQ==",
+        "dataIv": "OC1A06E197EF10CF3F6058CA7A803B5E",
+        "pkg": "com.juechufsh.android.xpg1",
+        "host": "",
+        "site": "https://xpgandroid03-1372779881.cos.ap-beijing.myqcloud.com/app_xpg_android.txt",
+        "version": "1.0.0.3",
+        "decrypt": "1",
+        "danmu": "True",
+        "danmu_api": "https://dm.211.li/nonay"
+      },
+      "jar": "http://118.89.172.248:8025/jar/tan.php",
       "timeout": 8,
       "changeable": 1,
       "playerType": 1
     },
     {
-      "key": "JiSuZhuiJu",
+      "key": "Dubk",
+      "name": "🍎小苹果线路二",
+      "type": 3,
+      "api": "csp_Dubk",
+      "searchable": 1,
+      "filterable": 1,
+      "jar": "http://118.89.172.248:8025/jar/tan.php",
+      "timeout": 8,
+      "changeable": 1,
+      "playerType": 1
+    },
+    {
+      "key": "AppRJ",
       "name": "🍎小苹果线路三",
       "type": 3,
-      "api": "csp_JiSuZhuiJu",
+      "api": "csp_AppRJ",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1,
-      "jar": "https://cdn.jsdelivr.net/gh/wsc7758/suoye@main/jar/jisuzhuiju_v1.json",
+      "ext": {
+        "url": "http://v.rbotv.cn",
+        "block": "[\r\n  \"线路二(点击切换)\",\r\n  \"CO4K\"\r\n]"
+      },
+      "jar": "http://118.89.172.248:8025/jar/tan.php",
       "timeout": 8,
       "changeable": 1,
       "playerType": 1
     },
     {
-      "key": "DuoDuoVideo",
+      "key": "YunDuo",
       "name": "🍎小苹果线路四",
       "type": 3,
-      "api": "csp_DuoDuoVideo",
+      "api": "csp_YunDuo",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1,
-      "jar": "https://cdn.jsdelivr.net/gh/wsc7758/suoye@main/jar/duoduo_v3.json",
+      "ext": {
+        "host": "https://323433ssdfd.top",
+        "block": "[\r\n  \"PO蓝光\",\r\n  \"CO4K\",\r\n  \"ZJ4k\",\r\n  \"NB蓝光\"\r\n]"
+      },
+      "jar": "http://118.89.172.248:8025/jar/tan.php",
       "timeout": 8,
       "changeable": 1,
       "playerType": 1
     },
     {
-      "key": "AiMeiJu",
+      "key": "Gz360",
       "name": "🍎小苹果线路五",
       "type": 3,
-      "api": "csp_AiMeiJu",
+      "api": "csp_Gz360",
       "searchable": 1,
-      "quickSearch": 1,
       "filterable": 1,
-      "jar": "https://cdn.jsdelivr.net/gh/wsc7758/suoye@main/jar/amj80_v1.json",
+      "jar": "http://118.89.172.248:8025/jar/tan.php",
       "timeout": 8,
       "changeable": 1,
       "playerType": 1
@@ -97,15 +117,14 @@
       "playerType": 1
     },
     {
-      "key": "DyXia",
+      "key": "AppV7_Dsx",
       "name": "🍎小苹果线路七",
       "type": 3,
-      "api": "csp_DyXia",
+      "api": "csp_DaShiXiong",
       "searchable": 1,
+      "quickSearch": 1,
       "filterable": 1,
-      "ext": {
-        "blockedFroms": "[\r\n  \"4K\"\r\n]"
-      },
+      "ext": "",
       "jar": "http://118.89.172.248:8025/jar/tan.php",
       "timeout": 8,
       "changeable": 1,
@@ -136,14 +155,15 @@
       "playerType": 1
     },
     {
-      "key": "AppV7_Dsx",
-      "name": "共享师兄",
+      "key": "DyXia",
+      "name": "共享影侠",
       "type": 3,
-      "api": "csp_DaShiXiong",
+      "api": "csp_DyXia",
       "searchable": 1,
-      "quickSearch": 1,
       "filterable": 1,
-      "ext": "",
+      "ext": {
+        "blockedFroms": "[\r\n  \"4K\"\r\n]"
+      },
       "jar": "http://118.89.172.248:8025/jar/tan.php",
       "timeout": 8,
       "changeable": 1,
@@ -175,34 +195,6 @@
       "jar": "http://118.89.172.248:8025/jar/tan.php",
       "timeout": 8,
       "changeable": 1,
-      "playerType": 1
-    },
-    {
-      "key": "厂长",
-      "name": "共享厂长",
-      "type": 3,
-      "api": "csp_NewCzGuard",
-      "timeout": 8,
-      "playerType": 1,
-      "searchable": 1,
-      "quickSearch": 1,
-      "changeable": 1,
-      "jar": "https://xiuxiu-pro-new.meitudata.com/posters/58e1fe36b5683e725729d0addfb5a9e3.jpg"
-    },
-    {
-      "key": "立播",
-      "name": "共享立播",
-      "type": 3,
-      "api": "csp_LibvioGuard",
-      "timeout": 8,
-      "searchable": 1,
-      "quickSearch": 1,
-      "changeable": 1,
-      "ext": {
-        "Cloud-drive": "tvfan/Cloud-drive.txt",
-        "siteUrl": "https://www.libvio.pw/"
-      },
-      "jar": "https://xiuxiu-pro-new.meitudata.com/posters/58e1fe36b5683e725729d0addfb5a9e3.jpg",
       "playerType": 1
     },
     {
@@ -256,18 +248,6 @@
       "quickSearch": 1,
       "changeable": 1,
       "jar": "https://xiuxiu-pro-new.meitudata.com/posters/58e1fe36b5683e725729d0addfb5a9e3.jpg"
-    },
-    {
-      "key": "剧迷",
-      "name": "共享橘猫",
-      "type": 3,
-      "api": "csp_JumiTvGuard",
-      "timeout": 8,
-      "searchable": 1,
-      "quickSearch": 1,
-      "changeable": 1,
-      "jar": "https://xiuxiu-pro-new.meitudata.com/posters/58e1fe36b5683e725729d0addfb5a9e3.jpg",
-      "playerType": 1
     },
     {
       "key": "奥特",
