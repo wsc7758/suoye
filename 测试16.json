@@ -59,18 +59,14 @@
       "playerType": 1
     },
     {
-      "key": "YunDuo",
+      "key": "DuoDuoVideo",
       "name": "🍎小苹果线路四",
       "type": 3,
-      "api": "csp_YunDuo",
+      "api": "csp_DuoDuoVideo",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1,
-      "ext": {
-        "host": "https://323433ssdfd.top",
-        "block": "[\r\n  \"PO蓝光\",\r\n  \"CO4K\",\r\n  \"ZJ4k\",\r\n  \"NB蓝光\"\r\n]"
-      },
-      "jar": "http://118.89.172.248:8025/jar/tan.php",
+      "jar": "https://cdn.jsdelivr.net/gh/wsc7758/suoye@main/jar/duoduo_v1.json",
       "timeout": 8,
       "changeable": 1,
       "playerType": 1
