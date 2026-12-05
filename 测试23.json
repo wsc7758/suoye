@@ -94,20 +94,7 @@
       "jar": "http://118.89.172.248:8025/jar/tan.php",
       "timeout": 8,
       "changeable": 1,
-      "playerType": 1,
-      "ext": {
-        "block": [
-          "优酷",
-          "爱奇艺",
-          "腾讯视频",
-          "芒果TV",
-          "哔哩哔哩",
-          "bilibili",
-          "腾讯",
-          "乐视",
-          "搜狐"
-        ]
-      }
+      "playerType": 1
     },
     {
       "key": "DyXia",
@@ -141,18 +128,7 @@
         "pkg": "com.asjdhjhd.mgd.p3",
         "site": "https://1848463092.cdn.123clouddisk.com/1848463092/cct/az.txt",
         "version": "3.0.7.0",
-        "decrypt": "1",
-        "block": [
-          "优酷",
-          "爱奇艺",
-          "腾讯视频",
-          "芒果TV",
-          "哔哩哔哩",
-          "bilibili",
-          "腾讯",
-          "乐视",
-          "搜狐"
-        ]
+        "decrypt": "1"
       },
       "jar": "http://118.89.172.248:8025/jar/tan.php",
       "timeout": 8,
@@ -184,20 +160,7 @@
       "jar": "http://118.89.172.248:8025/jar/tan.php",
       "timeout": 8,
       "changeable": 1,
-      "playerType": 1,
-      "ext": {
-        "block": [
-          "优酷",
-          "爱奇艺",
-          "腾讯视频",
-          "芒果TV",
-          "哔哩哔哩",
-          "bilibili",
-          "腾讯",
-          "乐视",
-          "搜狐"
-        ]
-      }
+      "playerType": 1
     },
     {
       "key": "Jianpian",
@@ -207,18 +170,7 @@
       "searchable": 1,
       "quickSearch": 1,
       "ext": {
-        "site": "https://api.ztcgi.com",
-        "block": [
-          "优酷",
-          "爱奇艺",
-          "腾讯视频",
-          "芒果TV",
-          "哔哩哔哩",
-          "bilibili",
-          "腾讯",
-          "乐视",
-          "搜狐"
-        ]
+        "site": "https://api.ztcgi.com"
       },
       "jar": "http://118.89.172.248:8025/jar/tan.php",
       "timeout": 8,
@@ -235,20 +187,7 @@
       "searchable": 1,
       "quickSearch": 1,
       "changeable": 1,
-      "jar": "https://xiuxiu-pro-new.meitudata.com/posters/58e1fe36b5683e725729d0addfb5a9e3.jpg",
-      "ext": {
-        "block": [
-          "优酷",
-          "爱奇艺",
-          "腾讯视频",
-          "芒果TV",
-          "哔哩哔哩",
-          "bilibili",
-          "腾讯",
-          "乐视",
-          "搜狐"
-        ]
-      }
+      "jar": "https://xiuxiu-pro-new.meitudata.com/posters/58e1fe36b5683e725729d0addfb5a9e3.jpg"
     },
     {
       "key": "立播",
@@ -261,18 +200,7 @@
       "changeable": 1,
       "ext": {
         "Cloud-drive": "tvfan/Cloud-drive.txt",
-        "siteUrl": "https://www.libvio.pw/",
-        "block": [
-          "优酷",
-          "爱奇艺",
-          "腾讯视频",
-          "芒果TV",
-          "哔哩哔哩",
-          "bilibili",
-          "腾讯",
-          "乐视",
-          "搜狐"
-        ]
+        "siteUrl": "https://www.libvio.pw/"
       },
       "jar": "https://xiuxiu-pro-new.meitudata.com/posters/58e1fe36b5683e725729d0addfb5a9e3.jpg",
       "playerType": 1
@@ -287,20 +215,7 @@
       "quickSearch": 1,
       "changeable": 1,
       "jar": "https://xiuxiu-pro-new.meitudata.com/posters/58e1fe36b5683e725729d0addfb5a9e3.jpg",
-      "playerType": 1,
-      "ext": {
-        "block": [
-          "优酷",
-          "爱奇艺",
-          "腾讯视频",
-          "芒果TV",
-          "哔哩哔哩",
-          "bilibili",
-          "腾讯",
-          "乐视",
-          "搜狐"
-        ]
-      }
+      "playerType": 1
     },
     {
       "key": "花生",
@@ -316,20 +231,7 @@
       "changeable": 1,
       "jar": "https://xiuxiu-pro-new.meitudata.com/posters/58e1fe36b5683e725729d0addfb5a9e3.jpg",
       "timeout": 8,
-      "playerType": 1,
-      "ext": {
-        "block": [
-          "优酷",
-          "爱奇艺",
-          "腾讯视频",
-          "芒果TV",
-          "哔哩哔哩",
-          "bilibili",
-          "腾讯",
-          "乐视",
-          "搜狐"
-        ]
-      }
+      "playerType": 1
     },
     {
       "key": "糯米",
@@ -341,20 +243,7 @@
       "quickSearch": 1,
       "changeable": 1,
       "jar": "https://xiuxiu-pro-new.meitudata.com/posters/58e1fe36b5683e725729d0addfb5a9e3.jpg",
-      "playerType": 1,
-      "ext": {
-        "block": [
-          "优酷",
-          "爱奇艺",
-          "腾讯视频",
-          "芒果TV",
-          "哔哩哔哩",
-          "bilibili",
-          "腾讯",
-          "乐视",
-          "搜狐"
-        ]
-      }
+      "playerType": 1
     },
     {
       "key": "文采",
@@ -366,20 +255,7 @@
       "searchable": 1,
       "quickSearch": 1,
       "changeable": 1,
-      "jar": "https://xiuxiu-pro-new.meitudata.com/posters/58e1fe36b5683e725729d0addfb5a9e3.jpg",
-      "ext": {
-        "block": [
-          "优酷",
-          "爱奇艺",
-          "腾讯视频",
-          "芒果TV",
-          "哔哩哔哩",
-          "bilibili",
-          "腾讯",
-          "乐视",
-          "搜狐"
-        ]
-      }
+      "jar": "https://xiuxiu-pro-new.meitudata.com/posters/58e1fe36b5683e725729d0addfb5a9e3.jpg"
     },
     {
       "key": "剧迷",
@@ -391,20 +267,7 @@
       "quickSearch": 1,
       "changeable": 1,
       "jar": "https://xiuxiu-pro-new.meitudata.com/posters/58e1fe36b5683e725729d0addfb5a9e3.jpg",
-      "playerType": 1,
-      "ext": {
-        "block": [
-          "优酷",
-          "爱奇艺",
-          "腾讯视频",
-          "芒果TV",
-          "哔哩哔哩",
-          "bilibili",
-          "腾讯",
-          "乐视",
-          "搜狐"
-        ]
-      }
+      "playerType": 1
     },
     {
       "key": "奥特",
@@ -416,20 +279,7 @@
       "quickSearch": 1,
       "changeable": 1,
       "jar": "https://xiuxiu-pro-new.meitudata.com/posters/58e1fe36b5683e725729d0addfb5a9e3.jpg",
-      "playerType": 1,
-      "ext": {
-        "block": [
-          "优酷",
-          "爱奇艺",
-          "腾讯视频",
-          "芒果TV",
-          "哔哩哔哩",
-          "bilibili",
-          "腾讯",
-          "乐视",
-          "搜狐"
-        ]
-      }
+      "playerType": 1
     },
     {
       "key": "liangzi",
@@ -440,18 +290,7 @@
         "api": "https://lzzyapi.com/api.php/provide/vod/",
         "autoSwitchLine": true,
         "probeTimeout": 3000,
-        "searchStrict": true,
-        "block": [
-          "优酷",
-          "爱奇艺",
-          "腾讯视频",
-          "芒果TV",
-          "哔哩哔哩",
-          "bilibili",
-          "腾讯",
-          "乐视",
-          "搜狐"
-        ]
+        "searchStrict": true
       },
       "searchable": 1,
       "quickSearch": 1,
@@ -500,18 +339,7 @@
         },
         "autoSwitchLine": true,
         "probeTimeout": 3000,
-        "searchStrict": true,
-        "block": [
-          "优酷",
-          "爱奇艺",
-          "腾讯视频",
-          "芒果TV",
-          "哔哩哔哩",
-          "bilibili",
-          "腾讯",
-          "乐视",
-          "搜狐"
-        ]
+        "searchStrict": true
       },
       "searchable": 1,
       "quickSearch": 1,
@@ -609,18 +437,7 @@
       "quickSearch": 0,
       "changeable": 0,
       "ext": {
-        "json": "https://nos.netease.com/ysf/89370c8ddf36b5e1beb4d71adb921bda.txt",
-        "block": [
-          "优酷",
-          "爱奇艺",
-          "腾讯视频",
-          "芒果TV",
-          "哔哩哔哩",
-          "bilibili",
-          "腾讯",
-          "乐视",
-          "搜狐"
-        ]
+        "json": "https://nos.netease.com/ysf/89370c8ddf36b5e1beb4d71adb921bda.txt"
       },
       "jar": "https://xiuxiu-pro-new.meitudata.com/posters/58e1fe36b5683e725729d0addfb5a9e3.jpg",
       "timeout": 10
@@ -638,18 +455,7 @@
       "quickSearch": 0,
       "changeable": 0,
       "ext": {
-        "json": "https://nos.netease.com/ysf/d7a21cf34ede56f5c686ecfba5fc7e3f.txt",
-        "block": [
-          "优酷",
-          "爱奇艺",
-          "腾讯视频",
-          "芒果TV",
-          "哔哩哔哩",
-          "bilibili",
-          "腾讯",
-          "乐视",
-          "搜狐"
-        ]
+        "json": "https://nos.netease.com/ysf/d7a21cf34ede56f5c686ecfba5fc7e3f.txt"
       },
       "jar": "https://xiuxiu-pro-new.meitudata.com/posters/58e1fe36b5683e725729d0addfb5a9e3.jpg",
       "timeout": 10
@@ -667,18 +473,7 @@
       "quickSearch": 0,
       "changeable": 0,
       "ext": {
-        "json": "https://nos.netease.com/ysf/8f55d520f8d70056695740ef151744a7.txt",
-        "block": [
-          "优酷",
-          "爱奇艺",
-          "腾讯视频",
-          "芒果TV",
-          "哔哩哔哩",
-          "bilibili",
-          "腾讯",
-          "乐视",
-          "搜狐"
-        ]
+        "json": "https://nos.netease.com/ysf/8f55d520f8d70056695740ef151744a7.txt"
       },
       "jar": "https://xiuxiu-pro-new.meitudata.com/posters/58e1fe36b5683e725729d0addfb5a9e3.jpg",
       "timeout": 10
@@ -696,18 +491,7 @@
       "quickSearch": 0,
       "changeable": 0,
       "ext": {
-        "json": "https://nos.netease.com/ysf/c66a4b5356141c49fd45ec51568017b4.txt",
-        "block": [
-          "优酷",
-          "爱奇艺",
-          "腾讯视频",
-          "芒果TV",
-          "哔哩哔哩",
-          "bilibili",
-          "腾讯",
-          "乐视",
-          "搜狐"
-        ]
+        "json": "https://nos.netease.com/ysf/c66a4b5356141c49fd45ec51568017b4.txt"
       },
       "jar": "https://xiuxiu-pro-new.meitudata.com/posters/58e1fe36b5683e725729d0addfb5a9e3.jpg",
       "timeout": 10
