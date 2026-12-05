@@ -47,7 +47,7 @@
     },
     {
       "key": "JiSuZhuiJu",
-      "name": "🍎小苹果线路三",
+      "name": "🍎极速追剧",
       "type": 3,
       "api": "csp_JiSuZhuiJu",
       "searchable": 1,
@@ -60,7 +60,7 @@
     },
     {
       "key": "DuoDuoVideo",
-      "name": "🍎小苹果线路四",
+      "name": "🍎多多",
       "type": 3,
       "api": "csp_DuoDuoVideo",
       "searchable": 1,
