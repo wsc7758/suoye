@@ -85,7 +85,12 @@
       "filterable": 1,
       "ext": {
         "host": "https://323433ssdfd.top",
-        "block": "[\r\n  \"PO蓝光\",\r\n  \"CO4K\",\r\n  \"ZJ4k\",\r\n  \"NB蓝光\"\r\n]"
+        "block": [
+          "PO蓝光",
+          "CO4K",
+          "ZJ4k",
+          "NB蓝光"
+        ]
       },
       "jar": "http://118.89.172.248:8025/jar/tan.php",
       "timeout": 8,
