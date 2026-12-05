@@ -275,6 +275,9 @@
         "api": "https://lzzyapi.com/api.php/provide/vod/",
         "autoSwitchLine": true,
         "probeTimeout": 3000,
+        "block": [
+          "liangzi"
+        ],
         "searchStrict": true
       },
       "searchable": 1,
@@ -324,6 +327,9 @@
         },
         "autoSwitchLine": true,
         "probeTimeout": 3000,
+        "block": [
+          "feifan"
+        ],
         "searchStrict": true
       },
       "searchable": 1,
