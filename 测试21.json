@@ -66,7 +66,7 @@
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1,
-      "jar": "https://cdn.jsdelivr.net/gh/wsc7758/suoye@main/jar/duoduo_v2.json",
+      "jar": "https://cdn.jsdelivr.net/gh/wsc7758/suoye@main/jar/duoduo_v3.json",
       "timeout": 8,
       "changeable": 1,
       "playerType": 1
