@@ -160,29 +160,14 @@
       "playerType": 1
     },
     {
-      "key": "DyXia",
-      "name": "共享影侠",
+      "key": "AiDianYing",
+      "name": "🍎爱电影",
       "type": 3,
-      "api": "csp_DyXia",
-      "searchable": 1,
-      "filterable": 1,
-      "ext": {
-        "blockedFroms": "[\r\n  \"4K\"\r\n]"
-      },
-      "jar": "http://118.89.172.248:8025/jar/tan.php",
-      "timeout": 8,
-      "changeable": 1,
-      "playerType": 1
-    },
-    {
-      "key": "Gulu",
-      "name": "共享咕噜",
-      "type": 3,
-      "api": "csp_Gulu",
+      "api": "csp_AiDianYing",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1,
-      "jar": "http://118.89.172.248:8025/jar/tan.php",
+      "jar": "https://cdn.jsdelivr.net/gh/wsc7758/suoye@main/jar/idianying_v1.json",
       "timeout": 8,
       "changeable": 1,
       "playerType": 1
@@ -231,18 +216,6 @@
       "playerType": 1
     },
     {
-      "key": "糯米",
-      "name": "共享糯米",
-      "type": 3,
-      "api": "csp_NmyswvGuard",
-      "timeout": 8,
-      "searchable": 1,
-      "quickSearch": 1,
-      "changeable": 1,
-      "jar": "https://xiuxiu-pro-new.meitudata.com/posters/58e1fe36b5683e725729d0addfb5a9e3.jpg",
-      "playerType": 1
-    },
-    {
       "key": "文采",
       "name": "共享文采",
       "type": 3,
@@ -253,18 +226,6 @@
       "quickSearch": 1,
       "changeable": 1,
       "jar": "https://xiuxiu-pro-new.meitudata.com/posters/58e1fe36b5683e725729d0addfb5a9e3.jpg"
-    },
-    {
-      "key": "奥特",
-      "name": "共享奥特",
-      "type": 3,
-      "api": "csp_AueteGuard",
-      "timeout": 8,
-      "searchable": 1,
-      "quickSearch": 1,
-      "changeable": 1,
-      "jar": "https://xiuxiu-pro-new.meitudata.com/posters/58e1fe36b5683e725729d0addfb5a9e3.jpg",
-      "playerType": 1
     },
     {
       "key": "liangzi",
