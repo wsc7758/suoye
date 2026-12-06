@@ -161,7 +161,7 @@
     },
     {
       "key": "AiDianYing",
-      "name": "🍎爱电影",
+      "name": "共享电影",
       "type": 3,
       "api": "csp_AiDianYing",
       "searchable": 1,
