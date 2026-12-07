@@ -330,11 +330,14 @@
       "key": "liangzi",
       "name": "共享量子",
       "type": 3,
-      "api": "https://fastly.jsdelivr.net/gh/wsc7758/suoye@main/lib/cms_spider_v4.js",
+      "api": "https://fastly.jsdelivr.net/gh/wsc7758/suoye@main/lib/cms_spider_v4_block.js",
       "ext": {
-        "api": "https://cj.lziapi.com/api.php/provide/vod/",
+        "api": "https://lzzyapi.com/api.php/provide/vod/",
         "autoSwitchLine": true,
         "probeTimeout": 3000,
+        "block": [
+          "liangzi"
+        ],
         "searchStrict": true
       },
       "searchable": 1,
@@ -376,14 +379,17 @@
       "key": "feifan",
       "name": "共享非凡",
       "type": 3,
-      "api": "https://fastly.jsdelivr.net/gh/wsc7758/suoye@main/lib/cms_spider_v4.js",
+      "api": "https://fastly.jsdelivr.net/gh/wsc7758/suoye@main/lib/cms_spider_v4_block.js",
       "ext": {
-        "api": "http://api.ffzyapi.com/api.php/provide/vod/at/xml/",
+        "api": "http://api.ffzyapi.com/api.php/provide/vod/?ac=list",
         "headers": {
           "Referer": "https://api.ffzyapi.com/"
         },
         "autoSwitchLine": true,
         "probeTimeout": 3000,
+        "block": [
+          "feifan"
+        ],
         "searchStrict": true
       },
       "searchable": 1,
