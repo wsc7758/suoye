@@ -332,7 +332,7 @@
       "type": 3,
       "api": "https://fastly.jsdelivr.net/gh/wsc7758/suoye@main/lib/cms_spider_v4.js",
       "ext": {
-        "api": "https://lzzyapi.com/api.php/provide/vod/",
+        "api": "https://cj.lziapi.com/api.php/provide/vod/",
         "autoSwitchLine": true,
         "probeTimeout": 3000,
         "searchStrict": true
@@ -378,7 +378,7 @@
       "type": 3,
       "api": "https://fastly.jsdelivr.net/gh/wsc7758/suoye@main/lib/cms_spider_v4.js",
       "ext": {
-        "api": "http://api.ffzyapi.com/api.php/provide/vod/?ac=list",
+        "api": "http://api.ffzyapi.com/api.php/provide/vod/at/xml/",
         "headers": {
           "Referer": "https://api.ffzyapi.com/"
         },
