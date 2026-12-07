@@ -4,7 +4,7 @@
   "headers": {
     "User-Agent": "Dalvik/2.1.0 (Linux; U; Android 11; TVBox_takagen99_20260227-1116-armeabi-generic-java)"
   },
-  "lives": [],
+  "lives": [https://gh-proxy.org/https://raw.githubusercontent.com/wsc7758/suoye/refs/heads/main/直播地址.txt],
   "sites": [
     {
       "key": "豆瓣",
