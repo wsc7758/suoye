@@ -231,14 +231,11 @@
       "key": "liangzi",
       "name": "共享量子",
       "type": 3,
-      "api": "https://fastly.jsdelivr.net/gh/wsc7758/suoye@main/lib/cms_spider_v4_block.js",
+      "api": "https://fastly.jsdelivr.net/gh/wsc7758/suoye@main/lib/cms_spider_v4_live.js",
       "ext": {
         "api": "https://lzzyapi.com/api.php/provide/vod/",
         "autoSwitchLine": true,
         "probeTimeout": 3000,
-        "block": [
-          "liangzi"
-        ],
         "searchStrict": true
       },
       "searchable": 1,
@@ -280,7 +277,7 @@
       "key": "feifan",
       "name": "共享非凡",
       "type": 3,
-      "api": "https://fastly.jsdelivr.net/gh/wsc7758/suoye@main/lib/cms_spider_v4_block.js",
+      "api": "https://fastly.jsdelivr.net/gh/wsc7758/suoye@main/lib/cms_spider_v4_live.js",
       "ext": {
         "api": "http://api.ffzyapi.com/api.php/provide/vod/?ac=list",
         "headers": {
@@ -288,9 +285,6 @@
         },
         "autoSwitchLine": true,
         "probeTimeout": 3000,
-        "block": [
-          "feifan"
-        ],
         "searchStrict": true
       },
       "searchable": 1,
@@ -534,11 +528,16 @@
         "vip.lz",
         "v.cdnlz",
         "hd.lz",
+        "lzcdn",
+        "lz-cdn",
         "ffzy",
         "vip.ffzy",
-        "hd.ffzy"
+        "hd.ffzy",
+        "feifei-play",
+        "feifei"
       ],
       "regex": [
+        "# ppvod-ad-injected[^\\n]*\\r?\\n#EXT-X-DISCONTINUITY\\r?\\n[\\s\\S]{0,3000}?#EXT-X-DISCONTINUITY\\r?\\n",
         "#EXT-X-DISCONTINUITY\\r?\\n?#EXTINF:6\\.666667,[\\s\\S]{0,2000}?#EXT-X-DISCONTINUITY",
         "#EXT-X-DISCONTINUITY\\r?\\n?#EXTINF:6\\.600000,[\\s\\S]{0,2000}?#EXT-X-DISCONTINUITY"
       ]
