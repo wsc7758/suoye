@@ -1,5 +1,5 @@
 {
-  "spider": "http://118.89.172.248:8025/jar/tan.php",
+  "spider": "http://118.89.172.248:8025/jar/tan2.php",
   "notice": "本接口仅用于个人测试，如有收费请勿相信！",
   "headers": {
     "User-Agent": "Dalvik/2.1.0 (Linux; U; Android 11; TVBox_takagen99_20260227-1116-armeabi-generic-java)"
@@ -41,7 +41,6 @@
         "danmu": "True",
         "danmu_api": "https://dm.211.li/nonay"
       },
-      "jar": "http://118.89.172.248:8025/jar/tan.php",
       "timeout": 8,
       "changeable": 1,
       "playerType": 1
@@ -53,7 +52,6 @@
       "api": "csp_Dubk",
       "searchable": 1,
       "filterable": 1,
-      "jar": "http://118.89.172.248:8025/jar/tan.php",
       "timeout": 8,
       "changeable": 1,
       "playerType": 1
@@ -70,7 +68,6 @@
         "url": "http://v.rbotv.cn",
         "block": "[\r\n  \"线路二(点击切换)\",\r\n  \"CO4K\"\r\n]"
       },
-      "jar": "http://118.89.172.248:8025/jar/tan.php",
       "timeout": 8,
       "changeable": 1,
       "playerType": 1
@@ -92,7 +89,6 @@
           "NB蓝光"
         ]
       },
-      "jar": "http://118.89.172.248:8025/jar/tan.php",
       "timeout": 8,
       "changeable": 1,
       "playerType": 1
@@ -104,7 +100,6 @@
       "api": "csp_Gz360",
       "searchable": 1,
       "filterable": 1,
-      "jar": "http://118.89.172.248:8025/jar/tan.php",
       "timeout": 8,
       "changeable": 1,
       "playerType": 1
@@ -116,7 +111,6 @@
       "api": "csp_DongPian",
       "searchable": 1,
       "filterable": 1,
-      "jar": "http://118.89.172.248:8025/jar/tan.php",
       "timeout": 8,
       "changeable": 1,
       "playerType": 1
@@ -130,7 +124,6 @@
       "quickSearch": 1,
       "filterable": 1,
       "ext": "",
-      "jar": "http://118.89.172.248:8025/jar/tan.php",
       "timeout": 8,
       "changeable": 1,
       "playerType": 1
@@ -154,7 +147,6 @@
         "version": "3.0.7.0",
         "decrypt": "1"
       },
-      "jar": "http://118.89.172.248:8025/jar/tan.php",
       "timeout": 8,
       "changeable": 1,
       "playerType": 1
@@ -182,7 +174,6 @@
       "ext": {
         "site": "https://api.ztcgi.com"
       },
-      "jar": "http://118.89.172.248:8025/jar/tan.php",
       "timeout": 8,
       "changeable": 1,
       "playerType": 1
@@ -324,7 +315,6 @@
       "quickSearch": 0,
       "filterable": 0,
       "ext": "https://z.qiqiv.cn/666/json/MTV.json",
-      "jar": "http://118.89.172.248:8025/jar/tan.php",
       "timeout": 10,
       "changeable": 0
     },
@@ -337,7 +327,6 @@
       "quickSearch": 0,
       "filterable": 0,
       "ext": "https://z.qiqiv.cn/666/json/Blixs.json",
-      "jar": "http://118.89.172.248:8025/jar/tan.php",
       "timeout": 10,
       "changeable": 0
     },
@@ -350,7 +339,6 @@
       "quickSearch": 0,
       "filterable": 0,
       "ext": "https://z.qiqiv.cn/666/json/演唱会.json",
-      "jar": "http://118.89.172.248:8025/jar/tan.php",
       "timeout": 10,
       "changeable": 0
     },
