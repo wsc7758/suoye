@@ -94,15 +94,14 @@
       "playerType": 1
     },
     {
-      "key": "Gz360",
-      "name": "🍎小苹果线路五",
+      "key": "4kcz",
+      "name": "🍂🍎小苹果线路五",
       "type": 3,
-      "api": "csp_Gz360",
+      "api": "csp_Cz4k",
       "searchable": 1,
-      "filterable": 1,
-      "timeout": 8,
-      "changeable": 1,
-      "playerType": 1
+      "quickSearch": 1,
+      "filterable": 0,
+      "ext": "https://www.4kcz.com,https://www.cz4k.com,https://www.czzy.site"
     },
     {
       "key": "DongPian",
