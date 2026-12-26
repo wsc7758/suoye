@@ -1,5 +1,5 @@
 {
-  "spider": "https://raw.githubusercontent.com/wsc7758/suoye/refs/heads/main/jar/Tan-Pan2-1210C_1.jar",
+  "spider": "https://gh-proxy.org/https://raw.githubusercontent.com/wsc7758/suoye/main/jar/Tan-Pan2-1210C_1.jar",
   "notice": "本接口仅用于个人测试，如有收费请勿相信！",
   "headers": {
     "User-Agent": "Dalvik/2.1.0 (Linux; U; Android 11; TVBox_takagen99_20260227-1116-armeabi-generic-java)"
