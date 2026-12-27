@@ -162,7 +162,7 @@
       "key": "qqys01",
       "name": "千千影视",
       "type": 3,
-      "api": "https://gh-proxy.org/https://raw.githubusercontent.com/wsc7758/suoye/main/lib/qqys01.py",
+      "api": "https://gh-proxy.org/https://raw.githubusercontent.com/wsc7758/suoye/main/lib/qqys01.js",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1,
