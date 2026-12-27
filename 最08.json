@@ -188,9 +188,9 @@
     },
     {
       "key": "gs4x7nq4",
-      "name": "爱.电影",
+      "name": "爱电影",
       "type": 3,
-      "api": "https://cdn.jsdelivr.net/gh/wsc7758/suoye@main/js/爱.电影.js",
+      "api": "https://cdn.jsdelivr.net/gh/wsc7758/suoye@main/js/爱电影.js",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 0,
