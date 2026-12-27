@@ -187,6 +187,21 @@
       "playerType": 1
     },
     {
+      "key": "gs4x7nq4",
+      "name": "爱.电影",
+      "type": 3,
+      "api": "https://fastly.jsdelivr.net/gh/wsc7758/suoye@main/js/爱.电影.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0,
+      "changeable": 1,
+      "ext": {
+        "site": "https://www.gs4x7nq4.com"
+      },
+      "timeout": 10,
+      "playerType": 1
+    },
+    {
       "key": "Jianpian",
       "name": "共享荐片",
       "type": 3,
@@ -451,21 +466,6 @@
       },
       "jar": "https://xiuxiu-pro-new.meitudata.com/posters/58e1fe36b5683e725729d0addfb5a9e3.jpg",
       "timeout": 10
-    },
-    {
-      "key": "gs4x7nq4",
-      "name": "爱电影",
-      "type": 3,
-      "api": "https://fastly.jsdelivr.net/gh/wsc7758/suoye@main/js/爱电影2.js",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 0,
-      "changeable": 1,
-      "ext": {
-        "site": "https://www.gs4x7nq4.com"
-      },
-      "timeout": 10,
-      "playerType": 1
     }
   ],
   "parses": [
