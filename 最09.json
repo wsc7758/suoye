@@ -159,6 +159,21 @@
       "playerType": 1
     },
     {
+      "key": "kpkuang",
+      "name": "看片狂人",
+      "type": 3,
+      "api": "https://cdn.jsdelivr.net/gh/wsc7758/suoye@main/js/看片狂人.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0,
+      "changeable": 1,
+      "ext": {
+        "site": "https://kpkuang.fun"
+      },
+      "timeout": 12,
+      "playerType": 1
+    },
+    {
       "key": "qqys01",
       "name": "千千影视",
       "type": 3,
