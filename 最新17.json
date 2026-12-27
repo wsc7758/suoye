@@ -23,7 +23,7 @@
       "quickSearch": 0,
       "filterable": 0,
       "playerType": 1,
-      "ext": "https://fastly.jsdelivr.net/gh/wsc7758/suoye@main/lib/分享douban.js",
+      "ext": "https://fastly.jsdelivr.net/gh/wsc7758/suoye@main/lib/豆瓣.js",
       "changeable": 0
     },
     {
@@ -162,7 +162,7 @@
       "key": "haopianwang",
       "name": "好片严选",
       "type": 3,
-      "api": "https://gh-proxy.org/https://raw.githubusercontent.com/wsc7758/suoye/main/lib/haopianwang1.js",
+      "api": "https://gh-proxy.org/https://raw.githubusercontent.com/wsc7758/suoye/main/lib/好片严选.js",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1,
@@ -177,7 +177,7 @@
       "key": "qqys01",
       "name": "千千影视",
       "type": 3,
-      "api": "https://gh-proxy.org/https://raw.githubusercontent.com/wsc7758/suoye/main/lib/qqys01.js",
+      "api": "https://gh-proxy.org/https://raw.githubusercontent.com/wsc7758/suoye/main/lib/千千影视.js",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1,
@@ -259,7 +259,7 @@
       "key": "liangzi",
       "name": "共享量子",
       "type": 3,
-      "api": "https://fastly.jsdelivr.net/gh/wsc7758/suoye@main/lib/cms_spider_v4_live.js",
+      "api": "https://fastly.jsdelivr.net/gh/wsc7758/suoye@main/lib/去广告.js",
       "ext": {
         "api": "https://lzzyapi.com/api.php/provide/vod/",
         "autoSwitchLine": true,
@@ -305,7 +305,7 @@
       "key": "feifan",
       "name": "共享非凡",
       "type": 3,
-      "api": "https://fastly.jsdelivr.net/gh/wsc7758/suoye@main/lib/cms_spider_v4_live.js",
+      "api": "https://fastly.jsdelivr.net/gh/wsc7758/suoye@main/lib/去广告.js",
       "ext": {
         "api": "http://api.ffzyapi.com/api.php/provide/vod/?ac=list",
         "headers": {
