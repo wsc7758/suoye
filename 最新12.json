@@ -166,9 +166,8 @@
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1,
-      "changeable": 1,
       "ext": {
-        "site": "https://qqys01.com"}
+        "site": "https://qqys01.com"
       },
       "timeout": 8,
       "changeable": 1,
