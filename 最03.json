@@ -159,21 +159,6 @@
       "playerType": 1
     },
     {
-      "key": "haopianwang",
-      "name": "好片严选",
-      "type": 3,
-      "api": "https://fastly.jsdelivr.net/gh/wsc7758/suoye@main/js/好片网1.js",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1,
-      "changeable": 1,
-      "ext": {
-        "site": "https://haopianwang.com"
-      },
-      "timeout": 10,
-      "playerType": 1
-    },
-    {
       "key": "qqys01",
       "name": "千千影视",
       "type": 3,
