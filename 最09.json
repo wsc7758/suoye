@@ -496,6 +496,21 @@
       },
       "timeout": 12,
       "playerType": 1
+    },
+    {
+      "key": "crs84e",
+      "name": "金牌影院",
+      "type": 3,
+      "api": "https://cdn.jsdelivr.net/gh/wsc7758/suoye@main/js/金牌影院.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "changeable": 1,
+      "ext": {
+        "site": "https://crs84e.com"
+      },
+      "timeout": 10,
+      "playerType": 1
     }
   ],
   "parses": [
