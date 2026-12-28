@@ -12,7 +12,7 @@
  * 加密响应协议（x-enc: 1, x-enc-v: 1）：
  *   key = RSAES-PKCS1-v1_5_PublicDecrypt(k, pubKey(n,e))  // 32 字节 AES-256 密钥
  *   plaintext = AES-256-GCM-Decrypt(key, iv, d || t, AAD="")
- * 纯 JS 实现（BigInt 模幂 + AES-256 加密块 + GHASH），不依赖 crypto.subtle / TextEncoder。
+ * 纯 JS 实现（16 位分组大整数模幂 + AES-256 加密块 + 字节数组 GHASH），不使用 BigInt / crypto.subtle / TextEncoder，兼容 TVBox QuickJS。
  * 验证命令：python tvbox_skill.py test tvfans
  */
 var SITE_HOST = "https://www.tvfans.top";
@@ -86,19 +86,114 @@ function b64decode(s) {
     return out;
 }
 
-function bytesToBigInt(b) {
-    var v = 0n, i;
-    for (i = 0; i < b.length; i++) v = (v << 8n) | BigInt(b[i]);
+/* ---------------- 纯 16 位分组大整数（不使用 BigInt，兼容 TVBox QuickJS） ----------------
+ * TVBox 内置 QuickJS 通常未编译 CONFIG_BIGNUM，0n / BigInt() 会直接 SyntaxError 导致整站空白。
+ * 全部运算用 Number 整数完成：16 位 limb 相乘最大 65535*65535+65535+65535 = 2^32-1 < 2^53，精确无溢出。
+ */
+function bytesToLimbs(b) {
+    var out = [], i, lo, hi;
+    for (i = b.length - 1; i >= 0; i -= 2) {
+        lo = b[i];
+        hi = i - 1 >= 0 ? b[i - 1] : 0;
+        out.push(hi * 256 + lo);
+    }
+    return out.length ? out : [0];
+}
+
+function limbsToBytes(limbs, len) {
+    var out = [], i, k, v, p;
+    for (i = 0; i < len; i++) out.push(0);
+    for (k = 0; k < limbs.length; k++) {
+        v = limbs[k];
+        p = len - 1 - 2 * k;
+        if (p >= 0) out[p] = v % 256;
+        if (p - 1 >= 0) out[p - 1] = Math.floor(v / 256);
+    }
+    return out;
+}
+
+function bytesToSmallInt(b) {
+    var v = 0, i;
+    for (i = 0; i < b.length; i++) v = v * 256 + b[i];
     return v;
 }
 
-function bigIntToBytes(v, len) {
-    var out = [], i;
-    for (i = len - 1; i >= 0; i--) {
-        out[i] = Number(v & 255n);
-        v >>= 8n;
+function trimLimbs(a) {
+    var n = a.length;
+    while (n > 1 && a[n - 1] === 0) n--;
+    return n === a.length ? a : a.slice(0, n);
+}
+
+function cmpLimbs(a, b) {
+    var x = trimLimbs(a), y = trimLimbs(b), i;
+    if (x.length !== y.length) return x.length < y.length ? -1 : 1;
+    for (i = x.length - 1; i >= 0; i--) if (x[i] !== y[i]) return x[i] < y[i] ? -1 : 1;
+    return 0;
+}
+
+function subLimbs(a, b) {
+    var out = [], borrow = 0, i, v;
+    for (i = 0; i < a.length; i++) {
+        v = a[i] - borrow - (i < b.length ? b[i] : 0);
+        if (v < 0) { v += 65536; borrow = 1; } else borrow = 0;
+        out.push(v);
     }
-    return out;
+    return trimLimbs(out);
+}
+
+function mulLimbs(a, b) {
+    var out = [], i, j, t, carry, k;
+    for (i = 0; i < a.length + b.length; i++) out.push(0);
+    for (i = 0; i < a.length; i++) {
+        carry = 0;
+        for (j = 0; j < b.length; j++) {
+            t = a[i] * b[j] + out[i + j] + carry;
+            out[i + j] = t % 65536;
+            carry = Math.floor(t / 65536);
+        }
+        k = i + b.length;
+        while (carry > 0) {
+            t = out[k] + carry;
+            out[k] = t % 65536;
+            carry = Math.floor(t / 65536);
+            k++;
+        }
+    }
+    return trimLimbs(out);
+}
+
+function modLimbs(a, n) {
+    var r = [0], i, j, k, bit, carry, v;
+    a = trimLimbs(a);
+    n = trimLimbs(n);
+    if (cmpLimbs(a, n) < 0) return a;
+    for (i = a.length - 1; i >= 0; i--) {
+        for (j = 15; j >= 0; j--) {
+            bit = (a[i] >> j) & 1;
+            carry = bit;
+            for (k = 0; k < r.length; k++) {
+                v = r[k] * 2 + carry;
+                r[k] = v % 65536;
+                carry = Math.floor(v / 65536);
+            }
+            if (carry > 0) r.push(carry);
+            r = trimLimbs(r);
+            if (cmpLimbs(r, n) >= 0) r = subLimbs(r, n);
+        }
+    }
+    return r;
+}
+
+/** RSA 公钥小指数模幂：c^e mod n */
+function modPowSmallExp(base, exp, n) {
+    var res = [1];
+    base = modLimbs(base, n);
+    while (exp > 0) {
+        if (exp % 2 === 1) res = modLimbs(mulLimbs(res, base), n);
+        base = modLimbs(mulLimbs(base, base), n);
+        exp = Math.floor(exp / 2);
+    }
+    return res;
 }
 
 function str(v) { return v == null ? "" : String(v); }
@@ -179,26 +274,15 @@ function parseSpki(bytes) {
     var p2 = derTLV(bytes, p1.end);
     if (p1.tag !== 2 || p2.tag !== 2) return null;
     return {
-        n: bytesToBigInt(bytes.slice(p1.start, p1.end)),
-        e: bytesToBigInt(bytes.slice(p2.start, p2.end))
+        n: bytesToLimbs(bytes.slice(p1.start, p1.end)),
+        e: bytesToSmallInt(bytes.slice(p2.start, p2.end))
     };
 }
 
-function modPow(base, exp, mod) {
-    var res = 1n;
-    base %= mod;
-    while (exp > 0n) {
-        if (exp & 1n) res = (res * base) % mod;
-        base = (base * base) % mod;
-        exp >>= 1n;
-    }
-    return res;
-}
-
 function rsaPublicDecryptKey(cipherBytes, pub) {
-    var c = bytesToBigInt(cipherBytes);
-    if (c >= pub.n) return null;
-    var plain = bigIntToBytes(modPow(c, pub.e, pub.n), 256);
+    var c = bytesToLimbs(cipherBytes);
+    if (cmpLimbs(c, pub.n) >= 0) return null;
+    var plain = limbsToBytes(modPowSmallExp(c, pub.e, pub.n), 256);
     if (plain[0] !== 0 || (plain[1] !== 1 && plain[1] !== 2)) return null;
     var idx = -1, i;
     for (i = 2; i < plain.length; i++) if (plain[i] === 0) { idx = i; break; }
@@ -271,37 +355,61 @@ function aesEncryptBlock(w, blk) {
     return s;
 }
 
-function gfMul(x, y) {
-    var z = 0n, R = 0xe1n << 120n, i, bit;
+function zero16() {
+    var a = [], i;
+    for (i = 0; i < 16; i++) a.push(0);
+    return a;
+}
+
+/** GHASH 有限域乘法（16 字节数组，MSB 优先，模 x^128+x^7+x^2+x+1；不依赖 BigInt） */
+function gfMul(y, x) {
+    var z = zero16(), a = x.slice(), i, j, bit, lsb, carry, tmp;
     for (i = 0; i < 128; i++) {
-        bit = (y >> BigInt(127 - i)) & 1n;
-        if (bit) z ^= x;
-        if (x & 1n) x = (x >> 1n) ^ R;
-        else x >>= 1n;
+        bit = (y[i >> 3] >> (7 - (i & 7))) & 1;
+        if (bit) for (j = 0; j < 16; j++) z[j] ^= a[j];
+        lsb = a[15] & 1;
+        carry = 0;
+        for (j = 0; j < 16; j++) {
+            tmp = a[j];
+            a[j] = (tmp >> 1) | (carry << 7);
+            carry = tmp & 1;
+        }
+        if (lsb) a[0] ^= 0xe1;
     }
     return z;
 }
 
-function ghashBlocks(h, blocks) {
-    var y = 0n, i;
-    for (i = 0; i < blocks.length; i += 16) {
-        y = gfMul(y ^ bytesToBigInt(blocks.slice(i, i + 16)), h);
+/** GHASH：密文按 16 字节分块（末块右侧补零），最后一块为 64 位大端密文比特长度 */
+function ghashBlocks(h, cipher, lenBlk) {
+    var y = zero16(), i, j, blk;
+    for (i = 0; i + 16 <= cipher.length; i += 16) {
+        for (j = 0; j < 16; j++) y[j] ^= cipher[i + j];
+        y = gfMul(y, h);
     }
-    return y;
+    if (i < cipher.length) {
+        blk = zero16();
+        for (j = 0; i + j < cipher.length; j++) blk[j] = cipher[i + j];
+        for (j = 0; j < 16; j++) y[j] ^= blk[j];
+        y = gfMul(y, h);
+    }
+    for (j = 0; j < 16; j++) y[j] ^= lenBlk[j];
+    return gfMul(y, h);
 }
 
 /** AES-256-GCM 解密（iv 12 字节，无 AAD；tag 16 字节） */
 function aesGcmDecrypt(key, iv, cipher, tag) {
     if (key.length !== 32 || iv.length !== 12 || tag.length !== 16) return null;
-    var w = aesExpandKey(key), i, j, ctr, ks, out = [], j0, h, y, lenBlk, calc;
+    var w = aesExpandKey(key), i, j, ctr, ks, out = [], j0, h, y, lenBlk, s, ok;
     j0 = iv.concat([0, 0, 0, 1]);
-    h = bytesToBigInt(aesEncryptBlock(w, [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]));
-    lenBlk = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0];
-    var bits = BigInt(cipher.length) * 8n;
-    for (i = 7; i >= 0; i--) { lenBlk[15 - (7 - i)] = Number(bits & 255n); bits >>= 8n; }
-    y = ghashBlocks(h, cipher.concat(lenBlk));
-    calc = y ^ bytesToBigInt(aesEncryptBlock(w, j0));
-    if (calc !== bytesToBigInt(tag)) return null;
+    h = aesEncryptBlock(w, zero16());
+    lenBlk = zero16();
+    var bits = cipher.length * 8;
+    for (i = 0; i < 8; i++) lenBlk[15 - i] = Math.floor(bits / Math.pow(256, i)) % 256;
+    y = ghashBlocks(h, cipher, lenBlk);
+    s = aesEncryptBlock(w, j0);
+    ok = true;
+    for (i = 0; i < 16; i++) if ((y[i] ^ s[i]) !== tag[i]) { ok = false; break; }
+    if (!ok) return null;
     ctr = j0.slice();
     for (i = 0; i < cipher.length; i += 16) {
         var carry = 1;
