@@ -13,7 +13,6 @@ var DEFAULT_CLASS = [
     {type_id: '3', type_name: '综艺'},
     {type_id: '4', type_name: '动漫'},
     {type_id: '24', type_name: '漫剧'},
-    {type_id: '23', type_name: '4K专区'},
     {type_id: '5', type_name: '短剧'},
     {type_id: '25', type_name: '纪录片'}
 ];
@@ -81,30 +80,22 @@ function init(extend) {
     }
 }
 
+function filterItems(values) {
+    var out = [{n: '全部', v: ''}];
+    for (var i = 0; i < values.length; i++) out.push({n: values[i], v: values[i]});
+    return out;
+}
+
+var FILTER_DEFS = [
+    {key: 'class', name: '类型', value: filterItems(['古装', '战争', '青春偶像', '喜剧', '家庭', '犯罪', '动作', '奇幻', '剧情', '历史', '经典', '乡村', '情景', '商战', '网剧', '科幻', '爱情', '悬疑', '都市', '其他'])},
+    {key: 'area', name: '地区', value: filterItems(['内地', '韩国', '日本', '美国', '泰国', '英国', '新加坡', '越南', '其他'])},
+    {key: 'year', name: '年份', value: filterItems(['2026', '2025', '2024', '2023', '2022', '2021', '2020', '2019', '2018', '2017', '2016', '2015'])},
+    {key: 'sort', name: '排序', value: filterItems(['最新', '最热', '好评'])}
+];
+
 function buildFilters(tid) {
-    var def = [
-        {key: 'class', name: '类型', value: [{n: '全部', v: ''}]},
-        {key: 'area', name: '地区', value: [{n: '全部', v: ''}]},
-        {key: 'year', name: '年份', value: [{n: '全部', v: ''}]},
-        {key: 'sort', name: '排序', value: [{n: '全部', v: ''}, {n: '最新', v: '最新'}, {n: '最热', v: '最热'}, {n: '好评', v: '好评'}]}
-    ];
-    var map = {movieClass: 0, area: 1, year: 2};
-    var d = getJson('/api/ex/v3/drama/typeExtend?cate=' + encodeURIComponent(tid));
-    if (d && d.code === 200 && d.data) {
-        for (var k in map) {
-            var raw = d.data[k];
-            if (!raw) continue;
-            var arr = String(raw).split(',');
-            var seen = {};
-            for (var i = 0; i < arr.length; i++) {
-                var v = arr[i].replace(/^\s+|\s+$/g, '');
-                if (!v || seen[v]) continue;
-                seen[v] = 1;
-                def[map[k]].value.push({n: v, v: v});
-            }
-        }
-    }
-    return def;
+    // 真机 QuickJS 同步 req 串行发 15 次会超时退化到兜底，筛选改为零请求静态组
+    return FILTER_DEFS;
 }
 
 function home(filter) {
@@ -113,21 +104,15 @@ function home(filter) {
     if (d && d.code === 200 && d.data) {
         for (var i = 0; i < d.data.length; i++) {
             var t = d.data[i];
-            if (String(t.typeId) === '20') continue;
+            if (String(t.typeId) === '20' || String(t.typeId) === '23') continue;
             candidates.push({type_id: String(t.typeId), type_name: t.typeName});
         }
     }
     if (!candidates.length) candidates = DEFAULT_CLASS.slice(0);
     var classes = [], filters = {};
     for (var j = 0; j < candidates.length; j++) {
-        var tid = candidates[j].type_id;
-        if (!fetchList('/api/v3/debug/drama/list?pagesize=1&page=1&typeId=' + encodeURIComponent(tid)).length) continue;
         classes.push(candidates[j]);
-        filters[tid] = buildFilters(tid);
-    }
-    if (!classes.length) {
-        classes = DEFAULT_CLASS.slice(0, 2);
-        for (var k = 0; k < classes.length; k++) filters[classes[k].type_id] = buildFilters(classes[k].type_id);
+        filters[candidates[j].type_id] = buildFilters(candidates[j].type_id);
     }
     return JSON.stringify({class: classes, filters: filters});
 }
