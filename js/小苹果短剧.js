@@ -243,38 +243,23 @@ function detail(ids) {
     return JSON.stringify({list: [v]});
 }
 
-function absolutizeM3u8(body, m3u8Url) {
-    var lines = String(body).split(/\r?\n/);
-    var base = m3u8Url.substring(0, m3u8Url.lastIndexOf('/') + 1);
-    var om = /^https?:\/\/[^/]+/.exec(m3u8Url);
-    var origin = om ? om[0] : '';
-    var out = [];
-    for (var i = 0; i < lines.length; i++) {
-        var line = lines[i];
-        var t = line.replace(/^\s+|\s+$/g, '');
-        if (!t || t.charAt(0) === '#') { out.push(line); continue; }
-        if (/^https?:\/\//i.test(t)) { out.push(line); continue; }
-        out.push(t.charAt(0) === '/' ? origin + t : base + t);
-    }
-    return out.join('\n');
-}
-
-function resolveHls(url) {
+function resolveMaster(url) {
+    // 真机 TVBox 只识别 .m3u8 URL；直接返回 #EXTM3U 内联文本会被 OkHttp 报 Malformed URL。
+    // 相对分片由播放器按 m3u8 的 base 自动解析（已实测 base + 分片 200 video/mp2t）。
     var body = httpReq(url, 'GET', null, {'Accept': '*/*'});
-    if (!body || body.indexOf('#EXTM3U') < 0) return '';
-    if (body.indexOf('#EXT-X-STREAM-INF') >= 0 && !/\.(?:ts|tsfile)(?:\?|\s|$)/i.test(body)) {
-        var lines = body.split(/\r?\n/);
-        var om = /^https?:\/\/[^/]+/.exec(url);
-        var origin = om ? om[0] : '';
-        for (var i = 0; i < lines.length; i++) {
-            var l = lines[i].replace(/^\s+|\s+$/g, '');
-            if (!l || l.charAt(0) === '#') continue;
-            var sub = /^https?:\/\//i.test(l) ? l : (l.charAt(0) === '/' ? origin + l : url.substring(0, url.lastIndexOf('/') + 1) + l);
-            var sb = httpReq(sub, 'GET', null, {'Accept': '*/*'});
-            if (sb && sb.indexOf('#EXTM3U') >= 0) { url = sub; body = sb; break; }
-        }
+    if (!body || body.indexOf('#EXTM3U') < 0 || body.indexOf('#EXT-X-STREAM-INF') < 0) return url;
+    if (/\.(?:ts|tsfile)(?:\?|\s|$)/i.test(body)) return url;
+    var lines = body.split(/\r?\n/);
+    var om = /^https?:\/\/[^/]+/.exec(url);
+    var origin = om ? om[0] : '';
+    for (var i = 0; i < lines.length; i++) {
+        var l = lines[i].replace(/^\s+|\s+$/g, '');
+        if (!l || l.charAt(0) === '#') continue;
+        var sub = /^https?:\/\//i.test(l) ? l : (l.charAt(0) === '/' ? origin + l : url.substring(0, url.lastIndexOf('/') + 1) + l);
+        var sb = httpReq(sub, 'GET', null, {'Accept': '*/*'});
+        if (sb && sb.indexOf('#EXTM3U') >= 0) return sub;
     }
-    return absolutizeM3u8(body, url);
+    return url;
 }
 
 function play(flag, id, flags) {
@@ -288,8 +273,7 @@ function play(flag, id, flags) {
     var text = httpReq(u, 'GET', null, {'Accept': 'application/x-protobuf'});
     var m = /https?:\/\/[^\x00-\x1f\x7f"\\<>]+/.exec(text || '');
     var url = m ? m[0] : '';
-    var hls = url ? resolveHls(url) : '';
-    return JSON.stringify({parse: 0, url: hls || url, header: {'User-Agent': UA}});
+    return JSON.stringify({parse: 0, url: url ? resolveMaster(url) : '', header: {'User-Agent': UA}});
 }
 
 function search(wd, quick, pg) {
