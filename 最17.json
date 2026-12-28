@@ -165,7 +165,7 @@
       "key": "AppDramaPingguo",
       "name": "🍎小苹果短剧",
       "type": 3,
-      "api": "https://cdn.jsdelivr.net/gh/wsc7758/suoye@main/js/小苹果短剧.js",
+      "api": "https://cdn.jsdelivr.net/gh/wsc7758/suoye@main/js/xpg_drama.js",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1,
