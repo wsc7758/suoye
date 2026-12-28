@@ -159,6 +159,21 @@
       "playerType": 1
     },
     {
+      "key": "tvfans",
+      "name": "Destiny TV",
+      "type": 3,
+      "api": "https://cdn.jsdelivr.net/gh/wsc7758/suoye@main/js/DestinyTV.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "changeable": 1,
+      "ext": {
+        "site": "https://www.tvfans.top"
+      },
+      "timeout": 12,
+      "playerType": 1
+    },
+    {
       "key": "crs84e",
       "name": "金牌影院",
       "type": 3,
