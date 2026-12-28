@@ -160,6 +160,21 @@
       },
       "timeout": 10,
       "playerType": 1
+    },
+    {
+      "key": "AppDramaPingguo",
+      "name": "🍎小苹果短剧",
+      "type": 3,
+      "api": "https://cdn.jsdelivr.net/gh/wsc7758/suoye@main/js/小苹果短剧.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "changeable": 1,
+      "ext": {
+        "site": "https://xpgandroid03-1372779881.cos.ap-beijing.myqcloud.com/app_xpg_android.txt"
+      },
+      "timeout": 12,
+      "playerType": 1
     }
   ],
   "parses": [
