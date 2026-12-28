@@ -25,7 +25,10 @@ function httpReq(url, method, body, extra) {
         for (var k in extra) opt.headers[k] = extra[k];
     }
     try {
-        return req(url, opt);
+        var resp = req(url, opt);
+        if (typeof resp === 'string') return resp;
+        if (resp && typeof resp === 'object') return String(resp.content || resp.body || resp.data || '');
+        return resp == null ? '' : String(resp);
     } catch (e) {
         return '';
     }
