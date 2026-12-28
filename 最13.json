@@ -57,6 +57,21 @@
       "playerType": 1
     },
     {
+      "key": "4kcz",
+      "name": "厂长资源",
+      "type": 3,
+      "api": "https://cdn.jsdelivr.net/gh/wsc7758/suoye@main/js/%E5%8E%82%E9%95%BF%E8%B5%84%E6%BA%90.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0,
+      "changeable": 1,
+      "ext": {
+        "site": "https://www.4kcz.com"
+      },
+      "timeout": 15,
+      "playerType": 1
+    },
+    {
       "key": "crs84e",
       "name": "金牌影院",
       "type": 3,
