@@ -27,6 +27,21 @@
       "changeable": 0
     },
     {
+      "key": "dmxq2",
+      "name": "大米星球",
+      "type": 3,
+      "api": "https://cdn.jsdelivr.net/gh/wsc7758/suoye@main/js/大米星球.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0,
+      "changeable": 1,
+      "ext": {
+        "site": "https://www.dmxq2.cc"
+      },
+      "timeout": 12,
+      "playerType": 1
+    },
+    {
       "key": "kankanji",
       "name": "看看记",
       "type": 3,
