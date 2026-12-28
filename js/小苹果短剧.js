@@ -327,6 +327,7 @@ function search(wd, quick, pg) {
     return JSON.stringify({list: list, page: page, pagecount: 1, total: list.length});
 }
 
-function __jsEvalReturn() {
+export function __jsEvalReturn() {
     return {init: init, home: home, homeVod: homeVod, category: category, detail: detail, play: play, search: search};
 }
+//（注：内容由AI生成）
