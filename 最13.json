@@ -45,7 +45,7 @@
       "key": "tvfans",
       "name": "Destiny TV",
       "type": 3,
-      "api": "https://cdn.jsdelivr.net/gh/wsc7758/suoye@main/js/DestinyTV.js",
+      "api": "https://cdn.jsdelivr.net/gh/wsc7758/suoye@main/js/DestinyTV1.js",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1,
