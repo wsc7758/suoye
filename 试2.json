@@ -95,8 +95,8 @@
       "searchable": 1,
       "quickSearch": 1,
       "changeable": 1,
-      "ext": { 
-        "site": "https://www.libvio.pw" 
+      "ext": {
+        "site": "https://www.libvio.pw"
       },
       "timeout": 20,
       "playerType": 1
@@ -313,6 +313,21 @@
         "preset": "senior"
       },
       "timeout": 15,
+      "playerType": 1
+    },
+    {
+      "key": "zhuijutu",
+      "name": "追剧兔影视",
+      "type": 3,
+      "api": "https://cdn.jsdelivr.net/gh/wsc7758/suoye@main/js/zhuijutu.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "changeable": 1,
+      "ext": {
+        "site": "https://zhuijutu.cc"
+      },
+      "timeout": 12,
       "playerType": 1
     }
   ],
