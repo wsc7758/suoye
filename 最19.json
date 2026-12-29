@@ -19,12 +19,12 @@
       "type": 3,
       "api": "https://fastly.jsdelivr.net/gh/wsc7758/suoye@main/js/豆瓣榜单.js",
       "timeout": 12,
-      "searchable": 1,
-      "quickSearch": 1,
+      "searchable": 0,
+      "quickSearch": 0,
       "filterable": 0,
       "playerType": 1,
-      ext": "https://www.douban.com",
-      "changeable": 1
+      "ext": "https://www.douban.com",
+      "changeable": 0
     },
     {
       "key": "dmxq2",
