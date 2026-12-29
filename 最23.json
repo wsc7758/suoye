@@ -42,8 +42,6 @@
       "playerType": 1
     },
     {
-  "sites": [
-    {
       "key": "dubk",
       "name": "🍎小苹果线路二",
       "type": 3,
@@ -72,7 +70,7 @@
       },
       "timeout": 15,
       "playerType": 1
-    }
+    },
     {
       "key": "dmxq2",
       "name": "大米星球",
