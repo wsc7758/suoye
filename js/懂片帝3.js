@@ -147,10 +147,16 @@ function attempt(path, method, timeLimit) {
     try {
         resp = req(BASE + path, opt);
         return typeof resp === "string" ? resp : (resp && resp.content ? String(resp.content) : "");
-    } catch (ex) { return ""; }
+    } catch (ex) {
+        DIAG.exc = str(ex && ex.message ? ex.message : ex);
+        return "";
+    }
 }
 
 function nowMs() { return new Date().getTime(); }
+
+/** 最近一次失败现场，全部接口都失败时直接显示在卡片上，方便定位 */
+var DIAG = { n: 0, last: "", ms: 0, exc: "" };
 
 /** 空转等待（QuickJS 无 sleep） */
 function spin(ms) {
@@ -176,7 +182,11 @@ function fetchText(path, method, body, budget) {
 }
 
 function api(path, method, body, budget) {
+    var t0 = nowMs();
     var txt = fetchText(path, method, body, budget), j = null;
+    DIAG.n++;
+    DIAG.ms = nowMs() - t0;
+    DIAG.last = str(txt).substring(0, 60).replace(/[\r\n\t]+/g, " ");
     try { j = JSON.parse(txt); } catch (ex) { j = null; }
     if (j && j.error) return null;
     return j;
@@ -285,10 +295,13 @@ function listByCat(kind, pg, extend) {
     if (sort !== "trending" && sort !== "latest") sort = "trending";
     var list = [], total = 0, j, i, all, picked;
 
-    // 1) 主接口 catalog（动态接口，最容易被上游 503 打死，所以预算给短）
-    j = api("/v1/browse/catalog?sort=" + sort + "&window=week&kind=" + enc(kd) + "&page=" + p + "&limit=" + LIMIT, "GET", null, 6000);
-    list = mapList(j && j.cards);
-    total = parseInt(str(j && j.pagination && j.pagination.total), 10);
+    // 1) 主接口 catalog（动态接口，最容易被上游 503 打死）：两种排序各打一次，URL 不同即不同缓存键
+    var sorts = [sort, sort === "trending" ? "latest" : "trending"], si;
+    for (si = 0; si < sorts.length && !list.length; si++) {
+        j = api("/v1/browse/catalog?sort=" + sorts[si] + "&window=week&kind=" + enc(kd) + "&page=" + p + "&limit=" + LIMIT, "GET", null, 7000);
+        list = mapList(j && j.cards);
+        total = parseInt(str(j && j.pagination && j.pagination.total), 10);
+    }
 
     // 2) 回退到首页 feed（边缘缓存命中的概率高很多），按 content_kind 过滤后本地分页
     if (!list.length) {
@@ -306,7 +319,12 @@ function listByCat(kind, pg, extend) {
     // 3) 兜底：上次成功结果
     if (!list.length && CAT_CACHE[kd]) list = slicePage(CAT_CACHE[kd], p);
 
-    if (!list.length) return { list: [], page: p, pagecount: p, limit: LIMIT, total: 0 };
+    if (!list.length) {
+        // 全链路失败：不留空白页，把最后一次响应片段显示出来（换机/换网时一眼能看出是哪类错误）
+        var tail = (DIAG.last || "无响应") + (DIAG.exc ? "｜异常:" + DIAG.exc.substring(0, 40) : "");
+        list = [{ vod_id: "diagnose", vod_name: "诊断 " + tail, vod_pic: "", vod_remarks: "试" + DIAG.n + "次 末次" + DIAG.ms + "ms " + kd }];
+        return { list: list, page: p, pagecount: 1, limit: 1, total: 1 };
+    }
     if (!(total > 0)) total = list.length * 4;
     var pc = Math.max(p + (list.length >= LIMIT ? 1 : 0), Math.ceil(total / LIMIT), p);
     return { list: list, page: p, pagecount: pc, limit: LIMIT, total: Math.max(total, list.length) };
