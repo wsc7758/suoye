@@ -90,7 +90,7 @@
       "key": "zhuijutu",
       "name": "追剧兔影视",
       "type": 3,
-      "api": "https://cdn.jsdelivr.net/gh/wsc7758/suoye@8deda05d9fb46c8a41ec651daff439e179c31ef0/js/zhuijutu.js",
+      "api": "https://cdn.jsdelivr.net/gh/wsc7758/suoye@8deda05d9fb46c8a41ec651daff439e179c31ef0/js/zhuijutu1.js",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1,
