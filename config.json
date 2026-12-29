@@ -205,6 +205,20 @@
       },
       "timeout": 10,
       "playerType": 1
+    },
+    {
+      "key": "libvio",
+      "name": "立播LIBVIO",
+      "type": 3,
+      "api": "https://cdn.jsdelivr.net/gh/wsc7758/suoye@main/js/libvio.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "changeable": 1,
+      "ext": {
+        "site": "https://www.libvio.pw"
+      },
+      "timeout": 20,
+      "playerType": 1
     }
   ],
   "parses": [
