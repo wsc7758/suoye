@@ -6,13 +6,19 @@
  *   列表  https://movie.douban.com/j/search_subjects?type=&tag=&sort=&page_limit=&page_start=
  *   搜索  https://movie.douban.com/j/subject_suggest?q=
  *   详情  https://m.douban.com/rexxar/api/v2/movie/{id}（含 trailers[].video_url 可直接播）
- * 说明：豆瓣本身不提供正片，播放源为影片预告片/花絮；无预告片的条目只有资料无播放。
+ * 定位：搜索主站（只负责浏览与"点一下就去聚合搜索"）。
+ * 列表条目的 vod_id 统一写成 "msearch:片名"，影视仓/TVBox 客户端识别该前缀后会直接用片名
+ * 跳转到"所有开启搜索的站点"的聚合搜索结果页，而不是进入本条目自己的详情/播放。
+ * 兜底：若客户端不认该前缀、仍按普通详情处理，detail() 会用片名回豆瓣联想搜索反查 id，
+ * 照常展示资料与预告片，不至于点开是空白。
  * 验证命令：python tvbox_skill.py test douban
  */
 var SITE_HOST = "https://movie.douban.com";
 var REXXAR_HOST = "https://m.douban.com";
 var UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36";
 var PAGE_SIZE = 20;
+// 客户端约定前缀：vod_id 以 msearch: 开头即触发全站聚合搜索（片名跟在冒号后）
+var MSEARCH = "msearch:";
 
 // tid -> 豆瓣 explore 的 type/tag 组合（12 个分类均已实测非空）
 var CATS = {
@@ -84,7 +90,7 @@ function encode(s) { return encodeURIComponent(str(s)); }
 function toVod(s) {
     if (!s || !s.id) return null;
     var o = {
-        vod_id: str(s.id),
+        vod_id: MSEARCH + str(s.title),
         vod_name: str(s.title),
         vod_pic: str(s.cover || s.img),
         vod_remarks: s.rate ? (str(s.rate) + "分") : (s.episodes_info ? str(s.episodes_info) : "")
@@ -130,8 +136,37 @@ function category(tid, pg, filter, extend) {
     return JSON.stringify(r);
 }
 
+/** "msearch:片名" -> 豆瓣 id（客户端不认前缀时的兜底：用联想搜索反查第一条影片） */
+function suggestHit(kw) {
+    var j = getJson(SITE_HOST + "/j/subject_suggest?q=" + encode(kw), SITE_HOST + "/");
+    var arr = Array.isArray(j) ? j : [], i, any = "";
+    for (i = 0; i < arr.length; i++) {
+        if (!arr[i] || !arr[i].id) continue;
+        if (arr[i].type !== "movie" && arr[i].type !== "tv") continue;
+        if (!any) any = str(arr[i].id);
+        if (str(arr[i].title) === kw) return str(arr[i].id);
+    }
+    return any;
+}
+
+function resolveSearchId(raw) {
+    var kw = str(raw).substring(MSEARCH.length).trim();
+    if (!kw) return "";
+    // 片名常带“第X季/全X集”等后缀或空格，逐级放宽：原名 -> 去空格 -> 去季集后缀 -> 取前 6 字
+    var noSeason = function (x) { return x.replace(/\s*(第[一二三四五六七八九十0-9]+[季部]).*$/, "").replace(/\s*(全\s*[0-9]+\s*集).*$/, ""); };
+    var keys = [kw, kw.replace(/\s+/g, ""), noSeason(kw), noSeason(kw.replace(/\s+/g, "")), kw.substring(0, 6)];
+    var i, id;
+    for (i = 0; i < keys.length; i++) {
+        if (!keys[i] || keys[i].length < 2) continue;
+        id = suggestHit(keys[i]);
+        if (id) return id;
+    }
+    return "";
+}
+
 function detail(ids) {
-    var id = str(Array.isArray(ids) ? ids[0] : ids).replace(/\D/g, "");
+    var raw = str(Array.isArray(ids) ? ids[0] : ids);
+    var id = raw.indexOf(MSEARCH) === 0 ? resolveSearchId(raw) : raw.replace(/\D/g, "");
     if (!id) return JSON.stringify({ list: [] });
     var d = getJson(REXXAR_HOST + "/rexxar/api/v2/movie/" + id, REXXAR_HOST + "/movie/subject/" + id + "/");
     if (!d || !d.title) return JSON.stringify({ list: [] });
@@ -217,4 +252,3 @@ export function __jsEvalReturn() {
     return { init: init, home: home, homeVod: homeVod, category: category,
              detail: detail, play: play, search: search };
 }
-//（注：内容由AI生成）
