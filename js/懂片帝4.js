@@ -156,7 +156,7 @@ function attempt(path, method, timeLimit) {
 function nowMs() { return new Date().getTime(); }
 
 /** 最近一次失败现场，全部接口都失败时直接显示在卡片上，方便定位 */
-var DIAG = { n: 0, last: "", ms: 0, exc: "" };
+var DIAG = { n: 0, last: "", ms: 0, exc: "", html: "" };
 
 /** 空转等待（QuickJS 无 sleep） */
 function spin(ms) {
@@ -187,6 +187,7 @@ function api(path, method, body, budget) {
     DIAG.n++;
     DIAG.ms = nowMs() - t0;
     DIAG.last = str(txt).substring(0, 60).replace(/[\r\n\t]+/g, " ");
+    DIAG.html = str(txt).substring(0, 400);
     try { j = JSON.parse(txt); } catch (ex) { j = null; }
     if (j && j.error) return null;
     return j;
@@ -322,6 +323,11 @@ function listByCat(kind, pg, extend) {
     if (!list.length) {
         // 全链路失败：不留空白页，把最后一次响应片段显示出来（换机/换网时一眼能看出是哪类错误）
         var tail = (DIAG.last || "无响应") + (DIAG.exc ? "｜异常:" + DIAG.exc.substring(0, 40) : "");
+        // 返回 HTML 说明请求被网关/劫持页接管（不是接口数据），把 <title> 揪出来便于判断
+        if (/^\s*<(!doctype|html)/i.test(DIAG.html || "")) {
+            var m = /<title[^>]*>([^<]{0,40})<\/title>/i.exec(DIAG.html);
+            tail = "[HTML]" + (m ? m[1] : DIAG.html.substring(0, 30).replace(/\s+/g, " "));
+        }
         list = [{ vod_id: "diagnose", vod_name: "诊断 " + tail, vod_pic: "", vod_remarks: "试" + DIAG.n + "次 末次" + DIAG.ms + "ms " + kd }];
         return { list: list, page: p, pagecount: 1, limit: 1, total: 1 };
     }
