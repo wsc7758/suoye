@@ -256,16 +256,23 @@ function home(filter) {
     return JSON.stringify({ class: classList(), filters: FILTERS });
 }
 
-/** 上次成功结果缓存：全部请求都撞 503 时兜底，避免整页空白 */
+/** 上次成功结果缓存：全部接口都撞 503 时兜底，避免整页空白 */
 var CAT_CACHE = {};
 
+/** 首页 feed（可缓存接口，比 catalog 活得久）：sections[].cards[] 拍平 */
 function feedCards() {
-    var j = api("/v1/feed/home?scope=public&mode=preview&sections=8&cards=12", "GET", null, 9000);
+    var j = api("/v1/feed/home?scope=public&mode=preview&sections=8&cards=20", "GET", null, 6000);
     var secs = (j && j.sections) || [], out = [], i, k, cards;
     for (i = 0; i < secs.length; i++) {
         cards = secs[i].cards || [];
         for (k = 0; k < cards.length; k++) out.push(cards[k]);
     }
+    return out;
+}
+
+function slicePage(arr, p) {
+    var out = [], i, from = (p - 1) * LIMIT, to = p * LIMIT;
+    for (i = from; i < to && i < arr.length; i++) out.push(arr[i]);
     return out;
 }
 
@@ -276,38 +283,33 @@ function listByCat(kind, pg, extend) {
     if (typeof ext === "string") { try { ext = JSON.parse(ext); } catch (ex) { ext = {}; } }
     var sort = str(ext.sort) || "trending";
     if (sort !== "trending" && sort !== "latest") sort = "trending";
-    var list = [], total = 0, j, i, tmp;
+    var list = [], total = 0, j, i, all, picked;
 
-    // 1) 主接口（带宽限预算，一次成功即返回）
-    j = api("/v1/browse/catalog?sort=" + sort + "&window=week&kind=" + enc(kd) + "&page=" + p + "&limit=" + LIMIT, "GET", null, 9000);
+    // 1) 主接口 catalog（动态接口，最容易被上游 503 打死，所以预算给短）
+    j = api("/v1/browse/catalog?sort=" + sort + "&window=week&kind=" + enc(kd) + "&page=" + p + "&limit=" + LIMIT, "GET", null, 6000);
     list = mapList(j && j.cards);
     total = parseInt(str(j && j.pagination && j.pagination.total), 10);
 
-    // 2) 换另一种排序再试（服务端不同缓存键，命中概率叠加）
+    // 2) 回退到首页 feed（边缘缓存命中的概率高很多），按 content_kind 过滤后本地分页
     if (!list.length) {
-        tmp = sort === "trending" ? "latest" : "trending";
-        j = api("/v1/browse/catalog?sort=" + tmp + "&window=week&kind=" + enc(kd) + "&page=" + p + "&limit=" + LIMIT, "GET", null, 6000);
-        list = mapList(j && j.cards);
-        total = parseInt(str(j && j.pagination && j.pagination.total), 10);
-    }
-
-    // 3) 兜底：从首页 feed 里按 content_kind 过滤（独立接口，503 不同步）
-    if (!list.length && p === 1) {
-        var all = feedCards(), picked = [];
+        all = feedCards();
+        picked = [];
         for (i = 0; i < all.length; i++) {
             if (str(all[i].content_kind) === kd) picked.push(all[i]);
         }
-        list = mapList(picked);
-        if (list.length) total = list.length;
+        // feed 里没有该分类专区（如纪录片）时不做错位兜底，宁可空页也不串味
+        list = mapList(slicePage(picked, p));
+        total = picked.length;
+        if (list.length) CAT_CACHE[kd] = mapList(picked);
     }
 
-    // 4) 兜底：沿用上次成功的结果
-    if (!list.length && CAT_CACHE[kd]) list = CAT_CACHE[kd];
-    if (list.length && p === 1) CAT_CACHE[kd] = list;
+    // 3) 兜底：上次成功结果
+    if (!list.length && CAT_CACHE[kd]) list = slicePage(CAT_CACHE[kd], p);
 
-    if (!(total > 0)) total = p * LIMIT + (list.length >= LIMIT ? LIMIT : 0);
-    var pc = Math.max(p + (list.length >= LIMIT ? 1 : 0), Math.ceil(total / LIMIT));
-    return { list: list, page: p, pagecount: pc, limit: LIMIT, total: total };
+    if (!list.length) return { list: [], page: p, pagecount: p, limit: LIMIT, total: 0 };
+    if (!(total > 0)) total = list.length * 4;
+    var pc = Math.max(p + (list.length >= LIMIT ? 1 : 0), Math.ceil(total / LIMIT), p);
+    return { list: list, page: p, pagecount: pc, limit: LIMIT, total: Math.max(total, list.length) };
 }
 
 function homeVod() {
@@ -423,68 +425,7 @@ function search(wd, quick, pg) {
     return JSON.stringify({ list: list, page: 1, pagecount: 1, limit: list.length, total: list.length });
 }
 
-function __jsEvalReturn() {
+export function __jsEvalReturn() {
     return { init: init, home: home, homeVod: homeVod, category: category,
              detail: detail, play: play, search: search };
-}
-
-/**
- * ===== 诊断版：把设备上真实发生的请求结果直接显示成卡片 =====
- * 不看日志也能判断：是 503 抖动、401 签名被拒、403 被 WAF 拦、还是 req 抛异常/没带 header。
- */
-var DBG_LAST_ERR = "";
-
-function dbgTry(path, method, body, withHeaders, timeLimit) {
-    var ts = str(new Date().getTime()), nonce = nonceHex(), hd = {}, opt, resp, txt;
-    if (withHeaders) {
-        hd = {
-            "User-Agent": UA,
-            "x-ai-movie-timestamp": ts,
-            "x-ai-movie-nonce": nonce,
-            "x-ai-movie-signature": signOf(method, path, ts, nonce),
-            "x-ai-movie-client-name": CLIENT_NAME,
-            "x-ai-movie-client-version": CLIENT_VER,
-            "x-ai-movie-protocol-version": PROTOCOL_VER
-        };
-    } else {
-        hd = { "User-Agent": UA };
-    }
-    opt = { async: false, timeout: timeLimit || 4000, headers: hd };
-    if (method === "POST") { opt.method = "POST"; opt.body = body == null ? "{}" : str(body); hd["Content-Type"] = "application/json"; }
-    try {
-        resp = req(BASE + path, opt);
-        txt = typeof resp === "string" ? resp : (resp && resp.content ? String(resp.content) : "[非字符串:" + typeof resp + "]");
-        return txt;
-    } catch (ex) {
-        DBG_LAST_ERR = "抛出异常: " + (ex && ex.message ? ex.message : str(ex));
-        return "";
-    }
-}
-
-function dbgHead(t) {
-    var s = str(t).replace(/[\r\n\t]+/g, " ").replace(/\s{2,}/g, " ");
-    return s ? s.substring(0, 64) : "（空响应）";
-}
-
-function listByCat(kind, pg, extend) {
-    var list = [], path = "/v1/browse/catalog?sort=trending&window=week&kind=" + enc(str(kind || "series")) + "&page=1&limit=24";
-    var start = nowMs(), n = 0, txt = "", s = "";
-    var end = start + 8000;
-    while (nowMs() < end) {
-        n++;
-        txt = dbgTry(path, "GET", null, true, 3500);
-        s = txt ? txt.replace(/^\s+/, "") : "";
-        if (s.charAt(0) === "{") break;
-        spin(150);
-    }
-    list.push({ vod_id: "dbg1", vod_name: "①签" + n + "次/" + (nowMs() - start) + "ms " + dbgHead(txt), vod_pic: "", vod_remarks: "带签名 " + (txt ? str(txt).length : 0) + "字节" });
-
-    var t2 = dbgTry(path, "GET", null, false, 4000);
-    list.push({ vod_id: "dbg2", vod_name: "②裸UA " + dbgHead(t2), vod_pic: "", vod_remarks: "不带签名 " + (t2 ? str(t2).length : 0) + "字节" });
-
-    var t3 = dbgTry("/v1/users/anonymous", "POST", "{}", true, 4000);
-    list.push({ vod_id: "dbg3", vod_name: "③anon " + dbgHead(t3), vod_pic: "", vod_remarks: "POST 空 body" });
-
-    list.push({ vod_id: "dbg4", vod_name: "④err " + (DBG_LAST_ERR || "无异常"), vod_pic: "", vod_remarks: "req类型 " + (typeof req) + " 域名 " + BASE.replace(/^https?:\/\//, "") });
-    return { list: list, page: 1, pagecount: 1, limit: 4, total: 4 };
 }
