@@ -233,7 +233,10 @@ function category(tid, pg, filter, extend) {
 }
 
 function detail(ids) {
-    var id = str((ids && ids[0]) || "").replace(/[^\d]/g, "");
+    // 真机 csp_/drpy2 传入的 ids 可能是数组也可能是单个字符串；直接 ids[0] 会把 "702" 截成 "7"
+    var raw = str(Array.isArray(ids) ? ids[0] : ids);
+    var dm = raw.match(/\/detail\/(\d+)\.html/i);
+    var id = dm ? dm[1] : raw.replace(/[^\d]/g, "");
     if (!id) return JSON.stringify({ "list": [] });
     var html = httpGet("/detail/" + id + ".html", "", 12000);
     if (!html) return JSON.stringify({ "list": [] });
