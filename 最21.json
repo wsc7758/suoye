@@ -27,6 +27,21 @@
       "changeable": 1
     },
     {
+      "key": "AppDramaPingguo",
+      "name": "🍎小苹果线路一",
+      "type": 3,
+      "api": "https://cdn.jsdelivr.net/gh/wsc7758/suoye@main/js/xpg_drama.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "changeable": 1,
+      "ext": {
+        "site": "https://xpgandroid03-1372779881.cos.ap-beijing.myqcloud.com/app_xpg_android.txt"
+      },
+      "timeout": 12,
+      "playerType": 1
+    },
+    {
       "key": "dmxq2",
       "name": "大米星球",
       "type": 3,
@@ -162,18 +177,82 @@
       "playerType": 1
     },
     {
-      "key": "AppDramaPingguo",
-      "name": "🍎小苹果短剧",
+      "key": "tuxiaobei",
+      "name": "📚儿童┃兔小贝",
       "type": 3,
-      "api": "https://cdn.jsdelivr.net/gh/wsc7758/suoye@main/js/xpg_drama.js",
+      "api": "https://cdn.jsdelivr.net/gh/wsc7758/suoye@main/js/兔小贝.js",
+      "searchable": 0,
+      "quickSearch": 0,
+      "filterable": 0,
+      "changeable": 1,
+      "ext": {
+        "site": "https://www.tuxiaobei.com"
+      },
+      "timeout": 12,
+      "playerType": 1
+    },
+    {
+      "key": "bili_kids",
+      "name": "📚少儿┃教育",
+      "type": 3,
+      "api": "https://cdn.jsdelivr.net/gh/wsc7758/suoye@main/js/B站教育.js",
       "searchable": 1,
-      "quickSearch": 1,
+      "quickSearch": 0,
       "filterable": 1,
       "changeable": 1,
       "ext": {
-        "site": "https://xpgandroid03-1372779881.cos.ap-beijing.myqcloud.com/app_xpg_android.txt"
+        "site": "https://www.bilibili.com",
+        "preset": "kids"
       },
-      "timeout": 12,
+      "timeout": 15,
+      "playerType": 1
+    },
+    {
+      "key": "bili_primary",
+      "name": "📚小学┃课堂",
+      "type": 3,
+      "api": "https://cdn.jsdelivr.net/gh/wsc7758/suoye@main/js/B站教育.js",
+      "searchable": 1,
+      "quickSearch": 0,
+      "filterable": 1,
+      "changeable": 1,
+      "ext": {
+        "site": "https://www.bilibili.com",
+        "preset": "primary"
+      },
+      "timeout": 15,
+      "playerType": 1
+    },
+    {
+      "key": "bili_junior",
+      "name": "📚初中┃课堂",
+      "type": 3,
+      "api": "https://cdn.jsdelivr.net/gh/wsc7758/suoye@main/js/B站教育.js",
+      "searchable": 1,
+      "quickSearch": 0,
+      "filterable": 1,
+      "changeable": 1,
+      "ext": {
+        "site": "https://www.bilibili.com",
+        "preset": "junior"
+      },
+      "timeout": 15,
+      "playerType": 1
+    },
+    {
+      "key": "bili_senior",
+      "name": "📚高中┃课堂",
+      "type": 3,
+      "api": "https://cdn.jsdelivr.net/gh/wsc7758/suoye@main/js/B站教育.js",
+      "searchable": 1,
+      "quickSearch": 0,
+      "filterable": 1,
+      "changeable": 1,
+      "ext": {
+        "site": "https://www.bilibili.com",
+        "preset": "senior"
+      },
+      "timeout": 15,
       "playerType": 1
     }
   ],
