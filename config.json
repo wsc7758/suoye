@@ -210,7 +210,7 @@
       "key": "libvio",
       "name": "立播LIBVIO",
       "type": 3,
-      "api": "https://cdn.jsdelivr.net/gh/wsc7758/suoye@main/js/libvio.js",
+      "api": "https://cdn.jsdelivr.net/gh/wsc7758/suoye@main/js/libvio_v2.js",
       "searchable": 1,
       "quickSearch": 1,
       "changeable": 1,
