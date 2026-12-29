@@ -90,13 +90,13 @@
       "key": "zhuijutu",
       "name": "追剧兔影视",
       "type": 3,
-      "api": "https://cdn.jsdelivr.net/gh/wsc7758/suoye@4976dca3c1bc6cd66a19872879b940ee5fe81356/js/zhuijutu.js",
+      "api": "https://cdn.jsdelivr.net/gh/wsc7758/suoye@8deda05d9fb46c8a41ec651daff439e179c31ef0/js/zhuijutu.js",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1,
       "changeable": 1,
-      "ext": { 
-        "site": "https://zhuijutu.cc" 
+      "ext": {
+        "site": "https://zhuijutu.cc"
       },
       "timeout": 12,
       "playerType": 1
@@ -313,21 +313,6 @@
         "preset": "senior"
       },
       "timeout": 15,
-      "playerType": 1
-    },
-    {
-      "key": "zhuijutu",
-      "name": "追剧兔影视",
-      "type": 3,
-      "api": "https://cdn.jsdelivr.net/gh/wsc7758/suoye@4976dca3c1bc6cd66a19872879b940ee5fe81356/js/zhuijutu.js",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1,
-      "changeable": 1,
-      "ext": {
-        "site": "https://zhuijutu.cc"
-      },
-      "timeout": 12,
       "playerType": 1
     }
   ],
