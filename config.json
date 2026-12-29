@@ -211,7 +211,7 @@
    "name": "立播LIBVIO",
    "type": 3,
    "api": "csp_LibvioGuard",
-   "jar": "https://gh-proxy.org/https://raw.githubusercontent.com/wsc7758/suoye/main/jar/libvio_spider.jpg;md5;2be402b1868d595df10583a9fa1b98cf",
+   "jar": "https://gh-proxy.org/https://raw.githubusercontent.com/wsc7758/suoye/main/jar/libvio_spider.jpg",
    "searchable": 1,
    "quickSearch": 1,
    "changeable": 1,
