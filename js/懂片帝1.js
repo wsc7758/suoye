@@ -423,7 +423,68 @@ function search(wd, quick, pg) {
     return JSON.stringify({ list: list, page: 1, pagecount: 1, limit: list.length, total: list.length });
 }
 
-export function __jsEvalReturn() {
+function __jsEvalReturn() {
     return { init: init, home: home, homeVod: homeVod, category: category,
              detail: detail, play: play, search: search };
+}
+
+/**
+ * ===== 诊断版：把设备上真实发生的请求结果直接显示成卡片 =====
+ * 不看日志也能判断：是 503 抖动、401 签名被拒、403 被 WAF 拦、还是 req 抛异常/没带 header。
+ */
+var DBG_LAST_ERR = "";
+
+function dbgTry(path, method, body, withHeaders, timeLimit) {
+    var ts = str(new Date().getTime()), nonce = nonceHex(), hd = {}, opt, resp, txt;
+    if (withHeaders) {
+        hd = {
+            "User-Agent": UA,
+            "x-ai-movie-timestamp": ts,
+            "x-ai-movie-nonce": nonce,
+            "x-ai-movie-signature": signOf(method, path, ts, nonce),
+            "x-ai-movie-client-name": CLIENT_NAME,
+            "x-ai-movie-client-version": CLIENT_VER,
+            "x-ai-movie-protocol-version": PROTOCOL_VER
+        };
+    } else {
+        hd = { "User-Agent": UA };
+    }
+    opt = { async: false, timeout: timeLimit || 4000, headers: hd };
+    if (method === "POST") { opt.method = "POST"; opt.body = body == null ? "{}" : str(body); hd["Content-Type"] = "application/json"; }
+    try {
+        resp = req(BASE + path, opt);
+        txt = typeof resp === "string" ? resp : (resp && resp.content ? String(resp.content) : "[非字符串:" + typeof resp + "]");
+        return txt;
+    } catch (ex) {
+        DBG_LAST_ERR = "抛出异常: " + (ex && ex.message ? ex.message : str(ex));
+        return "";
+    }
+}
+
+function dbgHead(t) {
+    var s = str(t).replace(/[\r\n\t]+/g, " ").replace(/\s{2,}/g, " ");
+    return s ? s.substring(0, 64) : "（空响应）";
+}
+
+function listByCat(kind, pg, extend) {
+    var list = [], path = "/v1/browse/catalog?sort=trending&window=week&kind=" + enc(str(kind || "series")) + "&page=1&limit=24";
+    var start = nowMs(), n = 0, txt = "", s = "";
+    var end = start + 8000;
+    while (nowMs() < end) {
+        n++;
+        txt = dbgTry(path, "GET", null, true, 3500);
+        s = txt ? txt.replace(/^\s+/, "") : "";
+        if (s.charAt(0) === "{") break;
+        spin(150);
+    }
+    list.push({ vod_id: "dbg1", vod_name: "①签" + n + "次/" + (nowMs() - start) + "ms " + dbgHead(txt), vod_pic: "", vod_remarks: "带签名 " + (txt ? str(txt).length : 0) + "字节" });
+
+    var t2 = dbgTry(path, "GET", null, false, 4000);
+    list.push({ vod_id: "dbg2", vod_name: "②裸UA " + dbgHead(t2), vod_pic: "", vod_remarks: "不带签名 " + (t2 ? str(t2).length : 0) + "字节" });
+
+    var t3 = dbgTry("/v1/users/anonymous", "POST", "{}", true, 4000);
+    list.push({ vod_id: "dbg3", vod_name: "③anon " + dbgHead(t3), vod_pic: "", vod_remarks: "POST 空 body" });
+
+    list.push({ vod_id: "dbg4", vod_name: "④err " + (DBG_LAST_ERR || "无异常"), vod_pic: "", vod_remarks: "req类型 " + (typeof req) + " 域名 " + BASE.replace(/^https?:\/\//, "") });
+    return { list: list, page: 1, pagecount: 1, limit: 4, total: 4 };
 }
