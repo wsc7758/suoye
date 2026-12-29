@@ -190,6 +190,21 @@
       },
       "timeout": 15,
       "playerType": 1
+    },
+    {
+      "key": "wencai",
+      "name": "共享文采",
+      "type": 3,
+      "api": "https://cdn.jsdelivr.net/gh/wsc7758/suoye@main/js/wencai.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "changeable": 1,
+      "ext": {
+        "site": "https://www.hellorlgzf7sn.com"
+      },
+      "timeout": 10,
+      "playerType": 1
     }
   ],
   "parses": [
