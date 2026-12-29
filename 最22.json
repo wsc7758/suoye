@@ -42,6 +42,38 @@
       "playerType": 1
     },
     {
+  "sites": [
+    {
+      "key": "dubk",
+      "name": "🍎小苹果线路二",
+      "type": 3,
+      "api": "https://cdn.jsdelivr.net/gh/wsc7758/suoye@main/js/小苹果线路二.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0,
+      "changeable": 1,
+      "ext": {
+        "site": "https://api.dbokutv.com"
+      },
+      "timeout": 12,
+      "playerType": 1
+    },
+    {
+      "key": "apprj",
+      "name": "🍎小苹果线路三",
+      "type": 3,
+      "api": "https://cdn.jsdelivr.net/gh/wsc7758/suoye@main/js/小苹果线路三.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "changeable": 1,
+      "ext": {
+        "site": "http://v.rbotv.cn"
+      },
+      "timeout": 15,
+      "playerType": 1
+    }
+    {
       "key": "dmxq2",
       "name": "大米星球",
       "type": 3,
