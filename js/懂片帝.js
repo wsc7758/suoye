@@ -124,50 +124,61 @@ function signOf(method, path, ts, nonce) {
     return hmacHex(HMAC_KEY, str(method).toUpperCase() + "\n" + path + "\n" + ts + "\n" + nonce);
 }
 
-/** 签名请求：返回响应文本（GET/POST 都支持），对 envoy 503 做重试 */
-function fetchText(path, method, body) {
+/** 单次签名请求（宽限 timeout 毫秒） */
+function attempt(path, method, timeLimit) {
+    var ts = str(new Date().getTime());
+    var nonce = nonceHex();
+    var body = arguments.length > 3 ? arguments[3] : null;
+    var hd = {
+        "User-Agent": UA,
+        "x-ai-movie-timestamp": ts,
+        "x-ai-movie-nonce": nonce,
+        "x-ai-movie-signature": signOf(method, path, ts, nonce),
+        "x-ai-movie-client-name": CLIENT_NAME,
+        "x-ai-movie-client-version": CLIENT_VER,
+        "x-ai-movie-protocol-version": PROTOCOL_VER
+    };
+    var opt = { async: false, timeout: timeLimit || 3500, headers: hd }, resp;
+    if (method === "POST") {
+        opt.method = "POST";
+        opt.body = body == null ? "{}" : str(body);
+        hd["Content-Type"] = "application/json";
+    }
+    try {
+        resp = req(BASE + path, opt);
+        return typeof resp === "string" ? resp : (resp && resp.content ? String(resp.content) : "");
+    } catch (ex) { return ""; }
+}
+
+function nowMs() { return new Date().getTime(); }
+
+/** 空转等待（QuickJS 无 sleep） */
+function spin(ms) {
+    var end = nowMs() + ms;
+    while (nowMs() < end) { }
+}
+
+/**
+ * 带重试的签名请求：该站 envoy 上游会间歇性 503（实测单次成功率仅 50% 左右），
+ * 所以在预算时间内反复重试，直到拿到 JSON 为止。
+ */
+function fetchText(path, method, body, budget) {
     method = str(method || "GET").toUpperCase();
-    var tries = 4, i, ts, nonce, hd, resp, txt;
-    for (i = 0; i < tries; i++) {
-        ts = str(new Date().getTime());
-        nonce = nonceHex();
-        hd = {
-            "User-Agent": UA,
-            "x-ai-movie-timestamp": ts,
-            "x-ai-movie-nonce": nonce,
-            "x-ai-movie-signature": signOf(method, path, ts, nonce),
-            "x-ai-movie-client-name": CLIENT_NAME,
-            "x-ai-movie-client-version": CLIENT_VER,
-            "x-ai-movie-protocol-version": PROTOCOL_VER
-        };
-        txt = "";
-        try {
-            var opt = { async: false, timeout: 15000, headers: hd };
-            if (method === "POST") {
-                opt.method = "POST";
-                opt.body = body == null ? "{}" : str(body);
-                hd["Content-Type"] = "application/json";
-            }
-            resp = req(BASE + path, opt);
-            txt = typeof resp === "string" ? resp : (resp && resp.content ? String(resp.content) : "");
-        } catch (ex) { txt = ""; }
-        if (txt && txt.replace(/^\s+/, "").charAt(0) === "{") return txt;
-        if (txt && /upstream connect error|error code: 50\d|503/.test(txt)) continue;
-        if (txt && /invalid_request_signature|401/.test(txt)) continue;
-        if (!txt) continue;
-        return txt;
+    var end = nowMs() + (budget || 12000), txt = "", s;
+    while (nowMs() < end) {
+        txt = attempt(path, method, 3500, body);
+        s = txt ? txt.replace(/^\s+/, "") : "";
+        if (s.charAt(0) === "{") return txt;
+        if (s && !/upstream connect error|error code: 5\d\d|invalid_request_signature|401|429|503/.test(s)) return txt;
+        spin(120);
     }
     return txt || "";
 }
 
-function api(path, method, body) {
-    var txt = "", j = null, k;
-    for (k = 0; k < 3; k++) {
-        txt = fetchText(path, method, body);
-        j = null;
-        try { j = JSON.parse(txt); } catch (ex) { j = null; }
-        if (j && !j.error) return j;
-    }
+function api(path, method, body, budget) {
+    var txt = fetchText(path, method, body, budget), j = null;
+    try { j = JSON.parse(txt); } catch (ex) { j = null; }
+    if (j && j.error) return null;
     return j;
 }
 
@@ -245,19 +256,58 @@ function home(filter) {
     return JSON.stringify({ class: classList(), filters: FILTERS });
 }
 
+/** 上次成功结果缓存：全部请求都撞 503 时兜底，避免整页空白 */
+var CAT_CACHE = {};
+
+function feedCards() {
+    var j = api("/v1/feed/home?scope=public&mode=preview&sections=8&cards=12", "GET", null, 9000);
+    var secs = (j && j.sections) || [], out = [], i, k, cards;
+    for (i = 0; i < secs.length; i++) {
+        cards = secs[i].cards || [];
+        for (k = 0; k < cards.length; k++) out.push(cards[k]);
+    }
+    return out;
+}
+
 function listByCat(kind, pg, extend) {
-    var p = /^[1-9]\d*$/.test(str(pg)) ? parseInt(pg, 10) : 1;
+    var p = /^[1-9]\d*$/.test(str(pg)) ? parseInt(str(pg), 10) : 1;
+    var kd = str(kind || "series");
     var ext = extend || {};
     if (typeof ext === "string") { try { ext = JSON.parse(ext); } catch (ex) { ext = {}; } }
     var sort = str(ext.sort) || "trending";
     if (sort !== "trending" && sort !== "latest") sort = "trending";
-    var path = "/v1/browse/catalog?sort=" + sort + "&window=week&kind=" + enc(str(kind || "series")) +
-        "&page=" + p + "&limit=" + LIMIT;
-    var j = api(path, "GET");
-    var list = mapList(j && j.cards);
-    var total = parseInt(str(j && j.pagination && j.pagination.total), 10);
+    var list = [], total = 0, j, i, tmp;
+
+    // 1) 主接口（带宽限预算，一次成功即返回）
+    j = api("/v1/browse/catalog?sort=" + sort + "&window=week&kind=" + enc(kd) + "&page=" + p + "&limit=" + LIMIT, "GET", null, 9000);
+    list = mapList(j && j.cards);
+    total = parseInt(str(j && j.pagination && j.pagination.total), 10);
+
+    // 2) 换另一种排序再试（服务端不同缓存键，命中概率叠加）
+    if (!list.length) {
+        tmp = sort === "trending" ? "latest" : "trending";
+        j = api("/v1/browse/catalog?sort=" + tmp + "&window=week&kind=" + enc(kd) + "&page=" + p + "&limit=" + LIMIT, "GET", null, 6000);
+        list = mapList(j && j.cards);
+        total = parseInt(str(j && j.pagination && j.pagination.total), 10);
+    }
+
+    // 3) 兜底：从首页 feed 里按 content_kind 过滤（独立接口，503 不同步）
+    if (!list.length && p === 1) {
+        var all = feedCards(), picked = [];
+        for (i = 0; i < all.length; i++) {
+            if (str(all[i].content_kind) === kd) picked.push(all[i]);
+        }
+        list = mapList(picked);
+        if (list.length) total = list.length;
+    }
+
+    // 4) 兜底：沿用上次成功的结果
+    if (!list.length && CAT_CACHE[kd]) list = CAT_CACHE[kd];
+    if (list.length && p === 1) CAT_CACHE[kd] = list;
+
     if (!(total > 0)) total = p * LIMIT + (list.length >= LIMIT ? LIMIT : 0);
-    return { list: list, page: p, pagecount: Math.max(p + (list.length >= LIMIT ? 1 : 0), Math.ceil(total / LIMIT)), limit: LIMIT, total: total };
+    var pc = Math.max(p + (list.length >= LIMIT ? 1 : 0), Math.ceil(total / LIMIT));
+    return { list: list, page: p, pagecount: pc, limit: LIMIT, total: total };
 }
 
 function homeVod() {
@@ -324,13 +374,22 @@ function play(flag, id, vipFlags) {
     var parts = str(id).split("@@"), token = str(parts[parts.length - 1]);
     if (!token) return JSON.stringify({ parse: 0, url: "", header: {} });
     if (/^https?:/.test(token)) return JSON.stringify({ parse: 0, url: token, header: PLAY_HEADER });
-    var j = api("/v1/playback/resolve/" + enc(token) + "?view=compact", "GET");
-    var lines = (j && j.line_options) || [], list = sortLines(lines), i, u, r, real;
+
+    // 该站 503 抖动剧烈，播放接口在总预算 20s 内反复重取线路表
+    var end = nowMs() + 20000, lines = [], j = null, i, u, r, real, list;
+    while (nowMs() < end) {
+        j = api("/v1/playback/resolve/" + enc(token) + "?view=compact", "GET", null, 6000);
+        lines = (j && j.line_options) || [];
+        if (lines.length) break;
+        spin(150);
+    }
+    list = sortLines(lines);
     for (i = 0; i < list.length && i < 14; i++) {
         u = str(list[i].url);
         if (!u) continue;
         if (/^resolve:\/\//.test(u)) {
-            r = api("/v1/playback/resolve-line?view=compact", "POST", JSON.stringify({ ticket: u.substring(10) }));
+            if (nowMs() > end) break;
+            r = api("/v1/playback/resolve-line?view=compact", "POST", JSON.stringify({ ticket: u.substring(10) }), 5000);
             real = str(r && r.line && r.line.url);
             if (real && /^https?:/.test(real) && isMedia(real)) {
                 return JSON.stringify({ parse: 0, url: real, header: PLAY_HEADER });
@@ -341,7 +400,6 @@ function play(flag, id, vipFlags) {
             return JSON.stringify({ parse: 0, url: u, header: PLAY_HEADER });
         }
     }
-    // 兜底：第一条 resolve 断言失败时，用 token 自身再试一次直连
     return JSON.stringify({ parse: 0, url: "", header: PLAY_HEADER });
 }
 
@@ -369,4 +427,3 @@ export function __jsEvalReturn() {
     return { init: init, home: home, homeVod: homeVod, category: category,
              detail: detail, play: play, search: search };
 }
-//（注：内容由AI生成）
