@@ -72,6 +72,21 @@
       "playerType": 1
     },
     {
+      "key": "DongPian",
+      "name": "🍎小苹果线路六",
+      "type": 3,
+      "api": "https://cdn.jsdelivr.net/gh/wsc7758/suoye@main/js/小苹果线路六.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "changeable": 1,
+      "ext": {
+        "site": "https://dongpian17.com"
+      },
+      "timeout": 15,
+      "playerType": 1
+    },
+    {
       "key": "dmxq2",
       "name": "大米星球",
       "type": 3,
