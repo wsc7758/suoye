@@ -87,6 +87,21 @@
       "playerType": 1
     },
     {
+      "key": "libvio",
+      "name": "LIBVIO",
+      "type": 3,
+      "api": "https://cdn.jsdelivr.net/gh/wsc7758/suoye@main/js/LIBVIO.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0,
+      "changeable": 1,
+      "ext": {
+        "site": "https://www.libvio.pw"
+       },
+      "timeout": 20,
+      "playerType": 1
+    },
+    {
       "key": "dmxq2",
       "name": "大米星球",
       "type": 3,
@@ -241,9 +256,9 @@
       "name": "📚少儿┃教育",
       "type": 3,
       "api": "https://cdn.jsdelivr.net/gh/wsc7758/suoye@main/js/B站教育.js",
-      "searchable": 1,
+      "searchable": 0,
       "quickSearch": 0,
-      "filterable": 1,
+      "filterable": 0,
       "changeable": 1,
       "ext": {
         "site": "https://www.bilibili.com",
@@ -257,9 +272,9 @@
       "name": "📚小学┃课堂",
       "type": 3,
       "api": "https://cdn.jsdelivr.net/gh/wsc7758/suoye@main/js/B站教育.js",
-      "searchable": 1,
+      "searchable": 0,
       "quickSearch": 0,
-      "filterable": 1,
+      "filterable": 0,
       "changeable": 1,
       "ext": {
         "site": "https://www.bilibili.com",
@@ -273,9 +288,9 @@
       "name": "📚初中┃课堂",
       "type": 3,
       "api": "https://cdn.jsdelivr.net/gh/wsc7758/suoye@main/js/B站教育.js",
-      "searchable": 1,
+      "searchable": 0,
       "quickSearch": 0,
-      "filterable": 1,
+      "filterable": 0,
       "changeable": 1,
       "ext": {
         "site": "https://www.bilibili.com",
@@ -289,9 +304,9 @@
       "name": "📚高中┃课堂",
       "type": 3,
       "api": "https://cdn.jsdelivr.net/gh/wsc7758/suoye@main/js/B站教育.js",
-      "searchable": 1,
+      "searchable": 0,
       "quickSearch": 0,
-      "filterable": 1,
+      "filterable": 0,
       "changeable": 1,
       "ext": {
         "site": "https://www.bilibili.com",
