@@ -87,18 +87,18 @@
       "playerType": 1
     },
     {
-      "key": "libvio",
-      "name": "立播LIBVIO",
+      "key": "zhuijutu",
+      "name": "追剧兔影视",
       "type": 3,
-      "api": "csp_LibvioGuard",
-      "jar": "https://gh-proxy.org/https://raw.githubusercontent.com/wsc7758/suoye/main/jar/libvio_spider.jpg",
+      "api": "https://cdn.jsdelivr.net/gh/wsc7758/suoye@4976dca3c1bc6cd66a19872879b940ee5fe81356/js/zhuijutu.js",
       "searchable": 1,
       "quickSearch": 1,
+      "filterable": 1,
       "changeable": 1,
-      "ext": {
-        "site": "https://www.libvio.pw"
+      "ext": { 
+        "site": "https://zhuijutu.cc" 
       },
-      "timeout": 20,
+      "timeout": 12,
       "playerType": 1
     },
     {
