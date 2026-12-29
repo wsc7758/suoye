@@ -57,6 +57,7 @@ function yearValues() {
 
 var HOME_HTML = "";
 var HOME_LIST = "";
+var LAST_DIAG = "";
 
 function init(cfg) {
     try {
@@ -108,9 +109,14 @@ function httpGet(path, referer, timeout) {
             "Referer": referer || (SITE_HOST + "/")
         };
         var resp = req(url, { async: false, timeout: timeout || 12000, headers: headers });
-        return typeof resp === "string" ? resp
+        var text = typeof resp === "string" ? resp
             : (resp && typeof resp === "object" ? String(resp.content || resp.body || resp.data || "") : String(resp == null ? "" : resp));
-    } catch (ex) { return ""; }
+        LAST_DIAG = "len=" + text.length + " head=" + text.substring(0, 120).replace(/[\r\n<>]/g, " ");
+        return text;
+    } catch (ex) {
+        LAST_DIAG = "req exception: " + String(ex);
+        return "";
+    }
 }
 
 function jsonGet(path, referer) {
@@ -136,19 +142,18 @@ function jq(s, key) {
 // <p class="vod-title mb-0">一瓯春</p> <p class="vod-subtitle mb-0">...</p>
 function parseVodCards(html) {
     var list = [];
-    var re = /<a\s+href="\/detail\/(\d+)\.html"[^>]*>([\s\S]*?)<\/a>/g;
+    var re = /<a\s[^>]*href=["']\/detail\/(\d+)\.html["'][^>]*>([\s\S]*?)<\/a>/gi;
     var m, seen = {};
     while ((m = re.exec(html)) !== null) {
         var block = m[2];
-        if (block.indexOf("vod-card") < 0) continue;
         var id = m[1];
         if (seen[id]) continue;
-        seen[id] = 1;
-        var title = clean((block.match(/class="vod-title[^"]*"[^>]*>([\s\S]*?)<\/p>/) || [])[1]);
+        var title = clean((block.match(/class=["'][^"']*vod-title[^"']*["'][^>]*>([\s\S]*?)<\/p>/i) || [])[1]);
         if (!title) continue;
-        var pic = clean((block.match(/<img\s+src="([^"]+)"/i) || [])[1]);
-        var sub = clean((block.match(/class="vod-subtitle[^"]*"[^>]*>([\s\S]*?)<\/p>/) || [])[1]);
-        var badge = clean((block.match(/class="vod-badge[^"]*"[^>]*>([\s\S]*?)<\/span>/) || [])[1]);
+        seen[id] = 1;
+        var pic = clean((block.match(/<img\s+src=["']([^"']+)["']/i) || [])[1]);
+        var sub = clean((block.match(/class=["'][^"']*vod-subtitle[^"']*["'][^>]*>([\s\S]*?)<\/p>/i) || [])[1]);
+        var badge = clean((block.match(/class=["'][^"']*vod-badge[^"']*["'][^>]*>([\s\S]*?)<\/span>/i) || [])[1]);
         var vod = { "vod_id": id, "vod_name": title, "vod_pic": absUrl(pic) };
         if (sub) {
             if (/^\d+(\.\d+)?$/.test(sub)) vod.vod_score = sub;
@@ -157,7 +162,7 @@ function parseVodCards(html) {
             vod.vod_remarks = badge;
         }
         // 可选评分角标（如 vod-badge-score）
-        var score = clean((block.match(/vod-badge-score[^"]*"[^>]*>([\s\S]*?)<\/span>/) || [])[1]);
+        var score = clean((block.match(/vod-badge-score[^>]*>([\s\S]*?)<\/span>/i) || [])[1]);
         if (score && /^\d+(\.\d+)?$/.test(score)) vod.vod_score = score;
         list.push(vod);
     }
@@ -182,21 +187,38 @@ function maxPage(html) {
 
 /* ---------------- 7 个接口 ---------------- */
 
-function home(filter) {
+function diagCard() {
+    return [{ "vod_id": "0", "vod_name": "首页抓取诊断", "vod_pic": "",
+        "vod_remarks": LAST_DIAG || "无响应" }];
+}
+
+function loadHomeList() {
     var html = httpGet("/", "", 10000);
+    var list = parseVodCards(html);
+    if (!list.length) {
+        // 首页区块模板变动或被拦时，退回频道 1 的 SSR 卡片列表
+        html = httpGet("/filter?channel=1&sort=hot&page=1", "", 12000);
+        list = parseVodCards(html);
+    }
     HOME_HTML = html;
-    HOME_LIST = JSON.stringify(limitList(parseVodCards(html), 30));
+    var cards = list.length ? limitList(list, 30) : diagCard();
+    HOME_LIST = JSON.stringify(cards);
+    return cards;
+}
+
+function home(filter) {
     var cls = [];
     for (var i = 0; i < CLASSES.length; i++) {
         cls.push({ "type_id": CLASSES[i][0], "type_name": CLASSES[i][1] });
     }
-    return JSON.stringify({ "class": cls, "filters": FILTERS, "list": JSON.parse(HOME_LIST || "[]") });
+    return JSON.stringify({ "class": cls, "filters": FILTERS, "list": HOME_LIST ? JSON.parse(HOME_LIST) : loadHomeList() });
 }
 
 function homeVod() {
     if (!HOME_LIST) {
-        var html = HOME_HTML || httpGet("/", "", 10000);
-        HOME_LIST = JSON.stringify(limitList(parseVodCards(html), 30));
+        var list = (HOME_HTML && parseVodCards(HOME_HTML)) || [];
+        HOME_LIST = JSON.stringify(limitList(list, 30));
+        if (!list.length) HOME_LIST = JSON.stringify(loadHomeList());
     }
     return "{\"list\":" + (HOME_LIST || "[]") + "}";
 }
