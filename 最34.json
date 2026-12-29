@@ -88,9 +88,9 @@
     },
     {
       "key": "libvio",
-      "name": "立播LIBVIO",
+      "name": "立播",
       "type": 3,
-      "api": "https://cdn.jsdelivr.net/gh/wsc7758/suoye@main/js/立播.js",
+      "api": "https://cdn.jsdelivr.net/gh/wsc7758/suoye@main/js/立播1.js",
       "searchable": 1,
       "quickSearch": 1,
       "changeable": 1,
