@@ -14,17 +14,17 @@
   ],
   "sites": [
     {
-      "key": "豆瓣",
-      "name": "🍎小苹果主线路",
+      "key": "douban",
+      "name": "豆瓣榜单",
       "type": 3,
-      "api": "https://fastly.jsdelivr.net/gh/wsc7758/suoye@main/lib/drpy2.min.js",
-      "timeout": 10,
-      "searchable": 0,
-      "quickSearch": 0,
+      "api": "https://fastly.jsdelivr.net/gh/wsc7758/suoye@main/js/豆瓣榜单.js",
+      "timeout": 12,
+      "searchable": 1,
+      "quickSearch": 1,
       "filterable": 0,
       "playerType": 1,
-      "ext": "https://fastly.jsdelivr.net/gh/wsc7758/suoye@main/js/豆瓣.js",
-      "changeable": 0
+      ext": "https://www.douban.com",
+      "changeable": 1
     },
     {
       "key": "dmxq2",
