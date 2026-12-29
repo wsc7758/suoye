@@ -175,6 +175,21 @@
       },
       "timeout": 12,
       "playerType": 1
+    },
+    {
+      "key": "dongpian15",
+      "name": "懂片帝AI",
+      "type": 3,
+      "api": "https://cdn.jsdelivr.net/gh/wsc7758/suoye@main/js/dongpian15.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "changeable": 1,
+      "ext": {
+        "site": "https://dongpian15.com"
+      },
+      "timeout": 15,
+      "playerType": 1
     }
   ],
   "parses": [
