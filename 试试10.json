@@ -207,18 +207,18 @@
       "playerType": 1
     },
     {
-      "key": "qqys01",
-      "name": "千千影视",
+      "key": "qinghe", 
+      "name": "青禾影视", 
       "type": 3,
-      "api": "https://gh-proxy.org/https://raw.githubusercontent.com/wsc7758/suoye/main/js/千千影视.js",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1,
-      "ext": {
-        "site": "https://qqys01.com"
-      },
-      "timeout": 8,
+      "api": "https://cdn.jsdelivr.net/gh/wsc7758/suoye@main/js/qinghe.js",
+      "searchable": 1, 
+      "quickSearch": 1, 
+      "filterable": 1, 
       "changeable": 1,
+      "ext": { 
+        "site": "https://qh3.movie1080.online,https://qh2.movie1080.online,https://qh1.movie1080.online" 
+      },
+      "timeout": 15, 
       "playerType": 1
     },
     {
