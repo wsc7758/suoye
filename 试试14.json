@@ -96,7 +96,7 @@
       "filterable": 1, 
       "changeable": 1,
       "ext": { 
-        "site": "https://zhu3.xiguatv.xyz" 
+        "site": "https://zhu3.xiguatv.xyz,https://zhu2.xiguatv.xyz,https://zhu1.xiguatv.xyz,https://by1.xiguatv.xyz,https://by2.xiguatv.xyz" 
       },
       "timeout": 15, 
       "playerType": 1
