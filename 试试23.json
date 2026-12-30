@@ -105,7 +105,7 @@
       "key":"fanqe",
       "name":"番茄酱影视",
       "type":3,
-      "api":"https://cdn.jsdelivr.net/gh/wsc7758/suoye@main/js/fanqe.js",
+      "api":"https://cdn.jsdelivr.net/gh/wsc7758/suoye@main/js/fanqe1.js",
       "searchable":1,
       "quickSearch":1,
       "filterable":1,
