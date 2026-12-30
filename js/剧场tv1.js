@@ -67,7 +67,7 @@ function httpReq(path, method, body, referer) {
             "Origin": SITE_HOST,
             "Referer": referer || (SITE_HOST + "/")
         };
-        var opt = { async: false, timeout: 15000, headers: headers };
+        var opt = { async: false, timeout: 8000, headers: headers };
         if (m === "POST") {
             opt.method = "POST";
             headers["Content-Type"] = "application/json";
@@ -223,14 +223,12 @@ function home(filter) {
 }
 
 function homeVod() {
-    var all = parseCards(httpGet("/")), list = [], i, checked = 0;
-    // 首页混有 share 网盘源与 30013 业务错误源，现取现验保证推荐位均可播
-    for (i = 0; i < all.length && list.length < 4 && checked < 8; i++) {
-        try { if (playableFirst(all[i].vod_id)) list.push(all[i]); } catch (ex) {}
-        checked++;
-    }
-    if (!list.length) list = all.slice(0, 4);
-    return JSON.stringify({ list: list });
+    // 首页推荐只做一次 SSR 抓取：原先对每个候选串行执行 playableFirst
+    //（/play + ticket + resolve + 可能的 m3u8 展开），最多 8×4 次同步请求，
+    // 直接把首页与分类栏渲染拖慢十几秒。不可播线路已在 detail() 的
+    // sortedUsableLines 与 play() 的补救逻辑中过滤，无需在首页预验。
+    var all = parseCards(httpGet("/"));
+    return JSON.stringify({ list: all.slice(0, 8) });
 }
 
 function category(tid, pg, filter, extend) {
