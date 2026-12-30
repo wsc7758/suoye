@@ -2294,8 +2294,7 @@ function detail(ids) {
     var tm;
     while ((tm = tre.exec(html)) !== null) tabNames[parseInt(tm[1], 10)] = clean(tm[2]);
 
-    var froms = [];
-    var playUrls = [];
+    var lines = [];
     var panelRe = /id="source-(\d+)"[\s\S]*?(?=id="source-\d+"|<div class="detail-card|<div class="vod-section-header)/g;
     var pm;
     while ((pm = panelRe.exec(html)) !== null) {
@@ -2308,8 +2307,21 @@ function detail(ids) {
             eps.push(clean(em[4]) + "$" + em[1] + "|" + em[2] + "|" + em[3]);
         }
         if (!eps.length) continue;
-        froms.push(tabNames[idx] || ("线路" + (froms.length + 1)));
-        playUrls.push(eps.join("#"));
+        lines.push({ name: tabNames[idx] || ("线路" + (lines.length + 1)), urls: eps.join("#") });
+    }
+    // 「自建线路」置顶，其余线路保持页面原有先后顺序
+    var froms = [], playUrls = [], li;
+    for (li = 0; li < lines.length; li++) {
+        if (lines[li].name.indexOf("自建") >= 0) {
+            froms.push(lines[li].name);
+            playUrls.push(lines[li].urls);
+        }
+    }
+    for (li = 0; li < lines.length; li++) {
+        if (lines[li].name.indexOf("自建") < 0) {
+            froms.push(lines[li].name);
+            playUrls.push(lines[li].urls);
+        }
     }
 
     var vod = {
