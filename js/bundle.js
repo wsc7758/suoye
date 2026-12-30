@@ -6539,7 +6539,8 @@ function play(flag, id, flags) {
 }
 /* 搜索相关性过滤：站点搜索接口普遍按单字模糊匹配，
    如搜「云初令」会返回大量只含「初」或「令」的无关影片。
-   这里统一要求完整命中关键词，或中文关键词的每个字都命中；
+   这里统一要求完整命中关键词，或中文关键词的每个字按顺序命中
+   （保序子序列，允许中间插字，顺序不可颠倒）；
    英文/数字关键词只认完整命中，避免单字母误匹配。 */
 function __tbNorm(s) {
     return String(s || "").toLowerCase()
@@ -6552,15 +6553,17 @@ function __tbScore(name, key) {
     var idx = n.indexOf(k);
     if (idx >= 0) return 1000 - idx;
     if (/^[a-z0-9]+$/.test(k)) return 0;
-    var chars = [];
+    var cn = 0;
     for (var i = 0; i < k.length; i++) {
-        var ch = k.charAt(i);
-        if (/[\u3400-\u9fff]/.test(ch) && chars.indexOf(ch) < 0) chars.push(ch);
+        if (/[\u3400-\u9fff]/.test(k.charAt(i))) cn++;
     }
-    if (chars.length < 2) return 0;
-    var hit = 0;
-    for (var j = 0; j < chars.length; j++) if (n.indexOf(chars[j]) >= 0) hit++;
-    return hit === chars.length ? 500 + hit : 0;
+    if (cn < 2) return 0;
+    // 保序子序列：关键词每个字符按原顺序依次命中，顺序不可颠倒
+    var pos = 0;
+    for (var j = 0; j < n.length && pos < k.length; j++) {
+        if (n.charAt(j) === k.charAt(pos)) pos++;
+    }
+    return pos === k.length ? 500 + cn : 0;
 }
 
 function __tbFilterSearch(raw, key) {
