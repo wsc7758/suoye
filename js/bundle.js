@@ -6537,8 +6537,54 @@ function detail(ids) { return __TB_CUR ? __TB_CUR.detail(ids) : __tbFail("detail
 function play(flag, id, flags) {
     return __TB_CUR ? __TB_CUR.play(flag, id, flags) : __tbFail("play");
 }
+/* 搜索相关性过滤：站点搜索接口普遍按单字模糊匹配，
+   如搜「云初令」会返回大量只含「初」或「令」的无关影片。
+   这里统一要求完整命中关键词，或中文关键词的每个字都命中；
+   英文/数字关键词只认完整命中，避免单字母误匹配。 */
+function __tbNorm(s) {
+    return String(s || "").toLowerCase()
+        .replace(/[\s\u3000\u00a0·・\-—_:：()（）\[\]【】《》<>「」『』.,，。!！?？'’"“”\/\\|｜+&*#~`@$%^=]/g, "");
+}
+
+function __tbScore(name, key) {
+    var n = __tbNorm(name), k = __tbNorm(key);
+    if (!n || !k) return 0;
+    var idx = n.indexOf(k);
+    if (idx >= 0) return 1000 - idx;
+    if (/^[a-z0-9]+$/.test(k)) return 0;
+    var chars = [];
+    for (var i = 0; i < k.length; i++) {
+        var ch = k.charAt(i);
+        if (/[\u3400-\u9fff]/.test(ch) && chars.indexOf(ch) < 0) chars.push(ch);
+    }
+    if (chars.length < 2) return 0;
+    var hit = 0;
+    for (var j = 0; j < chars.length; j++) if (n.indexOf(chars[j]) >= 0) hit++;
+    return hit === chars.length ? 500 + hit : 0;
+}
+
+function __tbFilterSearch(raw, key) {
+    if (!raw || !key) return raw;
+    var d;
+    try { d = JSON.parse(raw); } catch (ex) { return raw; }
+    if (!d || Object.prototype.toString.call(d.list) !== "[object Array]" || !d.list.length) return raw;
+    var scored = [];
+    for (var i = 0; i < d.list.length; i++) {
+        var v = d.list[i];
+        if (!v) continue;
+        var sc = __tbScore(v.vod_name || v.name || "", key);
+        if (sc > 0) scored.push({ v: v, s: sc });
+    }
+    scored.sort(function (a, b) { return b.s - a.s; });
+    d.list = [];
+    for (var j = 0; j < scored.length; j++) d.list.push(scored[j].v);
+    if (typeof d.total === "number") d.total = scored.length;
+    return JSON.stringify(d);
+}
+
 function search(key, quick, pg) {
-    return __TB_CUR ? __TB_CUR.search(key, quick, pg) : __tbFail("search");
+    if (!__TB_CUR) return __tbFail("search");
+    return __tbFilterSearch(__TB_CUR.search(key, quick, pg), key);
 }
 
 export function __jsEvalReturn() {
