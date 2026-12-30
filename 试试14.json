@@ -87,6 +87,21 @@
       "playerType": 1
     },
     {
+      "key": "xiguatv", 
+      "name": "西瓜TV", 
+      "type": 3,
+      "api": "https://cdn.jsdelivr.net/gh/wsc7758/suoye@main/js/xiguatv.js",
+      "searchable": 1, 
+      "quickSearch": 1, 
+      "filterable": 1, 
+      "changeable": 1,
+      "ext": { 
+        "site": "https://zhu3.xiguatv.xyz" 
+      },
+      "timeout": 15, 
+      "playerType": 1
+    }, 
+    {
       "key": "zhuijutu",
       "name": "追剧兔影视",
       "type": 3,
