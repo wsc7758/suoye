@@ -162,21 +162,6 @@
       "playerType": 1
     },
     {
-      "key": "4kcz",
-      "name": "厂长资源",
-      "type": 3,
-      "api": "https://cdn.jsdelivr.net/gh/wsc7758/suoye@main/js/厂长资源2.js",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 0,
-      "changeable": 1,
-      "ext": {
-        "site": "https://www.4kcz.com,https://www.cz4k.com,https://www.czzy.top"
-      },
-      "timeout": 15,
-      "playerType": 1
-    },
-    {
       "key": "juchangtv",
       "name": "剧场tv",
       "type": 3,
