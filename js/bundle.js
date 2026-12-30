@@ -6554,7 +6554,7 @@ function init(cfg) {
     var c = __tbParseExt(cfg);
     var isSite = (c.ext !== undefined || !!c.key || !!c.api);
     var e = isSite ? __tbParseExt(c.ext) : c;
-    var id = String(e.pkg || e.id || c.pkg || c.id || "");
+    var id = String(e.pkg || e.id || c.pkg || c.id || c.key || "");
     __TB_NAME = id;
     __TB_ERR = "";
     __TB_CUR = null;
