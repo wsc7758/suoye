@@ -204,16 +204,16 @@
       "playerType": 1
     },
     {
-      "key": "fanqe",
-      "name": "番茄酱影视",
+      "key": "dmxq2",
+      "name": "大米星球",
       "type": 3,
-      "api": "https://cdn.jsdelivr.net/gh/wsc7758/suoye@main/js/fanqe.js",
+      "api": "https://cdn.jsdelivr.net/gh/wsc7758/suoye@main/js/大米星球.js",
       "searchable": 1,
       "quickSearch": 1,
-      "filterable": 1,
+      "filterable": 0,
       "changeable": 1,
       "ext": {
-        "site": "https://fanqe.cc"
+        "site": "https://www.dmxq2.cc"
       },
       "timeout": 12,
       "playerType": 1
