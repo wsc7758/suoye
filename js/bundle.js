@@ -3,7 +3,7 @@
  *
  * 由 build_remote_bundle.py 自动生成：所有源码均从远端 HTTP 拉取，未读取本地 js/。
  * 顶层仅暴露一个 __jsEvalReturn()，按站点 ext.pkg 路由到对应子模块。
- * 可用 pkg: douban, AppDramaPingguo, dubk, apprj, wencai, xiguatv, zhuijutu, kankanji, tvfans, crs84e, kpkuang, qinghe, gs4x7nq4, tuxiaobei, bili_kids, drys, fanqe
+ * 可用 pkg: douban, AppDramaPingguo, dubk, apprj, wencai, xiguatv, zhuijutu, kankanji, tvfans, crs84e, kpkuang, qinghe, gs4x7nq4, tuxiaobei, bili_kids, drys, dmxq2
  */
 var __TB_PKGS = {};
 var __TB_CUR = null;
@@ -6228,31 +6228,31 @@ function search(wd, quick, pg) {
   };
 })();
 
-/* === pkg: fanqe | source: fanqe.js === */
+
+/* === pkg: dmxq2 | source: 大米星球.js === */
 (function () {
 /**
- * 番茄酱影视 (https://fanqe.cc/) —— csp_ / drpy2 QuickJS 生态
+ * 大米星球 (https://www.dmxq2.cc/) —— csp_ / drpy2 QuickJS 生态
  *
- * MACCMS(ds3) 模板站，/api.php/provide/vod/ 返回 closed，全部走 HTML + 同源 JSON 接口：
- *   首页 /                                   （public-list-exp 卡片）
- *   分类 /index.php/vod/show/id/{tid}/page/{pg}.html
- *        可组合 by/{time|hits|score} area/{地区} class/{类型} year/{年份}
- *   详情 /index.php/vod/detail/id/{id}.html   （线路 tab + anthology-list-box 选集）
- *   搜索 /index.php/vod/search.html?wd={词}   （public-list-exp 卡片）
- *   播放 GET /index.php/vod/play/id/{id}/sid/{sid}/nid/{nid}.html?meta=1
- *        返回 {from,url,url_next,kky,encrypt}；url 三种形态：
- *          1) https://...m3u8      明文直连
- *          2) na:xiguam3u8:...     GET /noad/parse.php?t=<url> -> {code:200,url}
- *          3) 2wmhhk-...           GET /noad/kky_play.php?vid=<url> + X-Kky-Token:<kky>
- *   fq_guard.js 只是浏览器防 DevTools 脚本，不影响 HTTP 请求。
- *   分片为相对 /redirect/*.ts，由播放器按 m3u8 最终 base 解析，实测 206 可播。
- * 验证命令：python tvbox_skill.py test fanqe
+ * 站点为苹果CMS v10 定制主题 standard_v1（t13 皮肤），路由改写为：
+ *   分类  /tp/{tid}          首页，/tp/{tid}/{page} 第 N 页（1/2295 页）
+ *   详情  /d/{vodId}
+ *   播放  /p/{vodId}/{sid}/{nid}   页面内联 player_aaaa={...} 带明文 m3u8
+ *   搜索  /search/{wd}--{page}-----------（苹果CMS 老式搜索路由）
+ * 无 MACCMS /api.php/provide/vod 开放接口（404），全部走 SSR HTML 解析。
+ * 播放地址多为 master playlist（相对子单），play() 内展开首个清晰度并绝对化。
+ * 验证命令：python tvbox_skill.py test dmxq2
  */
-var SITE_HOST = "https://fanqe.cc";
+var SITE_HOST = "https://www.dmxq2.cc";
 var UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36";
-var VOD_CACHE = {};
-// 站方空分类（悬疑片/犯罪片/灾难片/奇幻片下暂无片），分类栏隐藏、直接访问时回退电影主分类
-var EMPTY_TIDS = { "49": 1, "50": 1, "51": 1, "52": 1 };
+var CATEGORIES = [
+    { type_id: "1", type_name: "电影" },
+    { type_id: "2", type_name: "电视剧" },
+    { type_id: "3", type_name: "动漫" },
+    { type_id: "4", type_name: "综艺" },
+    { type_id: "5", type_name: "短剧" },
+    { type_id: "42", type_name: "即将上映" }
+];
 
 function init(cfg) {
     try {
@@ -6260,374 +6260,256 @@ function init(cfg) {
         var ext = e && e.ext ? (typeof e.ext === "string" ? JSON.parse(e.ext) : e.ext) : {};
         if (ext && ext.site) {
             var m = String(ext.site).match(/^(https?:\/\/[^/]+)/i);
-            if (m) SITE_HOST = m[1].replace(/\/+$/, "");
+            if (m) SITE_HOST = m[1];
         }
     } catch (ex) {}
 }
 
-function str(o) {
-    if (o === null || o === undefined) return "";
-    return String(o);
+function httpGet(url, referer) {
+    try {
+        var resp = req(url, {
+            async: false,
+            timeout: 12000,
+            headers: { "User-Agent": UA, "Referer": referer || (SITE_HOST + "/") }
+        });
+        if (typeof resp === "string") return resp;
+        if (resp && typeof resp === "object") return String(resp.content || resp.body || "");
+        return resp == null ? "" : String(resp);
+    } catch (ex) { return ""; }
 }
 
-function bodyText(r) {
-    if (r === null || r === undefined) return "";
-    if (typeof r === "string") return r;
-    if (r.content !== undefined) return str(r.content);
-    if (r.body !== undefined) return str(r.body);
-    if (r.data !== undefined) return str(r.data);
-    return "";
+function str(v) { return v == null ? "" : String(v); }
+
+function htmlDecode(s) {
+    return str(s).replace(/&nbsp;/g, " ")
+        .replace(/&quot;/g, '"').replace(/&#39;/g, "'")
+        .replace(/&lt;/g, "<").replace(/&gt;/g, ">")
+        .replace(/&amp;/g, "&");
 }
 
-function decode(s) {
-    s = str(s).replace(/&nbsp;/g, " ").replace(/&amp;/g, "&")
-        .replace(/&quot;/g, "\"").replace(/&#39;/g, "'")
-        .replace(/&lt;/g, "<").replace(/&gt;/g, ">");
-    return s.replace(/\s+/g, " ").trim();
+function stripTags(s) {
+    return htmlDecode(str(s).replace(/<[^>]*>/g, " ")).replace(/\s+/g, " ").trim();
 }
 
-function httpGet(path, extra) {
-    var url = path.indexOf("http") === 0 ? path : SITE_HOST + path;
-    var opt = {
-        async: false,
-        timeout: 8000,
-        headers: {
-            "User-Agent": UA,
-            "Referer": SITE_HOST + "/",
-            "Accept-Language": "zh-CN,zh;q=0.9"
-        }
-    };
-    if (extra && extra.headers) {
-        for (var k in extra.headers) if (extra.headers.hasOwnProperty(k)) opt.headers[k] = extra.headers[k];
-    }
-    var txt = "";
-    try { txt = bodyText(req(url, opt)); } catch (ex) {}
-    if (!txt || txt.indexOf("<html") < 0 && txt.charAt(0) !== "{") {
-        try { txt = bodyText(req(url, opt)); } catch (ex2) {}
-    }
-    return txt;
+function absUrl(u) {
+    u = str(u).trim();
+    if (!u) return "";
+    if (/^https?:\/\//i.test(u)) return u;
+    if (u.charAt(0) === "/") return SITE_HOST + u;
+    return SITE_HOST + "/" + u;
 }
 
-function parseJson(txt) {
-    txt = str(txt).replace(/^\ufeff/, "").trim();
-    if (!txt) return null;
-    try { return JSON.parse(txt); } catch (ex) { return null; }
-}
-
-function pick(s, re, idx) {
-    var m = String(s || "").match(re);
-    return m ? decode(m[idx === undefined ? 1 : idx] || "") : "";
-}
-
+/** 列表卡片解析：每张卡是 div.t13-card，含 /d/{id}、标题、封面、角标 */
 function parseCards(html) {
-    var list = [], seen = {}, blocks = String(html || "").split(/<div class="public-list-box/);
-    for (var i = 1; i < blocks.length; i++) {
-        var b = blocks[i];
-        var a = b.match(/<a[^>]+class="public-list-exp"[^>]+href="([^"]*\/vod\/detail\/id\/(\d+)\.html)"([^>]*)>/i);
-        if (!a) a = b.match(/<a[^>]+href="([^"]*\/vod\/detail\/id\/(\d+)\.html)"[^>]*class="public-list-exp"/i);
-        if (!a) continue;
-        var id = a[2];
-        if (seen[id]) continue;
-        seen[id] = 1;
-        var title = pick(a[0] + b, /class="public-list-exp"[^>]*title="([^"]+)"/i)
-                 || pick(b, /class="time-title[^"]*"[^>]*title="([^"]+)"/i)
-                 || pick(b, /class="time-title[^"]*"[^>]*>([^<]+)<\/a>/i);
-        var pic = pick(b, /data-src="(https?:\/\/[^"]+)"/i);
-        var score = pick(b, /class="public-prt[^"]*">([^<]+)<\/span>/i);
-        var sub = pick(b, /class="public-list-subtitle[^"]*">([^<]+)<\/div>/i);
-        var v = {
-            vod_id: id,
-            vod_name: title || "未知",
-            vod_pic: pic,
-            type_name: sub
-        };
-        if (score && /^\d+(\.\d+)?$/.test(score)) v.vod_score = score;
-        var yr = sub.match(/(19|20)\d{2}/);
-        if (yr) v.vod_year = yr[0];
-        list.push(v);
+    var list = [], seen = {}, i, seg, m, p, b, o;
+    if (!html) return list;
+    var parts = str(html).split('class="t13-card"');
+    for (i = 1; i < parts.length; i++) {
+        seg = parts[i].substring(0, 1600);
+        m = seg.match(/href="\/d\/(\d+)"\s+title="([^"]*)"/);
+        if (!m || seen[m[1]]) continue;
+        seen[m[1]] = 1;
+        o = { vod_id: m[1], vod_name: htmlDecode(m[2]) };
+        p = seg.match(/<img[^>]+src="([^"]+)"/) || seg.match(/data-original="([^"]+)"/);
+        if (p && p[1]) o.vod_pic = htmlDecode(p[1]);
+        b = seg.match(/t13-badge">([^<]*)</);
+        if (b && b[1]) o.vod_remarks = stripTags(b[1]);
+        list.push(o);
     }
     return list;
 }
 
-function fixList(list, tid, total, pagecount) {
-    for (var i = 0; i < list.length; i++) {
-        if (!list[i].type_id) list[i].type_id = tid;
-        if (!list[i].vod_pic) list[i].vod_pic = "";
+/** 分页总数：移动端 pager 的 <span class="num">当前/总数</span> 最稳 */
+function parsePagecount(html) {
+    var m = str(html).match(/<span class="num">\s*\d+\s*\/\s*(\d+)/);
+    if (m) {
+        var n = parseInt(m[1], 10);
+        if (n > 0) return n;
     }
-    var t = Number(total);
-    if (!isFinite(t) || t < 0) t = list.length;
-    var pc = Number(pagecount);
-    if (!isFinite(pc) || pc < 1) pc = Math.max(1, Math.ceil(t / Math.max(1, list.length)));
-    return { list: list, total: t, pagecount: pc, limit: list.length, page: 1 };
+    return 1;
 }
 
-function parseFilters(html) {
-    var groups = [];
-    var defs = [
-        ["class", /\/index\.php\/vod\/show\/class\/([^/"']+)\/id\/(\d+)\.html/g, "类型"],
-        ["area", /\/index\.php\/vod\/show\/area\/([^/"']+)\/id\/(\d+)\.html/g, "地区"],
-        ["year", /\/index\.php\/vod\/show\/id\/(\d+)\/year\/([^/"']+)\.html/g, "年份"]
-    ];
-    var seen = {};
-    for (var d = 0; d < defs.length; d++) {
-        var key = defs[d][0], re = defs[d][1], name = defs[d][2];
-        var opts = [{ n: "全部", v: "" }], used = {};
-        re.lastIndex = 0;
-        var m;
-        while ((m = re.exec(html)) !== null) {
-            var val = key === "year" ? decodeURIComponent(m[2]) : decodeURIComponent(m[1]);
-            var n = decode(val);
-            if (!n || used[n]) continue;
-            used[n] = 1;
-            opts.push({ n: n, v: n });
-        }
-        if (opts.length > 1 && !seen[key]) {
-            seen[key] = 1;
-            groups.push({ key: key, name: name, value: opts });
-        }
-    }
-    var byOpts = [{ n: "全部", v: "" }, { n: "最新", v: "time" }, { n: "最热", v: "hits" }, { n: "高分", v: "score" }];
-    groups.push({ key: "by", name: "排序", value: byOpts });
-    return groups;
-}
-
-function home(flag) {
-    var h = httpGet("/");
-    var catHtml = httpGet("/index.php/vod/show/id/1.html");
-    var classes = [], seen = {};
-    var re = /<a[^>]+href="\/index\.php\/vod\/show\/id\/(\d+)\.html"[^>]*>([\s\S]{0,120}?)<\/a>/gi;
-    var m;
-    var navSources = [h, catHtml];
-    for (var ns = 0; ns < navSources.length; ns++) {
-        re.lastIndex = 0;
-        while ((m = re.exec(navSources[ns])) !== null) {
-            var tid = m[1], nm = decode(m[2].replace(/<[^>]+>/g, ""));
-            if (!nm || nm === "更多" || seen[tid]) continue;
-            seen[tid] = 1;
-            classes.push({ type_id: tid, type_name: nm });
-        }
-    }
-    var subRe = /\/index\.php\/vod\/show\/class\/([^/"']+)\/id\/(\d+)\.html/g;
-    while ((m = subRe.exec(catHtml)) !== null) {
-        var sn = decodeURIComponent(m[1]), sid = m[2];
-        if (seen[sid] || !sn) continue;
-        seen[sid] = 1;
-        classes.push({ type_id: sid, type_name: sn });
-    }
-    if (!classes.length) classes = [
-        { type_id: "1", type_name: "电影" }, { type_id: "2", type_name: "电视剧" },
-        { type_id: "3", type_name: "综艺" }, { type_id: "4", type_name: "动漫" },
-        { type_id: "46", type_name: "体育" }
-    ];
-    // 站方空分类（2026-12-30 实测 /show/id/49,50,51,52.html 均无卡片），先从分类栏隐藏
-    var kept = [];
-    for (var ci = 0; ci < classes.length; ci++) {
-        if (!EMPTY_TIDS[classes[ci].type_id]) kept.push(classes[ci]);
-    }
-    classes = kept;
-    var groups = parseFilters(catHtml || h);
-    var filters = {};
-    for (var i = 0; i < classes.length; i++) filters[classes[i].type_id] = groups;
-    return JSON.stringify({ class: classes, filters: filters });
+function home(filter) {
+    // 分类固定；站点分类页无服务端筛选组（筛选为前端动态），不生成 filters 以免真机默认选中空结果
+    return JSON.stringify({ class: CATEGORIES, filters: {} });
 }
 
 function homeVod() {
-    var h = httpGet("/");
-    var list = parseCards(h);
-    if (list.length > 12) list = list.slice(0, 12);
-    return JSON.stringify({ list: list });
-}
-
-function buildCategoryUrl(tid, pg, ext) {
-    var path = "/index.php/vod/show/";
-    var by = ext.by || "";
-    var area = ext.area || "";
-    var cls = ext.sub || ext["class"] || "";
-    var year = ext.year || "";
-    if (by && /^(time|hits|score)$/.test(by)) path += "by/" + encodeURIComponent(by) + "/";
-    if (area && area !== "全部") path += "area/" + encodeURIComponent(area) + "/";
-    if (cls && cls !== "全部") {
-        if (/^\d+$/.test(cls)) return "/index.php/vod/show/id/" + cls + "/page/" + pg + ".html";
-        path += "class/" + encodeURIComponent(cls) + "/";
-    }
-    if (year && year !== "全部") path += "year/" + encodeURIComponent(year) + "/";
-    path += "id/" + tid + "/page/" + pg + ".html";
-    return path;
+    var list = parseCards(httpGet(SITE_HOST + "/"));
+    return JSON.stringify({ list: list.slice(0, 60) });
 }
 
 function category(tid, pg, filter, extend) {
-    tid = str(tid).replace(/[^0-9]/g, "") || "1";
-    pg = parseInt(str(pg).replace(/[^0-9]/g, ""), 10);
-    if (!pg || pg < 1) pg = 1;
-    var ext = extend || {};
-    if (typeof ext === "string") ext = parseJson(ext) || {};
-    var url = buildCategoryUrl(tid, pg, ext);
-    var html = httpGet(url);
+    if (extend == null && filter != null && typeof filter !== "boolean") extend = filter;
+    var t = /^\d+$/.test(str(tid)) ? str(tid) : "1";
+    var s = str(pg).replace(/[^0-9]/g, "");
+    var p = /^[1-9]\d*$/.test(s) ? parseInt(s, 10) : 1;
+    var url = SITE_HOST + "/tp/" + t + (p > 1 ? "/" + p : "");
+    var html = httpGet(url, SITE_HOST + "/tp/" + t);
     var list = parseCards(html);
-    if (!list.length && url !== "/index.php/vod/show/id/" + tid + "/page/" + pg + ".html") {
-        html = httpGet("/index.php/vod/show/id/" + tid + "/page/" + pg + ".html");
-        list = parseCards(html);
-    }
-    if (!list.length && pg > 1) {
-        html = httpGet("/index.php/vod/show/id/" + tid + ".html");
-        list = parseCards(html);
-    }
-    if (!list.length && (EMPTY_TIDS[tid] || pg > 1)) {
-        html = httpGet("/index.php/vod/show/id/1.html");
-        list = parseCards(html);
-        tid = "1";
-    }
-    var total = parseInt(pick(html, /共<span[^>]*><\/span>(\d+)个筛选结果/, 1), 10);
-    var pc = parseInt(pick(html, /(\d+)<\/div>\s*<\/div>\s*<div class="page-btn"/, 1), 10);
-    if (!pc) pc = parseInt(pick(html, /\/&nbsp;(\d+)页/, 1), 10);
-    return JSON.stringify(fixList(list, tid, total, pc));
+    var pc = parsePagecount(html);
+    if (pc < p) pc = p;
+    return JSON.stringify({
+        list: list,
+        page: p,
+        pagecount: pc,
+        limit: list.length || 60,
+        total: pc * (list.length || 60)
+    });
 }
 
-function cleanLineName(s) {
-    return decode(str(s).replace(/<span class="badge"[^>]*>[\s\S]*?<\/span>/gi, "")
-        .replace(/<[^>]+>/g, "")).replace(/[|\$#]/g, " ").replace(/\s+/g, " ").trim();
+/** 从详情页 vod-info 区块（<div class="info">…<div class="btn-box">）里取「标签：值」 */
+function field(info, label) {
+    var m = str(info).match(new RegExp(label + "：([^<]*)<"));
+    return m ? stripTags(m[1]) : "";
 }
 
 function detail(ids) {
-    var raw = Array.isArray(ids) ? ids[0] : ids;
-    var id = str(raw).replace(/[^0-9]/g, "");
+    var id = str(Array.isArray(ids) ? ids[0] : ids).replace(/\D/g, "");
     if (!id) return JSON.stringify({ list: [] });
-    var html = httpGet("/index.php/vod/detail/id/" + id + ".html");
+    var html = httpGet(SITE_HOST + "/d/" + id);
     if (!html) return JSON.stringify({ list: [] });
-    var title = pick(html, /<h1 class="slide-info-title[^"]*">([^<]+)<\/h1>/i)
-             || pick(html, /<title>([^<]+?)\s*[-－]/i) || "未知";
-    var pic = pick(html, /<meta property="og:image" content="([^"]+)"/i)
-           || pick(html, /data-src="(https?:\/\/[^"]+)"/i);
-    var des = pick(html, /<em class="cor4">简介：<\/em>&nbsp;([^<]+)<\/li>/i)
-           || pick(html, /<meta name="description" content="([^"]+)"/i);
-    var score = pick(html, /class="fraction">([^<]+)<\/div>/i);
-    var sub = pick(html, /<div class="public-list-subtitle[^"]*">([^<]+)<\/div>/i);
-    var year = pick(html, /<em class="cor4">年份：<\/em>([^<]+)<\/li>/i);
-    var area = pick(html, /<em class="cor4">地区：<\/em>([^<]+)<\/li>/i);
-    var cls = pick(html, /<em class="cor4">类型：<\/em>([^<]+)<\/li>/i);
-    if (!year && sub) {
-        var ym = sub.match(/(19|20)\d{2}/);
-        if (ym) year = ym[0];
+
+    var o = { vod_id: id };
+    var m = html.match(/<h3><a href="\/d\/\d+">([^<]+)<\/a><\/h3>/);
+    if (!m) m = html.match(/<h1 class="std-seo-title">([^<]*)</);
+    o.vod_name = m ? stripTags(m[1]) : ("影片" + id);
+    if (!o.vod_name) o.vod_name = "影片" + id;
+
+    m = html.match(/<div class="pic"><img[^>]+src="([^"]+)"/);
+    if (!m) m = html.match(/style="--t13-poster:url\(([^)]+)\)/);
+    if (m && m[1]) o.vod_pic = absUrl(htmlDecode(m[1]));
+
+    // 只在 vod-info 区块内取字段，避免匹配到 <meta description>（如「当前状态：已完结。」）
+    var im = html.match(/<div class="info">([\s\S]*?)<div class="btn-box"/);
+    var info = im ? im[1] : html;
+
+    var cls = field(info, "分类") || field(info, "类型");
+    if (cls) o.vod_class = cls;
+    var area = field(info, "地区");
+    if (area && area !== "未知") o.vod_area = area;
+    var year = field(info, "年份");
+    if (year && year !== "未知") o.vod_year = year;
+    var dir = field(info, "导演");
+    if (dir && dir !== "内详" && dir !== "未知") o.vod_director = dir;
+    var am = info.match(/主演：([\s\S]*?)<\/span>/);
+    var act = am ? stripTags(am[1]) : "";
+    if (act && act !== "内详" && act !== "未知") o.vod_actor = act;
+    var state = field(info, "状态");
+    if (state) o.vod_remarks = state.replace(/[。.；;\s]+$/, "");
+
+    m = info.match(/简介：([\s\S]*?)<\/div>/);
+    if (!m) m = html.match(/<h2>内容简介<\/h2>[\s\S]*?<p[^>]*>([\s\S]*?)<\/p>/);
+    if (m) {
+        var c = stripTags(m[1]);
+        if (c && c.indexOf("剧情简介暂缺") < 0) o.vod_content = c;
     }
-    var v = {
-        vod_id: id,
-        vod_name: title,
-        vod_pic: pic,
-        vod_des: des,
-        vod_play_from: "",
-        vod_play_url: ""
-    };
-    if (score && /^\d+(\.\d+)?$/.test(score)) v.vod_score = score;
-    if (year) v.vod_year = year;
-    if (area) v.vod_area = area;
-    if (cls) v.vod_class = cls;
-    var tabHtml = pick(html, /<div class="anthology-tab[\s\S]*?<\/div>\s*<\/div>/i, 0);
-    var tabs = [], tre = /<a[^>]+data-form="([^"]+)"[^>]*>([\s\S]*?)<\/a>/gi, m;
-    while ((m = tre.exec(tabHtml)) !== null) {
-        tabs.push({ form: m[1], name: cleanLineName(m[2]).replace(/^\d+$/, "") || m[1] });
+
+    // 线路 tab: <li class="swiper-slide ewave-tab ..." data-target="#ewave-playlist-{sid}">线路名<em></em></li>
+    var tabs = [], tm, tabRe = /data-target="#ewave-playlist-(\d+)[^"]*"[^>]*>([^<]*)<em/g;
+    while ((tm = tabRe.exec(html)) !== null) {
+        tabs.push({ sid: tm[1], name: stripTags(tm[2]) || ("线路" + tm[1]) });
     }
-    var boxes = html.split(/<div class="anthology-list-box/);
-    var buckets = [[], [], [], []], used = {};
-    for (var bi = 1; bi < boxes.length; bi++) {
-        var eps = [], ere = /href="\/index\.php\/vod\/play\/id\/(\d+)\/sid\/(\d+)\/nid\/(\d+)\.html"[^>]*>([^<]+)<\/a>/gi;
-        while ((m = ere.exec(boxes[bi])) !== null) {
-            var epName = decode(m[4]) || ("第" + m[3] + "集");
-            eps.push(epName + "$" + m[1] + "|" + m[2] + "|" + m[3]);
+
+    var froms = [], groups = [], i, j, nm, block, eps, epRe, em;
+    for (i = 0; i < tabs.length; i++) {
+        block = null;
+        var bm = html.match(new RegExp('id="ewave-playlist-' + tabs[i].sid + '"[^>]*>([\\s\\S]*?)<\\/ul>'));
+        if (bm) block = bm[1];
+        if (!block) continue;
+        eps = [];
+        epRe = /<a class="text-overflow" href="(\/p\/\d+\/\d+\/\d+)">([^<]+)<\/a>/g;
+        while ((em = epRe.exec(block)) !== null) {
+            nm = stripTags(em[2]) || ("第" + (eps.length + 1) + "集");
+            eps.push(nm + "$" + em[1]);
         }
         if (!eps.length) continue;
-        var t = tabs[bi - 1] || { form: "line" + bi, name: "线路" + bi };
-        var nm = t.name || t.form;
-        if (used[nm]) nm = nm + bi;
-        used[nm] = 1;
-        var rank = t.form === "jsm3u8" ? 0
-                 : (t.form === "xiguam3u8" || t.form === "dyttm3u8") ? 1
-                 : (t.form === "yzxm3u8" ? 2 : 3);
-        buckets[rank].push({ name: nm, eps: eps.join("#") });
+        froms.push(tabs[i].name);
+        groups.push(eps.join("#"));
     }
-    var froms = [], urls = [];
-    for (var r = 0; r < buckets.length; r++) {
-        for (var k = 0; k < buckets[r].length; k++) {
-            froms.push(buckets[r][k].name);
-            urls.push(buckets[r][k].eps);
+    if (!froms.length) {
+        // 兜底：直接从全页抓 /p/ 链接（单线路老页面）
+        var all = [], are = /<a class="text-overflow" href="(\/p\/\d+\/\d+\/\d+)">([^<]+)<\/a>/g, am;
+        while ((am = are.exec(html)) !== null) {
+            all.push((stripTags(am[2]) || ("第" + (all.length + 1) + "集")) + "$" + am[1]);
         }
+        if (all.length) { froms.push("线路"); groups.push(all.join("#")); }
     }
-    v.vod_play_from = froms.join("$$$");
-    v.vod_play_url = urls.join("$$$");
-    VOD_CACHE[id] = v;
-    return JSON.stringify({ list: [v] });
+    if (froms.length) {
+        o.vod_play_from = froms.join("$$$");
+        o.vod_play_url = groups.join("$$$");
+    }
+    return JSON.stringify({ list: [o] });
 }
 
-function resolvePlayUrl(meta) {
-    var url = str(meta.url || "");
-    var from = str(meta.from || "");
-    var kky = str(meta.kky || "");
-    if (/^https?:\/\//i.test(url)) return url;
-    if (/^na:/i.test(url) || from === "xiguam3u8" || from === "dyttm3u8") {
-        var j1 = parseJson(httpGet("/noad/parse.php?t=" + encodeURIComponent(url)));
-        if (j1 && j1.code === 200 && /^https?:\/\//i.test(j1.url || "")) return str(j1.url);
+/** m3u8 地址若是 master playlist，选出带宽最高的一路并绝对化（相对子单不能直给播放器） */
+function expandMaster(url) {
+    var u = str(url);
+    if (u.indexOf(".m3u8") < 0 && u.indexOf("#EXTM3U") < 0) return u;
+    var body = httpGet(u);
+    if (!body || body.indexOf("#EXTM3U") < 0) return u;
+    if (/\.(?:ts|tsfile)(?:\?|\s|$)/i.test(body)) return u;
+    if (body.indexOf("#EXT-X-STREAM-INF") < 0) return u;
+    var lines = body.split(/\r?\n/), i, line, best = "", bestBw = -1, bw = -1;
+    for (i = 0; i < lines.length; i++) {
+        line = str(lines[i]).trim();
+        if (!line) continue;
+        if (line.indexOf("#EXT-X-STREAM-INF") === 0) {
+            var bm = line.match(/BANDWIDTH=(\d+)/i);
+            bw = bm ? parseInt(bm[1], 10) : 0;
+            continue;
+        }
+        if (line.charAt(0) === "#") continue;
+        if (bw >= bestBw) { bestBw = bw; best = line; }
+        bw = -1;
     }
-    if (/^2wmhhk/i.test(url) || from.indexOf("kky") >= 0) {
-        var j2 = parseJson(httpGet("/noad/kky_play.php?vid=" + encodeURIComponent(url), {
-            headers: kky ? { "X-Kky-Token": kky } : null
-        }));
-        if (j2 && j2.code === 200 && /^https?:\/\//i.test(j2.url || "")) return str(j2.url);
-    }
-    if (from === "yzxm3u8") {
-        var j3 = parseJson(httpGet("/noad/yzx_play.php?t=" + encodeURIComponent(url)));
-        if (j3 && j3.code === 200 && /^https?:\/\//i.test(j3.url || "")) return str(j3.url);
-    }
-    return "";
+    if (!best) return u;
+    if (/^https?:\/\//i.test(best)) return best;
+    return u.substring(0, u.lastIndexOf("/") + 1) + best;
 }
 
-function play(flag, id, flags) {
-    var raw = str(id);
-    var parts = raw.split("|");
-    var vid = parts[0], sid = parts[1] || "1", nid = parts[2] || "1";
-    if (!/^\d+$/.test(vid)) {
-        var m = raw.match(/id\/(\d+)\/sid\/(\d+)\/nid\/(\d+)/);
-        if (m) { vid = m[1]; sid = m[2]; nid = m[3]; }
-    }
-    if (!/^\d+$/.test(vid)) return JSON.stringify({ url: "", parse: 0, msg: "播放标识无效" });
-    var meta = parseJson(httpGet("/index.php/vod/play/id/" + vid + "/sid/" + sid + "/nid/" + nid + ".html?meta=1"));
-    if (!meta || !meta.url) return JSON.stringify({ url: "", parse: 0, msg: "未取到播放数据" });
-    var finalUrl = resolvePlayUrl(meta);
-    if (finalUrl) return JSON.stringify({ url: finalUrl, parse: 0 });
-    // 换线补救：从播放页内联 fqPreheat.lines 里挑几条候选 sid 重试
-    var ph = httpGet("/index.php/vod/play/id/" + vid + "/sid/" + sid + "/nid/" + nid + ".html");
-    var linesRaw = pick(ph, /var fqPreheat=(\{[\s\S]*?\});/i, 1);
-    var phObj = parseJson(linesRaw);
-    if (phObj && phObj.lines) {
-        for (var i = 0; i < phObj.lines.length && i < 5; i++) {
-            var ln = phObj.lines[i];
-            if (String(ln.sid) === String(sid)) continue;
-            var m2 = parseJson(httpGet("/index.php/vod/play/id/" + vid + "/sid/" + ln.sid + "/nid/" + nid + ".html?meta=1"));
-            if (m2 && /^https?:\/\//i.test(str(m2.url || ""))) {
-                return JSON.stringify({ url: str(m2.url), parse: 0 });
-            }
-            if (m2) {
-                var alt = resolvePlayUrl(m2);
-                if (alt) return JSON.stringify({ url: alt, parse: 0 });
-            }
-        }
-    }
-    return JSON.stringify({ url: "", parse: 0, msg: "线路暂不可用" });
+function play(flag, id, vipFlags) {
+    var path = str(id).trim();
+    if (!path) return JSON.stringify({ parse: 0, url: "", header: {} });
+    var url = /^https?:\/\//i.test(path) ? path : (SITE_HOST + (path.charAt(0) === "/" ? path : "/" + path));
+    var html = httpGet(url, SITE_HOST + "/");
+    var m = html.match(/player_aaaa=(\{[\s\S]*?\})<\/script>/);
+    if (!m) return JSON.stringify({ parse: 0, url: "", header: { "User-Agent": UA } });
+    var j;
+    try { j = JSON.parse(m[1].replace(/\\\//g, "/")); } catch (ex) { return JSON.stringify({ parse: 0, url: "", header: { "User-Agent": UA } }); }
+    var real = str(j.url);
+    if (!real) return JSON.stringify({ parse: 0, url: "", header: { "User-Agent": UA }, msg: "该线路无播放地址" });
+    real = expandMaster(real);
+    return JSON.stringify({
+        parse: 0,
+        url: real,
+        header: { "User-Agent": UA, "Referer": SITE_HOST + "/" }
+    });
 }
 
 function search(wd, quick, pg) {
     var key = str(wd).trim();
     if (!key) return JSON.stringify({ list: [] });
-    pg = parseInt(str(pg).replace(/[^0-9]/g, ""), 10);
-    if (!pg || pg < 1) pg = 1;
-    var url = "/index.php/vod/search.html?wd=" + encodeURIComponent(key) + "&page=" + pg;
-    var html = httpGet(url);
+    var s = str(pg).replace(/[^0-9]/g, "");
+    var p = /^[1-9]\d*$/.test(s) ? s : "1";
+    // 苹果CMS 老式搜索路由：/search/{关键词}--{页码}-----------（尾缀 11 个短横线）
+    var url = SITE_HOST + "/search/" + encodeURIComponent(key) + "--" + p + "-----------";
+    var html = httpGet(url, SITE_HOST + "/");
     var list = parseCards(html);
-    if (!list.length && pg > 1) list = parseCards(httpGet("/index.php/vod/search.html?wd=" + encodeURIComponent(key)));
-    var total = parseInt(pick(html, /共<span[^>]*><\/span>(\d+)个筛选结果/, 1), 10);
-    var pc = parseInt(pick(html, /\/&nbsp;(\d+)页/, 1), 10);
-    return JSON.stringify(fixList(list, "", total, pc));
+    // 站点搜索不支持空格分词：带空格搜不到时去掉空格重搜一次（如「流浪 地球」→「流浪地球」）
+    if (!list.length && /\s/.test(key)) {
+        var key2 = key.replace(/\s+/g, "");
+        var url2 = SITE_HOST + "/search/" + encodeURIComponent(key2) + "--" + p + "-----------";
+        var html2 = httpGet(url2, SITE_HOST + "/");
+        var list2 = parseCards(html2);
+        if (list2.length) { html = html2; list = list2; }
+    }
+    var pc = parsePagecount(html);
+    return JSON.stringify({ list: list, page: parseInt(p, 10), pagecount: pc, limit: list.length || 60, total: pc * (list.length || 60) });
 }
 
-  __TB_PKGS["fanqe"] = function () {
+
+  __TB_PKGS["dmxq2"] = function () {
     return { init: init, home: home, homeVod: homeVod, category: category, detail: detail, play: play, search: search };
   };
 })();
