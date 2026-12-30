@@ -163,7 +163,7 @@
     },
     {
       "key": "juchangtv",
-      "name": "剧场tv",
+      "name": "剧场tv1",
       "type": 3,
       "api": "https://cdn.jsdelivr.net/gh/wsc7758/suoye@main/js/剧场tv.js",
       "searchable": 1,
