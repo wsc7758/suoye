@@ -157,22 +157,6 @@
       "playerType": 1
     },
     {
-      "key": "dmxq2",
-      "name": "大米影视",
-      "type": 3,
-      "api": "https://fastly.jsdelivr.net/gh/wsc7758/suoye@dcfd92459db5481effe9865bdb1254a02f1eb87a/js/bundle.js",
-      "ext": {
-        "site": "https://www.dmxq2.cc",
-        "pkg": "dmxq2"
-      },
-      "timeout": 10,
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 0,
-      "changeable": 1,
-      "playerType": 1
-    },
-    {
       "key": "kankanji",
       "name": "看看影视",
       "type": 3,
@@ -205,19 +189,33 @@
       "playerType": 1
     },
     {
-      "key": "juchangtv",
-      "name": "剧场影视",
+      "key": "drys",
+      "name": "多乐影院",
       "type": 3,
-      "api": "https://fastly.jsdelivr.net/gh/wsc7758/suoye@dcfd92459db5481effe9865bdb1254a02f1eb87a/js/bundle.js",
+      "api": "https://cdn.jsdelivr.net/gh/wsc7758/suoye@main/js/drys.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0,
+      "changeable": 1,
       "ext": {
-        "site": "https://www.juchangtv.cc",
-        "pkg": "juchangtv"
+        "site": "https://www.drys.top"
       },
       "timeout": 12,
+      "playerType": 1
+    },
+    {
+      "key": "fanqe",
+      "name": "番茄酱影视",
+      "type": 3,
+      "api": "https://cdn.jsdelivr.net/gh/wsc7758/suoye@main/js/fanqe.js",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1,
       "changeable": 1,
+      "ext": {
+        "site": "https://fanqe.cc"
+      },
+      "timeout": 12,
       "playerType": 1
     },
     {
