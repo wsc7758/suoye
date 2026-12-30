@@ -1,12 +1,11 @@
 {
   "spider": "",
-  "notice": "本接口仅用于个人测试，如有收费请勿相信！",
   "headers": {
     "User-Agent": "Dalvik/2.1.0 (Linux; U; Android 11; TVBox_takagen99_20260227-1116-armeabi-generic-java)"
   },
   "lives": [
     {
-      "name": "平台直播",
+      "name": "小苹果直播",
       "type": 0,
       "url": "http://118.89.172.248:8025/jar/zb.php",
       "playerType": 1
@@ -15,34 +14,34 @@
   "sites": [
     {
       "key": "douban",
-      "name": "🍎小苹果主力站",
+      "name": "🍎小苹果主力站｜免费测试，禁止收费！",
       "type": 3,
       "api": "https://fastly.jsdelivr.net/gh/wsc7758/suoye@main/js/bundle.js",
-      "timeout": 10,
-      "searchable": 0,
-      "quickSearch": 0,
-      "filterable": 0,
-      "playerType": 1,
       "ext": {
         "pkg": "douban",
         "site": "https://www.douban.com"
       },
-      "changeable": 1
+      "timeout": 10,
+      "searchable": 0,
+      "quickSearch": 0,
+      "filterable": 0,
+      "changeable": 1,
+      "playerType": 1
     },
     {
       "key": "AppDramaPingguo",
       "name": "🍎小苹果线路一",
       "type": 3,
       "api": "https://fastly.jsdelivr.net/gh/wsc7758/suoye@main/js/bundle.js",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1,
-      "changeable": 1,
       "ext": {
         "site": "https://xpgandroid03-1372779881.cos.ap-beijing.myqcloud.com/app_xpg_android.txt",
         "pkg": "AppDramaPingguo"
       },
       "timeout": 10,
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "changeable": 1,
       "playerType": 1
     },
     {
@@ -50,15 +49,15 @@
       "name": "🍎小苹果线路二",
       "type": 3,
       "api": "https://fastly.jsdelivr.net/gh/wsc7758/suoye@main/js/bundle.js",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 0,
-      "changeable": 1,
       "ext": {
         "site": "https://api.dbokutv.com",
         "pkg": "dubk"
       },
       "timeout": 10,
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0,
+      "changeable": 1,
       "playerType": 1
     },
     {
@@ -66,15 +65,15 @@
       "name": "🍎小苹果线路三",
       "type": 3,
       "api": "https://fastly.jsdelivr.net/gh/wsc7758/suoye@main/js/bundle.js",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1,
-      "changeable": 1,
       "ext": {
         "site": "http://v.rbotv.cn",
         "pkg": "apprj"
       },
       "timeout": 12,
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "changeable": 1,
       "playerType": 1
     },
     {
@@ -82,15 +81,15 @@
       "name": "🍎小苹果线路四",
       "type": 3,
       "api": "https://fastly.jsdelivr.net/gh/wsc7758/suoye@main/js/bundle.js",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1,
-      "changeable": 1,
       "ext": {
         "site": "https://crs84e.com",
         "pkg": "crs84e"
       },
       "timeout": 10,
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "changeable": 1,
       "playerType": 1
     },
     {
@@ -98,15 +97,15 @@
       "name": "🍎小苹果线路五",
       "type": 3,
       "api": "https://fastly.jsdelivr.net/gh/wsc7758/suoye@main/js/bundle.js",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 0,
-      "changeable": 1,
       "ext": {
         "site": "https://www.gs4x7nq4.com",
         "pkg": "gs4x7nq4"
       },
       "timeout": 10,
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0,
+      "changeable": 1,
       "playerType": 1
     },
     {
@@ -114,15 +113,15 @@
       "name": "文采影视",
       "type": 3,
       "api": "https://fastly.jsdelivr.net/gh/wsc7758/suoye@main/js/bundle.js",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1,
-      "changeable": 1,
       "ext": {
         "site": "https://www.hellorlgzf7sn.com",
         "pkg": "wencai"
       },
       "timeout": 12,
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "changeable": 1,
       "playerType": 1
     },
     {
@@ -130,15 +129,15 @@
       "name": "西瓜影视",
       "type": 3,
       "api": "https://fastly.jsdelivr.net/gh/wsc7758/suoye@main/js/bundle.js",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1,
-      "changeable": 1,
       "ext": {
         "site": "https://zhu3.xiguatv.xyz,https://zhu2.xiguatv.xyz,https://zhu1.xiguatv.xyz,https://by1.xiguatv.xyz,https://by2.xiguatv.xyz",
         "pkg": "xiguatv"
       },
       "timeout": 12,
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "changeable": 1,
       "playerType": 1
     },
     {
@@ -146,15 +145,15 @@
       "name": "追剧影视",
       "type": 3,
       "api": "https://fastly.jsdelivr.net/gh/wsc7758/suoye@main/js/bundle.js",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1,
-      "changeable": 1,
       "ext": {
         "site": "https://zhuijutu.cc",
         "pkg": "zhuijutu"
       },
       "timeout": 10,
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "changeable": 1,
       "playerType": 1
     },
     {
@@ -162,15 +161,15 @@
       "name": "大米影视",
       "type": 3,
       "api": "https://fastly.jsdelivr.net/gh/wsc7758/suoye@main/js/bundle.js",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 0,
-      "changeable": 1,
       "ext": {
         "site": "https://www.dmxq2.cc",
         "pkg": "dmxq2"
       },
       "timeout": 10,
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0,
+      "changeable": 1,
       "playerType": 1
     },
     {
@@ -178,15 +177,15 @@
       "name": "看看影视",
       "type": 3,
       "api": "https://fastly.jsdelivr.net/gh/wsc7758/suoye@main/js/bundle.js",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 0,
-      "changeable": 1,
       "ext": {
         "site": "https://www.kankanji.pro",
         "pkg": "kankanji"
       },
       "timeout": 10,
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0,
+      "changeable": 1,
       "playerType": 1
     },
     {
@@ -194,15 +193,15 @@
       "name": "TV饭影视",
       "type": 3,
       "api": "https://fastly.jsdelivr.net/gh/wsc7758/suoye@main/js/bundle.js",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1,
-      "changeable": 1,
       "ext": {
         "site": "https://www.tvfans.top",
         "pkg": "tvfans"
       },
       "timeout": 10,
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "changeable": 1,
       "playerType": 1
     },
     {
@@ -210,15 +209,15 @@
       "name": "剧场影视",
       "type": 3,
       "api": "https://fastly.jsdelivr.net/gh/wsc7758/suoye@main/js/bundle.js",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1,
-      "changeable": 1,
       "ext": {
         "site": "https://www.juchangtv.cc",
         "pkg": "juchangtv"
       },
       "timeout": 12,
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "changeable": 1,
       "playerType": 1
     },
     {
@@ -226,15 +225,15 @@
       "name": "狂人影视",
       "type": 3,
       "api": "https://fastly.jsdelivr.net/gh/wsc7758/suoye@main/js/bundle.js",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 0,
-      "changeable": 1,
       "ext": {
         "site": "https://kpkuang.fun",
         "pkg": "kpkuang"
       },
       "timeout": 10,
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0,
+      "changeable": 1,
       "playerType": 1
     },
     {
@@ -242,15 +241,15 @@
       "name": "青禾影视",
       "type": 3,
       "api": "https://fastly.jsdelivr.net/gh/wsc7758/suoye@main/js/bundle.js",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1,
-      "changeable": 1,
       "ext": {
         "site": "https://qh3.movie1080.online,https://qh2.movie1080.online,https://qh1.movie1080.online",
         "pkg": "qinghe"
       },
       "timeout": 12,
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "changeable": 1,
       "playerType": 1
     },
     {
@@ -258,15 +257,15 @@
       "name": "📚儿童┃兔小贝",
       "type": 3,
       "api": "https://fastly.jsdelivr.net/gh/wsc7758/suoye@main/js/bundle.js",
-      "searchable": 0,
-      "quickSearch": 0,
-      "filterable": 0,
-      "changeable": 1,
       "ext": {
         "site": "https://www.tuxiaobei.com",
         "pkg": "tuxiaobei"
       },
       "timeout": 10,
+      "searchable": 0,
+      "quickSearch": 0,
+      "filterable": 0,
+      "changeable": 1,
       "playerType": 1
     },
     {
@@ -274,16 +273,16 @@
       "name": "📚少儿┃教育",
       "type": 3,
       "api": "https://fastly.jsdelivr.net/gh/wsc7758/suoye@main/js/bundle.js",
-      "searchable": 0,
-      "quickSearch": 0,
-      "filterable": 0,
-      "changeable": 1,
       "ext": {
         "site": "https://www.bilibili.com",
         "preset": "kids",
         "pkg": "bili_kids"
       },
       "timeout": 12,
+      "searchable": 0,
+      "quickSearch": 0,
+      "filterable": 0,
+      "changeable": 1,
       "playerType": 1
     },
     {
@@ -291,16 +290,16 @@
       "name": "📚小学┃课堂",
       "type": 3,
       "api": "https://fastly.jsdelivr.net/gh/wsc7758/suoye@main/js/bundle.js",
-      "searchable": 0,
-      "quickSearch": 0,
-      "filterable": 0,
-      "changeable": 1,
       "ext": {
         "site": "https://www.bilibili.com",
         "preset": "primary",
         "pkg": "bili_primary"
       },
       "timeout": 12,
+      "searchable": 0,
+      "quickSearch": 0,
+      "filterable": 0,
+      "changeable": 1,
       "playerType": 1
     },
     {
@@ -308,16 +307,16 @@
       "name": "📚初中┃课堂",
       "type": 3,
       "api": "https://fastly.jsdelivr.net/gh/wsc7758/suoye@main/js/bundle.js",
-      "searchable": 0,
-      "quickSearch": 0,
-      "filterable": 0,
-      "changeable": 1,
       "ext": {
         "site": "https://www.bilibili.com",
         "preset": "junior",
         "pkg": "bili_junior"
       },
       "timeout": 12,
+      "searchable": 0,
+      "quickSearch": 0,
+      "filterable": 0,
+      "changeable": 1,
       "playerType": 1
     },
     {
@@ -325,16 +324,16 @@
       "name": "📚高中┃课堂",
       "type": 3,
       "api": "https://fastly.jsdelivr.net/gh/wsc7758/suoye@main/js/bundle.js",
-      "searchable": 0,
-      "quickSearch": 0,
-      "filterable": 0,
-      "changeable": 1,
       "ext": {
         "site": "https://www.bilibili.com",
         "preset": "senior",
         "pkg": "bili_senior"
       },
       "timeout": 12,
+      "searchable": 0,
+      "quickSearch": 0,
+      "filterable": 0,
+      "changeable": 1,
       "playerType": 1
     }
   ],
