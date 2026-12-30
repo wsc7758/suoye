@@ -20,6 +20,7 @@
  */
 
 var SITE_HOST = "https://qh3.movie1080.online";
+var LX_HOST = "https://jx.lxyy.club";
 var UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36";
 var KINDS = ["电影", "电视剧", "动漫", "综艺", "普通短剧", "AI漫剧", "漫剧", "纪录片", "体育赛事", "影视解说", "预告片"];
 var DIRECT_PLAYERS = { "jlm3u8": 1, "mjzy": 1 };
@@ -28,14 +29,19 @@ var LAST_HDR = "";
 var DIAG = "";
 var FILTER_CACHE = null;
 var SHOW_CACHE = "";
+var ALLOW_OFFICIAL = 1;
+var LX_SCOPE = "";
 
 function init(cfg) {
     SITE_HOST = "https://qh3.movie1080.online";
+    LX_HOST = "https://jx.lxyy.club";
     COOKIES = {};
     LAST_HDR = "";
     DIAG = "";
     FILTER_CACHE = null;
     SHOW_CACHE = "";
+    ALLOW_OFFICIAL = 1;
+    LX_SCOPE = "";
     var e = cfg;
     try {
         if (typeof e === "string") e = JSON.parse(e);
@@ -46,6 +52,9 @@ function init(cfg) {
             }
             var site = ext && ext.site ? String(ext.site).split(",")[0].replace(/\/+$/, "") : "";
             if (site) SITE_HOST = site;
+            var lx = ext && ext.lx_host ? String(ext.lx_host).replace(/\/+$/, "") : "";
+            if (lx) LX_HOST = lx;
+            if (ext && (ext.no_lx || ext.official === 0 || ext.official === "0")) ALLOW_OFFICIAL = 0;
         }
     } catch (ex) {}
 }
@@ -116,7 +125,7 @@ function rawReq(url, opt) {
     if (!hd["User-Agent"]) hd["User-Agent"] = UA;
     if (!hd["Referer"]) hd["Referer"] = SITE_HOST + "/";
     var ck = cookieHeader();
-    if (ck && !hd["Cookie"] && !hd["cookie"]) hd["Cookie"] = ck;
+    if (ck && !hd["Cookie"] && !hd["cookie"] && url.indexOf(SITE_HOST) === 0) hd["Cookie"] = ck;
     var o = { async: false, timeout: 15000, headers: hd, cookie: true };
     if (opt.method) o.method = opt.method;
     if (opt.body != null) o.body = opt.body;
@@ -370,7 +379,9 @@ function parseDetailFields(html, vid) {
     if (wd && wd.lines && wd.lines.length) {
         var lines = wd.lines, pass = [], i, ln;
         for (i = 0; i < lines.length; i++) if (DIRECT_PLAYERS[lines[i].player]) pass.push(lines[i]);
-        if (!pass.length) pass = lines;
+        // 无直连线时默认保留官方线（腾讯/爱奇艺/B站/芒果/优酷等），由 play() 复刻网页端
+        // LX 授权链路（entry.php -> parse.php）解出真实 m3u8；ext.no_lx=1 可关闭
+        if (!pass.length && ALLOW_OFFICIAL) pass = lines;
         var used = {};
         for (i = 0; i < pass.length; i++) {
             ln = pass[i];
@@ -418,6 +429,64 @@ function extractPlayUrl(u) {
     return "";
 }
 
+/** 官方授权线须带 /play 页下发的 lx_scope（X-QH-Playback 头）+ 同会话 qh_vid Cookie */
+function resolveLxScope(vid, line, ep, force) {
+    if (LX_SCOPE && !force && COOKIES["qh_vid"]) return LX_SCOPE;
+    // qh_vid 由首页 Set-Cookie 下发，必须开启 wantHeaders 自行收取（真机 req 无 CookieJar）
+    if (!COOKIES["qh_vid"]) rawReq(SITE_HOST + "/", { wantHeaders: true });
+    var html = rawReq(SITE_HOST + "/play/" + vid + "?line=" + line + "&ep=" + ep + "&pidx=0", { wantHeaders: true });
+    var m = /"lx_scope"\s*:\s*"([a-f0-9]+)"/i.exec(html || "");
+    if (m) LX_SCOPE = m[1];
+    return LX_SCOPE;
+}
+
+/**
+ * 复刻网页端 LX 解析授权链路（纯 JSON POST，无需浏览器 / CookieJar）：
+ *   1) POST {LX_HOST}/entry.php   {entry, page:"", browser:lx_browser} -> authorization
+ *   2) POST {LX_HOST}/parse.php   {authorization, browser, interface, ...} -> 真实 m3u8
+ * entry 内含 code（qq/qiyi/bilibili/mgtv/youku 等）与短期 exp/nonce，须现取现用。
+ */
+function lxParse(playUrl, browser, caller) {
+    var m = /[?&]entry=([^&]+)/.exec(String(playUrl || ""));
+    if (!m || !/^[a-f0-9]{32}$/i.test(String(browser || ""))) return "";
+    var entry = dec(m[1]), round, data, auth, ifaces, attempt, iface, body, r, d2;
+    // 短时限流/授权失效时重新换一次 authorization
+    for (round = 0; round < 2; round++) {
+        body = JSON.stringify({ entry: entry, page: "", browser: browser });
+        r = rawReq(LX_HOST + "/entry.php", {
+            method: "POST", body: body,
+            headers: {
+                "Content-Type": "application/json",
+                "Referer": SITE_HOST + "/",
+                "Origin": LX_HOST
+            }
+        });
+        try { data = JSON.parse(r); } catch (ex) { continue; }
+        if (!data || !data.success || !data.authorization) continue;
+        auth = data.authorization;
+        ifaces = (data.interfaces && data.interfaces.length) ? data.interfaces : [];
+        // 默认线路优先，失败再遍历 LX-4K / ZX-1080 / SD-4K 等备选通道
+        for (attempt = 0; attempt <= ifaces.length; attempt++) {
+            iface = attempt === 0 ? "" : String(ifaces[attempt - 1].id || "");
+            body = JSON.stringify({
+                authorization: auth, browser: browser, recovery: "", interface: iface,
+                excluded: [], caller: caller
+            });
+            r = rawReq(LX_HOST + "/parse.php", {
+                method: "POST", body: body,
+                headers: {
+                    "Content-Type": "application/json",
+                    "Referer": LX_HOST + "/",
+                    "Origin": LX_HOST
+                }
+            });
+            try { d2 = JSON.parse(r); } catch (ex) { continue; }
+            if (d2 && d2.success && /^https?:\/\//i.test(String(d2.url || ""))) return d2.url;
+        }
+    }
+    return "";
+}
+
 function play(flag, id, flags) {
     try {
         var parts = String(id || "").split("|");
@@ -426,21 +495,38 @@ function play(flag, id, flags) {
         }
         var pidx = parseInt(parts[3] || "0", 10) || 0;
         var path = "/api/resolve?w=" + parts[0] + "&line=" + parts[1] + "&ep=" + parts[2] + "&pidx=" + pidx;
-        var body = getPage(path);
-        if (!body) return JSON.stringify({ parse: 0, url: "", msg: "播放解析请求失败" });
-        var data;
-        try { data = JSON.parse(body); } catch (ex) {
-            return JSON.stringify({ parse: 0, url: "", msg: "播放解析非 JSON" });
+        var attempt, data = null, body, hd;
+        for (attempt = 0; attempt < 3; attempt++) {
+            hd = {};
+            if (LX_SCOPE) hd["X-QH-Playback"] = LX_SCOPE;
+            body = rawReq(SITE_HOST + path, { headers: hd });
+            if (!body) return JSON.stringify({ parse: 0, url: "", msg: "播放解析请求失败" });
+            try { data = JSON.parse(body); } catch (ex) {
+                return JSON.stringify({ parse: 0, url: "", msg: "播放解析非 JSON" });
+            }
+            if (data && data.lx) {
+                // 官方授权线：取 /play 页的 lx_scope + 站内 PoW 复核后重试
+                if (attempt === 0) resolveLxScope(parts[0], parts[1], parts[2], true);
+                if (attempt < 2) { ensureGate(true); continue; }
+            }
+            break;
         }
         var direct = extractPlayUrl(data.raw_url) || extractPlayUrl(data.play_url);
         if (direct) {
             return JSON.stringify({ parse: 0, url: direct, header: { "User-Agent": UA } });
         }
+        if (ALLOW_OFFICIAL && data && data.lx_browser) {
+            var caller = SITE_HOST + "/play/" + parts[0] + "?line=" + parts[1] + "&ep=" + parts[2] + "&pidx=" + pidx;
+            var lxUrl = lxParse(data.play_url, data.lx_browser, caller);
+            if (lxUrl) return JSON.stringify({ parse: 0, url: lxUrl, header: { "User-Agent": UA } });
+            return JSON.stringify({ parse: 0, url: "", msg: "LX 解析通道暂不可用，请稍后重试或换线路" });
+        }
         return JSON.stringify({
             parse: 0, url: "",
-            msg: data.error || "该线路需网页端授权，请换自营/自营4K线路"
+            msg: (data && data.error) || "该线路需网页端授权，暂无直连"
         });
     } catch (ex) {
+        DIAG = "play:" + ex.message;
         return JSON.stringify({ parse: 0, url: "", msg: "播放解析异常: " + ex.message });
     }
 }
