@@ -21,6 +21,27 @@ var UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, l
 var VOD_CACHE = {};
 // 站方空分类（悬疑片/犯罪片/灾难片/奇幻片下暂无片），分类栏隐藏、直接访问时回退电影主分类
 var EMPTY_TIDS = { "49": 1, "50": 1, "51": 1, "52": 1 };
+// 站方 nginx 频控：HTTP 429「你操作太频繁」返回整页 HTML 而非 JSON，
+// 一旦连续命中，IP 会被锁十几到几十秒；此处限频 + 冷却短路，避免越点越封。
+var RATE_UNTIL = 0;    // 冷却截止毫秒
+var LAST_429_AT = 0;   // 最近一次仍被 429 拒绝的时刻
+var LAST_REQ_AT = 0;   // 上次实际发请求时刻
+var HOME_CACHE = { t: 0, data: "" };
+
+function nowMs() { return new Date().getTime(); }
+function isLimited(txt) {
+    var s = str(txt);
+    return s.indexOf("你操作太频繁") >= 0 || s.indexOf("操作太频繁") >= 0;
+}
+function busyWait(ms) {
+    if (ms <= 0 || ms > 4000) return;
+    var end = nowMs() + ms;
+    while (nowMs() < end) {} // QuickJS 无 sleep，仅短时同步等待
+}
+function paceRequest() {
+    busyWait(260 - (nowMs() - LAST_REQ_AT)); // 请求间最小间隔，防短时突发触发 429
+    LAST_REQ_AT = nowMs();
+}
 
 function init(cfg) {
     try {
@@ -68,10 +89,28 @@ function httpGet(path, extra) {
     if (extra && extra.headers) {
         for (var k in extra.headers) if (extra.headers.hasOwnProperty(k)) opt.headers[k] = extra.headers[k];
     }
+    // 冷却期内：短于 3.5s 等一下，更长则直接短路，绝不继续发请求延长封禁
+    var left = RATE_UNTIL - nowMs();
+    if (left > 3500) { LAST_429_AT = nowMs(); return ""; }
+    if (left > 0) busyWait(left);
+    paceRequest();
     var txt = "";
     try { txt = bodyText(req(url, opt)); } catch (ex) {}
-    if (!txt || txt.indexOf("<html") < 0 && txt.charAt(0) !== "{") {
+    if (isLimited(txt)) {
+        // 首次命中：等 3.3 秒补发一次；若仍被拒，进入 20 秒静默冷却
+        RATE_UNTIL = nowMs() + 3300;
+        busyWait(3300);
+        paceRequest();
+        txt = "";
         try { txt = bodyText(req(url, opt)); } catch (ex2) {}
+        if (isLimited(txt)) {
+            RATE_UNTIL = nowMs() + 20000;
+            LAST_429_AT = nowMs();
+            return "";
+        }
+        RATE_UNTIL = 0;
+    } else if (!txt) {
+        try { txt = bodyText(req(url, opt)); } catch (ex3) {}
     }
     return txt;
 }
@@ -160,6 +199,7 @@ function parseFilters(html) {
 }
 
 function home(flag) {
+    if (HOME_CACHE.data && nowMs() - HOME_CACHE.t < 120000) return HOME_CACHE.data;
     var h = httpGet("/");
     var catHtml = httpGet("/index.php/vod/show/id/1.html");
     var classes = [], seen = {};
@@ -196,7 +236,8 @@ function home(flag) {
     var groups = parseFilters(catHtml || h);
     var filters = {};
     for (var i = 0; i < classes.length; i++) filters[classes[i].type_id] = groups;
-    return JSON.stringify({ class: classes, filters: filters });
+    HOME_CACHE = { t: nowMs(), data: JSON.stringify({ class: classes, filters: filters }) };
+    return HOME_CACHE.data;
 }
 
 function homeVod() {
@@ -260,8 +301,12 @@ function detail(ids) {
     var raw = Array.isArray(ids) ? ids[0] : ids;
     var id = str(raw).replace(/[^0-9]/g, "");
     if (!id) return JSON.stringify({ list: [] });
+    if (VOD_CACHE[id] && RATE_UNTIL > nowMs()) return JSON.stringify({ list: [VOD_CACHE[id]] });
     var html = httpGet("/index.php/vod/detail/id/" + id + ".html");
-    if (!html) return JSON.stringify({ list: [] });
+    if (!html) {
+        if (VOD_CACHE[id]) return JSON.stringify({ list: [VOD_CACHE[id]] });
+        return JSON.stringify({ list: [] });
+    }
     var title = pick(html, /<h1 class="slide-info-title[^"]*">([^<]+)<\/h1>/i)
              || pick(html, /<title>([^<]+?)\s*[-－]/i) || "未知";
     var pic = pick(html, /<meta property="og:image" content="([^"]+)"/i)
@@ -357,15 +402,24 @@ function play(flag, id, flags) {
     }
     if (!/^\d+$/.test(vid)) return JSON.stringify({ url: "", parse: 0, msg: "播放标识无效" });
     var meta = parseJson(httpGet("/index.php/vod/play/id/" + vid + "/sid/" + sid + "/nid/" + nid + ".html?meta=1"));
-    if (!meta || !meta.url) return JSON.stringify({ url: "", parse: 0, msg: "未取到播放数据" });
+    if (!meta) {
+        if (RATE_UNTIL > nowMs() || nowMs() - LAST_429_AT < 20000)
+            return JSON.stringify({ url: "", parse: 0, msg: "站点限流，请稍后再点" });
+        return JSON.stringify({ url: "", parse: 0, msg: "未取到播放数据" });
+    }
+    if (!meta.url) return JSON.stringify({ url: "", parse: 0, msg: "未取到播放数据" });
     var finalUrl = resolvePlayUrl(meta);
     if (finalUrl) return JSON.stringify({ url: finalUrl, parse: 0 });
-    // 换线补救：从播放页内联 fqPreheat.lines 里挑几条候选 sid 重试
+    // 频控期间不再连环试探其它线路，否则会把封禁窗口越滚越长
+    if (RATE_UNTIL > nowMs() || nowMs() - LAST_429_AT < 20000) {
+        return JSON.stringify({ url: "", parse: 0, msg: "站点限流，请稍后再点" });
+    }
+    // 换线补救：从播放页内联 fqPreheat.lines 里挑最多 2 条候选 sid 重试
     var ph = httpGet("/index.php/vod/play/id/" + vid + "/sid/" + sid + "/nid/" + nid + ".html");
     var linesRaw = pick(ph, /var fqPreheat=(\{[\s\S]*?\});/i, 1);
     var phObj = parseJson(linesRaw);
     if (phObj && phObj.lines) {
-        for (var i = 0; i < phObj.lines.length && i < 5; i++) {
+        for (var i = 0; i < phObj.lines.length && i < 2; i++) {
             var ln = phObj.lines[i];
             if (String(ln.sid) === String(sid)) continue;
             var m2 = parseJson(httpGet("/index.php/vod/play/id/" + vid + "/sid/" + ln.sid + "/nid/" + nid + ".html?meta=1"));
