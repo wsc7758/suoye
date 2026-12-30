@@ -114,7 +114,10 @@
         "site":"https://fanqe.cc"
       },
       "timeout":12,
-      "playerType":1
+      "playerType":1,
+      "block": [
+          "高清1",
+        ]
     },
     {
       "key": "xiguatv", 
