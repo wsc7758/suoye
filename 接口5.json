@@ -14,9 +14,9 @@
   "sites": [
     {
       "key": "douban",
-      "name": "🍎小苹果主力站｜免费测试，禁止收费！",
+      "name": "🍎小苹果主力站I免费测试，禁止收费！",
       "type": 3,
-      "api": "https://fastly.jsdelivr.net/gh/wsc7758/suoye@main/js/bundle.js",
+      "api": "https://fastly.jsdelivr.net/gh/wsc7758/suoye@dcfd92459db5481effe9865bdb1254a02f1eb87a/js/bundle.js",
       "ext": {
         "pkg": "douban",
         "site": "https://www.douban.com"
@@ -32,7 +32,7 @@
       "key": "AppDramaPingguo",
       "name": "🍎小苹果线路一",
       "type": 3,
-      "api": "https://fastly.jsdelivr.net/gh/wsc7758/suoye@main/js/bundle.js",
+      "api": "https://fastly.jsdelivr.net/gh/wsc7758/suoye@dcfd92459db5481effe9865bdb1254a02f1eb87a/js/bundle.js",
       "ext": {
         "site": "https://xpgandroid03-1372779881.cos.ap-beijing.myqcloud.com/app_xpg_android.txt",
         "pkg": "AppDramaPingguo"
@@ -48,7 +48,7 @@
       "key": "dubk",
       "name": "🍎小苹果线路二",
       "type": 3,
-      "api": "https://fastly.jsdelivr.net/gh/wsc7758/suoye@main/js/bundle.js",
+      "api": "https://fastly.jsdelivr.net/gh/wsc7758/suoye@dcfd92459db5481effe9865bdb1254a02f1eb87a/js/bundle.js",
       "ext": {
         "site": "https://api.dbokutv.com",
         "pkg": "dubk"
@@ -64,7 +64,7 @@
       "key": "apprj",
       "name": "🍎小苹果线路三",
       "type": 3,
-      "api": "https://fastly.jsdelivr.net/gh/wsc7758/suoye@main/js/bundle.js",
+      "api": "https://fastly.jsdelivr.net/gh/wsc7758/suoye@dcfd92459db5481effe9865bdb1254a02f1eb87a/js/bundle.js",
       "ext": {
         "site": "http://v.rbotv.cn",
         "pkg": "apprj"
@@ -80,7 +80,7 @@
       "key": "crs84e",
       "name": "🍎小苹果线路四",
       "type": 3,
-      "api": "https://fastly.jsdelivr.net/gh/wsc7758/suoye@main/js/bundle.js",
+      "api": "https://fastly.jsdelivr.net/gh/wsc7758/suoye@dcfd92459db5481effe9865bdb1254a02f1eb87a/js/bundle.js",
       "ext": {
         "site": "https://crs84e.com",
         "pkg": "crs84e"
@@ -96,7 +96,7 @@
       "key": "gs4x7nq4",
       "name": "🍎小苹果线路五",
       "type": 3,
-      "api": "https://fastly.jsdelivr.net/gh/wsc7758/suoye@main/js/bundle.js",
+      "api": "https://fastly.jsdelivr.net/gh/wsc7758/suoye@dcfd92459db5481effe9865bdb1254a02f1eb87a/js/bundle.js",
       "ext": {
         "site": "https://www.gs4x7nq4.com",
         "pkg": "gs4x7nq4"
@@ -112,7 +112,7 @@
       "key": "wencai",
       "name": "文采影视",
       "type": 3,
-      "api": "https://fastly.jsdelivr.net/gh/wsc7758/suoye@main/js/bundle.js",
+      "api": "https://fastly.jsdelivr.net/gh/wsc7758/suoye@dcfd92459db5481effe9865bdb1254a02f1eb87a/js/bundle.js",
       "ext": {
         "site": "https://www.hellorlgzf7sn.com",
         "pkg": "wencai"
@@ -128,7 +128,7 @@
       "key": "xiguatv",
       "name": "西瓜影视",
       "type": 3,
-      "api": "https://fastly.jsdelivr.net/gh/wsc7758/suoye@main/js/bundle.js",
+      "api": "https://fastly.jsdelivr.net/gh/wsc7758/suoye@dcfd92459db5481effe9865bdb1254a02f1eb87a/js/bundle.js",
       "ext": {
         "site": "https://zhu3.xiguatv.xyz,https://zhu2.xiguatv.xyz,https://zhu1.xiguatv.xyz,https://by1.xiguatv.xyz,https://by2.xiguatv.xyz",
         "pkg": "xiguatv"
@@ -144,7 +144,7 @@
       "key": "zhuijutu",
       "name": "追剧影视",
       "type": 3,
-      "api": "https://fastly.jsdelivr.net/gh/wsc7758/suoye@main/js/bundle.js",
+      "api": "https://fastly.jsdelivr.net/gh/wsc7758/suoye@dcfd92459db5481effe9865bdb1254a02f1eb87a/js/bundle.js",
       "ext": {
         "site": "https://zhuijutu.cc",
         "pkg": "zhuijutu"
@@ -160,7 +160,7 @@
       "key": "dmxq2",
       "name": "大米影视",
       "type": 3,
-      "api": "https://fastly.jsdelivr.net/gh/wsc7758/suoye@main/js/bundle.js",
+      "api": "https://fastly.jsdelivr.net/gh/wsc7758/suoye@dcfd92459db5481effe9865bdb1254a02f1eb87a/js/bundle.js",
       "ext": {
         "site": "https://www.dmxq2.cc",
         "pkg": "dmxq2"
@@ -176,7 +176,7 @@
       "key": "kankanji",
       "name": "看看影视",
       "type": 3,
-      "api": "https://fastly.jsdelivr.net/gh/wsc7758/suoye@main/js/bundle.js",
+      "api": "https://fastly.jsdelivr.net/gh/wsc7758/suoye@dcfd92459db5481effe9865bdb1254a02f1eb87a/js/bundle.js",
       "ext": {
         "site": "https://www.kankanji.pro",
         "pkg": "kankanji"
@@ -192,7 +192,7 @@
       "key": "tvfans",
       "name": "TV饭影视",
       "type": 3,
-      "api": "https://fastly.jsdelivr.net/gh/wsc7758/suoye@main/js/bundle.js",
+      "api": "https://fastly.jsdelivr.net/gh/wsc7758/suoye@dcfd92459db5481effe9865bdb1254a02f1eb87a/js/bundle.js",
       "ext": {
         "site": "https://www.tvfans.top",
         "pkg": "tvfans"
@@ -208,7 +208,7 @@
       "key": "juchangtv",
       "name": "剧场影视",
       "type": 3,
-      "api": "https://fastly.jsdelivr.net/gh/wsc7758/suoye@main/js/bundle.js",
+      "api": "https://fastly.jsdelivr.net/gh/wsc7758/suoye@dcfd92459db5481effe9865bdb1254a02f1eb87a/js/bundle.js",
       "ext": {
         "site": "https://www.juchangtv.cc",
         "pkg": "juchangtv"
@@ -224,7 +224,7 @@
       "key": "kpkuang",
       "name": "狂人影视",
       "type": 3,
-      "api": "https://fastly.jsdelivr.net/gh/wsc7758/suoye@main/js/bundle.js",
+      "api": "https://fastly.jsdelivr.net/gh/wsc7758/suoye@dcfd92459db5481effe9865bdb1254a02f1eb87a/js/bundle.js",
       "ext": {
         "site": "https://kpkuang.fun",
         "pkg": "kpkuang"
@@ -240,7 +240,7 @@
       "key": "qinghe",
       "name": "青禾影视",
       "type": 3,
-      "api": "https://fastly.jsdelivr.net/gh/wsc7758/suoye@main/js/bundle.js",
+      "api": "https://fastly.jsdelivr.net/gh/wsc7758/suoye@dcfd92459db5481effe9865bdb1254a02f1eb87a/js/bundle.js",
       "ext": {
         "site": "https://qh3.movie1080.online,https://qh2.movie1080.online,https://qh1.movie1080.online",
         "pkg": "qinghe"
@@ -256,7 +256,7 @@
       "key": "tuxiaobei",
       "name": "📚儿童┃兔小贝",
       "type": 3,
-      "api": "https://fastly.jsdelivr.net/gh/wsc7758/suoye@main/js/bundle.js",
+      "api": "https://fastly.jsdelivr.net/gh/wsc7758/suoye@dcfd92459db5481effe9865bdb1254a02f1eb87a/js/bundle.js",
       "ext": {
         "site": "https://www.tuxiaobei.com",
         "pkg": "tuxiaobei"
@@ -272,7 +272,7 @@
       "key": "bili_kids",
       "name": "📚少儿┃教育",
       "type": 3,
-      "api": "https://fastly.jsdelivr.net/gh/wsc7758/suoye@main/js/bundle.js",
+      "api": "https://fastly.jsdelivr.net/gh/wsc7758/suoye@dcfd92459db5481effe9865bdb1254a02f1eb87a/js/bundle.js",
       "ext": {
         "site": "https://www.bilibili.com",
         "preset": "kids",
@@ -289,7 +289,7 @@
       "key": "bili_primary",
       "name": "📚小学┃课堂",
       "type": 3,
-      "api": "https://fastly.jsdelivr.net/gh/wsc7758/suoye@main/js/bundle.js",
+      "api": "https://fastly.jsdelivr.net/gh/wsc7758/suoye@dcfd92459db5481effe9865bdb1254a02f1eb87a/js/bundle.js",
       "ext": {
         "site": "https://www.bilibili.com",
         "preset": "primary",
@@ -306,7 +306,7 @@
       "key": "bili_junior",
       "name": "📚初中┃课堂",
       "type": 3,
-      "api": "https://fastly.jsdelivr.net/gh/wsc7758/suoye@main/js/bundle.js",
+      "api": "https://fastly.jsdelivr.net/gh/wsc7758/suoye@dcfd92459db5481effe9865bdb1254a02f1eb87a/js/bundle.js",
       "ext": {
         "site": "https://www.bilibili.com",
         "preset": "junior",
@@ -323,7 +323,7 @@
       "key": "bili_senior",
       "name": "📚高中┃课堂",
       "type": 3,
-      "api": "https://fastly.jsdelivr.net/gh/wsc7758/suoye@main/js/bundle.js",
+      "api": "https://fastly.jsdelivr.net/gh/wsc7758/suoye@dcfd92459db5481effe9865bdb1254a02f1eb87a/js/bundle.js",
       "ext": {
         "site": "https://www.bilibili.com",
         "preset": "senior",
