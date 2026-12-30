@@ -13,8 +13,10 @@
  * 验证命令：python tvbox_skill.py test 4kcz
  */
 var SITE_HOST = "https://www.4kcz.com";
+var PROBE_HOST = "https://cz01.vip";
 var UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36";
 var WAF_DIAG = "";
+var PROBE_DONE = false;
 
 var CATEGORIES = [
     ["zuixindianying", "最新电影"],
@@ -65,25 +67,53 @@ function clean(s) {
     return t.replace(/^\s+|\s+$/g, "");
 }
 
+function rawGet(url, referer) {
+    var headers = { "User-Agent": UA };
+    if (referer) headers["Referer"] = referer;
+    var resp = req(url, { async: false, timeout: 15000, headers: headers });
+    return typeof resp === "string" ? resp
+        : (resp && typeof resp === "object"
+            ? String(resp.content || resp.body || resp.data || "")
+            : String(resp == null ? "" : resp));
+}
+
+function isWafPage(text) {
+    return text.indexOf(".safeline/") >= 0 || text.indexOf("访问已被拦截") >= 0
+        || text.indexOf("Access Forbidden") >= 0 || text.indexOf("Protected By") >= 0;
+}
+
+/** 导航域 cz01.vip 走独立 IP 且无雷池，用作真机网络连通性探针 */
+function netProbe() {
+    if (PROBE_DONE) return;
+    PROBE_DONE = true;
+    try {
+        var t = rawGet(PROBE_HOST + "/", "");
+        if (!t) WAF_DIAG = "req返回空(导航探针也空,疑网络/DNS或req失败)";
+    } catch (ex) { WAF_DIAG = "req异常(导航探针):" + String(ex); }
+}
+
 function httpGet(path, referer) {
     try {
         var url = /^https?:\/\//i.test(path) ? path : SITE_HOST + path;
-        var headers = {
-            "User-Agent": UA,
-            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
-            "Accept-Language": "zh-CN,zh;q=0.9",
-            "Referer": referer || (SITE_HOST + "/")
-        };
-        var resp = req(url, { async: false, timeout: 15000, headers: headers });
-        var text = typeof resp === "string" ? resp
-            : (resp && typeof resp === "object" ? String(resp.content || resp.body || "") : String(resp == null ? "" : resp));
-        if (text.indexOf(".safeline/") >= 0 || text.indexOf("访问已被拦截") >= 0 || text.indexOf("Access Forbidden") >= 0) {
-            WAF_DIAG = "雷池WAF拦截(TLS指纹/无Cookie), len=" + text.length;
+        var ref = referer || (url.indexOf(SITE_HOST) === 0 ? SITE_HOST + "/" : "");
+        var text = rawGet(url, ref);
+        // 空响应去 Referer 重试一次：规避部分真机 req 带 Referer 时的握手/重定向异常
+        if (!text) text = rawGet(url, "");
+        if (isWafPage(text)) {
+            WAF_DIAG = "雷池WAF拦截(ClientHello/TLS指纹), len=" + text.length;
         } else if (!text) {
-            WAF_DIAG = "req返回空";
+            netProbe();
+            if (WAF_DIAG.indexOf("导航探针") < 0 && WAF_DIAG.indexOf("req异常") < 0) {
+                WAF_DIAG = "req返回空(导航可达,主站疑TLS指纹拦截)";
+            }
+        } else {
+            WAF_DIAG = "";
         }
         return text;
-    } catch (ex) { WAF_DIAG = "req异常:" + String(ex); return ""; }
+    } catch (ex) {
+        WAF_DIAG = "req异常:" + String(ex);
+        return "";
+    }
 }
 
 function pageNum(pg) {
