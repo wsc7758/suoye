@@ -6538,10 +6538,9 @@ function play(flag, id, flags) {
     return __TB_CUR ? __TB_CUR.play(flag, id, flags) : __tbFail("play");
 }
 /* 搜索相关性过滤：站点搜索接口普遍按单字模糊匹配，
-   如搜「云初令」会返回大量只含「初」或「令」的无关影片。
-   这里统一要求完整命中关键词，或中文关键词的每个字按顺序命中
-   （保序子序列，允许中间插字，顺序不可颠倒）；
-   英文/数字关键词只认完整命中，避免单字母误匹配。 */
+   如搜「欢迎来到龙餐馆」会返回大量「欢迎来北方」「欢迎来做客」。
+   这里统一要求严格连续子串命中：标题必须一字不差、连续包含完整关键词，
+   不允许少字、插字或换序（标点/空格不计入，仅作归一化）。 */
 function __tbNorm(s) {
     return String(s || "").toLowerCase()
         .replace(/[\s\u3000\u00a0·・\-—_:：()（）\[\]【】《》<>「」『』.,，。!！?？'’"“”\/\\|｜+&*#~`@$%^=]/g, "");
@@ -6551,19 +6550,7 @@ function __tbScore(name, key) {
     var n = __tbNorm(name), k = __tbNorm(key);
     if (!n || !k) return 0;
     var idx = n.indexOf(k);
-    if (idx >= 0) return 1000 - idx;
-    if (/^[a-z0-9]+$/.test(k)) return 0;
-    var cn = 0;
-    for (var i = 0; i < k.length; i++) {
-        if (/[\u3400-\u9fff]/.test(k.charAt(i))) cn++;
-    }
-    if (cn < 2) return 0;
-    // 保序子序列：关键词每个字符按原顺序依次命中，顺序不可颠倒
-    var pos = 0;
-    for (var j = 0; j < n.length && pos < k.length; j++) {
-        if (n.charAt(j) === k.charAt(pos)) pos++;
-    }
-    return pos === k.length ? 500 + cn : 0;
+    return idx >= 0 ? (1000 - idx) : 0;
 }
 
 function __tbFilterSearch(raw, key) {
