@@ -78,8 +78,40 @@
       "playerType": 1
     },
     {
+      "key": "crs84e",
+      "name": "🍎小苹果线路四",
+      "type": 3,
+      "api": "https://fastly.jsdelivr.net/gh/wsc7758/suoye@main/js/bundle.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "changeable": 1,
+      "ext": {
+        "site": "https://crs84e.com",
+        "pkg": "crs84e"
+      },
+      "timeout": 10,
+      "playerType": 1
+    },
+    {
+      "key": "gs4x7nq4",
+      "name": "🍎小苹果线路五",
+      "type": 3,
+      "api": "https://fastly.jsdelivr.net/gh/wsc7758/suoye@main/js/bundle.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0,
+      "changeable": 1,
+      "ext": {
+        "site": "https://www.gs4x7nq4.com",
+        "pkg": "gs4x7nq4"
+      },
+      "timeout": 10,
+      "playerType": 1
+    },
+    {
       "key": "wencai",
-      "name": "🍎小苹果线路六",
+      "name": "文采影视",
       "type": 3,
       "api": "https://fastly.jsdelivr.net/gh/wsc7758/suoye@main/js/bundle.js",
       "searchable": 1,
@@ -95,7 +127,7 @@
     },
     {
       "key": "xiguatv",
-      "name": "西瓜TV",
+      "name": "西瓜影视",
       "type": 3,
       "api": "https://fastly.jsdelivr.net/gh/wsc7758/suoye@main/js/bundle.js",
       "searchable": 1,
@@ -111,7 +143,7 @@
     },
     {
       "key": "zhuijutu",
-      "name": "追剧兔影视",
+      "name": "追剧影视",
       "type": 3,
       "api": "https://fastly.jsdelivr.net/gh/wsc7758/suoye@main/js/bundle.js",
       "searchable": 1,
@@ -127,7 +159,7 @@
     },
     {
       "key": "dmxq2",
-      "name": "大米星球",
+      "name": "大米影视",
       "type": 3,
       "api": "https://fastly.jsdelivr.net/gh/wsc7758/suoye@main/js/bundle.js",
       "searchable": 1,
@@ -143,7 +175,7 @@
     },
     {
       "key": "kankanji",
-      "name": "看看记",
+      "name": "看看影视",
       "type": 3,
       "api": "https://fastly.jsdelivr.net/gh/wsc7758/suoye@main/js/bundle.js",
       "searchable": 1,
@@ -159,7 +191,7 @@
     },
     {
       "key": "tvfans",
-      "name": "Destiny TV",
+      "name": "TV饭影视",
       "type": 3,
       "api": "https://fastly.jsdelivr.net/gh/wsc7758/suoye@main/js/bundle.js",
       "searchable": 1,
@@ -175,7 +207,7 @@
     },
     {
       "key": "juchangtv",
-      "name": "剧场tv",
+      "name": "剧场影视",
       "type": 3,
       "api": "https://fastly.jsdelivr.net/gh/wsc7758/suoye@main/js/bundle.js",
       "searchable": 1,
@@ -190,24 +222,8 @@
       "playerType": 1
     },
     {
-      "key": "crs84e",
-      "name": "金牌影院",
-      "type": 3,
-      "api": "https://fastly.jsdelivr.net/gh/wsc7758/suoye@main/js/bundle.js",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1,
-      "changeable": 1,
-      "ext": {
-        "site": "https://crs84e.com",
-        "pkg": "crs84e"
-      },
-      "timeout": 10,
-      "playerType": 1
-    },
-    {
       "key": "kpkuang",
-      "name": "看片狂人",
+      "name": "狂人影视",
       "type": 3,
       "api": "https://fastly.jsdelivr.net/gh/wsc7758/suoye@main/js/bundle.js",
       "searchable": 1,
@@ -235,22 +251,6 @@
         "pkg": "qinghe"
       },
       "timeout": 12,
-      "playerType": 1
-    },
-    {
-      "key": "gs4x7nq4",
-      "name": "爱电影",
-      "type": 3,
-      "api": "https://fastly.jsdelivr.net/gh/wsc7758/suoye@main/js/bundle.js",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 0,
-      "changeable": 1,
-      "ext": {
-        "site": "https://www.gs4x7nq4.com",
-        "pkg": "gs4x7nq4"
-      },
-      "timeout": 10,
       "playerType": 1
     },
     {
