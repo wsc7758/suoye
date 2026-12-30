@@ -14,6 +14,7 @@
  */
 var SITE_HOST = "https://www.4kcz.com";
 var UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36";
+var WAF_DIAG = "";
 
 var CATEGORIES = [
     ["zuixindianying", "最新电影"],
@@ -74,9 +75,15 @@ function httpGet(path, referer) {
             "Referer": referer || (SITE_HOST + "/")
         };
         var resp = req(url, { async: false, timeout: 15000, headers: headers });
-        return typeof resp === "string" ? resp
+        var text = typeof resp === "string" ? resp
             : (resp && typeof resp === "object" ? String(resp.content || resp.body || "") : String(resp == null ? "" : resp));
-    } catch (ex) { return ""; }
+        if (text.indexOf(".safeline/") >= 0 || text.indexOf("访问已被拦截") >= 0 || text.indexOf("Access Forbidden") >= 0) {
+            WAF_DIAG = "雷池WAF拦截(TLS指纹/无Cookie), len=" + text.length;
+        } else if (!text) {
+            WAF_DIAG = "req返回空";
+        }
+        return text;
+    } catch (ex) { WAF_DIAG = "req异常:" + String(ex); return ""; }
 }
 
 function pageNum(pg) {
@@ -145,8 +152,14 @@ function home(filter) {
     return JSON.stringify({ class: classes });
 }
 
+function diagCard() {
+    return { vod_id: "0", vod_name: "厂长资源抓取诊断", vod_pic: "",
+        vod_remarks: WAF_DIAG || "未解析到卡片" };
+}
+
 function homeVod() {
-    return JSON.stringify({ list: parseCards(httpGet("/")) });
+    var list = parseCards(httpGet("/"));
+    return JSON.stringify({ list: list.length ? list : [diagCard()] });
 }
 
 function category(tid, pg, filter, extend) {
@@ -162,6 +175,7 @@ function category(tid, pg, filter, extend) {
     var html = httpGet(path);
     var list = parseCards(html);
     var pc = lastPage(html);
+    if (!list.length) list = [diagCard()];
     return JSON.stringify({
         list: list,
         page: p,
