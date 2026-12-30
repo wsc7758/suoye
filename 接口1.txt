@@ -17,176 +17,190 @@
       "key": "douban",
       "name": "🍎小苹果主力站",
       "type": 3,
-      "api": "https://fastly.jsdelivr.net/gh/wsc7758/suoye@main/js/豆瓣榜.js",
-      "timeout": 12,
+      "api": "https://fastly.jsdelivr.net/gh/wsc7758/suoye@main/js/bundle.js",
+      "timeout": 10,
       "searchable": 0,
       "quickSearch": 0,
       "filterable": 0,
       "playerType": 1,
-      "ext": "https://www.douban.com",
+      "ext": {
+        "pkg": "douban",
+        "site": "https://www.douban.com"
+      },
       "changeable": 1
     },
     {
       "key": "AppDramaPingguo",
       "name": "🍎小苹果线路一",
       "type": 3,
-      "api": "https://cdn.jsdelivr.net/gh/wsc7758/suoye@main/js/xpg_drama.js",
+      "api": "https://fastly.jsdelivr.net/gh/wsc7758/suoye@main/js/bundle.js",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1,
       "changeable": 1,
       "ext": {
-        "site": "https://xpgandroid03-1372779881.cos.ap-beijing.myqcloud.com/app_xpg_android.txt"
+        "site": "https://xpgandroid03-1372779881.cos.ap-beijing.myqcloud.com/app_xpg_android.txt",
+        "pkg": "AppDramaPingguo"
       },
-      "timeout": 12,
+      "timeout": 10,
       "playerType": 1
     },
     {
       "key": "dubk",
       "name": "🍎小苹果线路二",
       "type": 3,
-      "api": "https://cdn.jsdelivr.net/gh/wsc7758/suoye@main/js/小苹果线路二.js",
+      "api": "https://fastly.jsdelivr.net/gh/wsc7758/suoye@main/js/bundle.js",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 0,
       "changeable": 1,
       "ext": {
-        "site": "https://api.dbokutv.com"
+        "site": "https://api.dbokutv.com",
+        "pkg": "dubk"
       },
-      "timeout": 12,
+      "timeout": 10,
       "playerType": 1
     },
     {
       "key": "apprj",
       "name": "🍎小苹果线路三",
       "type": 3,
-      "api": "https://cdn.jsdelivr.net/gh/wsc7758/suoye@main/js/小苹果线路三.js",
+      "api": "https://fastly.jsdelivr.net/gh/wsc7758/suoye@main/js/bundle.js",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1,
       "changeable": 1,
       "ext": {
-        "site": "http://v.rbotv.cn"
+        "site": "http://v.rbotv.cn",
+        "pkg": "apprj"
       },
-      "timeout": 15,
+      "timeout": 12,
       "playerType": 1
     },
     {
       "key": "wencai",
       "name": "🍎小苹果线路六",
       "type": 3,
-      "api": "https://cdn.jsdelivr.net/gh/wsc7758/suoye@main/js/文采.js",
+      "api": "https://fastly.jsdelivr.net/gh/wsc7758/suoye@main/js/bundle.js",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1,
       "changeable": 1,
       "ext": {
-        "site": "https://www.hellorlgzf7sn.com"
+        "site": "https://www.hellorlgzf7sn.com",
+        "pkg": "wencai"
       },
-      "timeout": 15,
+      "timeout": 12,
       "playerType": 1
     },
     {
-      "key": "xiguatv", 
-      "name": "西瓜TV", 
+      "key": "xiguatv",
+      "name": "西瓜TV",
       "type": 3,
-      "api": "https://cdn.jsdelivr.net/gh/wsc7758/suoye@main/js/xiguatv.js",
-      "searchable": 1, 
-      "quickSearch": 1, 
-      "filterable": 1, 
+      "api": "https://fastly.jsdelivr.net/gh/wsc7758/suoye@main/js/bundle.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
       "changeable": 1,
-      "ext": { 
-        "site": "https://zhu3.xiguatv.xyz,https://zhu2.xiguatv.xyz,https://zhu1.xiguatv.xyz,https://by1.xiguatv.xyz,https://by2.xiguatv.xyz" 
+      "ext": {
+        "site": "https://zhu3.xiguatv.xyz,https://zhu2.xiguatv.xyz,https://zhu1.xiguatv.xyz,https://by1.xiguatv.xyz,https://by2.xiguatv.xyz",
+        "pkg": "xiguatv"
       },
-      "timeout": 15, 
+      "timeout": 12,
       "playerType": 1
-    }, 
+    },
     {
       "key": "zhuijutu",
       "name": "追剧兔影视",
       "type": 3,
-      "api": "https://cdn.jsdelivr.net/gh/wsc7758/suoye@main/js/zhuijutu5.js",
+      "api": "https://fastly.jsdelivr.net/gh/wsc7758/suoye@main/js/bundle.js",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1,
       "changeable": 1,
       "ext": {
-        "site": "https://zhuijutu.cc"
+        "site": "https://zhuijutu.cc",
+        "pkg": "zhuijutu"
       },
-      "timeout": 12,
+      "timeout": 10,
       "playerType": 1
     },
     {
       "key": "dmxq2",
       "name": "大米星球",
       "type": 3,
-      "api": "https://cdn.jsdelivr.net/gh/wsc7758/suoye@main/js/大米星球.js",
+      "api": "https://fastly.jsdelivr.net/gh/wsc7758/suoye@main/js/bundle.js",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 0,
       "changeable": 1,
       "ext": {
-        "site": "https://www.dmxq2.cc"
+        "site": "https://www.dmxq2.cc",
+        "pkg": "dmxq2"
       },
-      "timeout": 12,
+      "timeout": 10,
       "playerType": 1
     },
     {
       "key": "kankanji",
       "name": "看看记",
       "type": 3,
-      "api": "https://cdn.jsdelivr.net/gh/wsc7758/suoye@main/js/看看记.js",
+      "api": "https://fastly.jsdelivr.net/gh/wsc7758/suoye@main/js/bundle.js",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 0,
       "changeable": 1,
       "ext": {
-        "site": "https://www.kankanji.pro"
+        "site": "https://www.kankanji.pro",
+        "pkg": "kankanji"
       },
-      "timeout": 12,
+      "timeout": 10,
       "playerType": 1
     },
     {
       "key": "tvfans",
       "name": "Destiny TV",
       "type": 3,
-      "api": "https://cdn.jsdelivr.net/gh/wsc7758/suoye@main/js/DestinyTV1.js",
+      "api": "https://fastly.jsdelivr.net/gh/wsc7758/suoye@main/js/bundle.js",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1,
       "changeable": 1,
       "ext": {
-        "site": "https://www.tvfans.top"
+        "site": "https://www.tvfans.top",
+        "pkg": "tvfans"
       },
-      "timeout": 12,
+      "timeout": 10,
       "playerType": 1
     },
     {
       "key": "juchangtv",
       "name": "剧场tv",
       "type": 3,
-      "api": "https://cdn.jsdelivr.net/gh/wsc7758/suoye@main/js/剧场tv.js",
+      "api": "https://fastly.jsdelivr.net/gh/wsc7758/suoye@main/js/bundle.js",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1,
       "changeable": 1,
       "ext": {
-        "site": "https://www.juchangtv.cc"
+        "site": "https://www.juchangtv.cc",
+        "pkg": "juchangtv"
       },
-      "timeout": 15,
+      "timeout": 12,
       "playerType": 1
     },
     {
       "key": "crs84e",
       "name": "金牌影院",
       "type": 3,
-      "api": "https://cdn.jsdelivr.net/gh/wsc7758/suoye@main/js/金牌影院.js",
+      "api": "https://fastly.jsdelivr.net/gh/wsc7758/suoye@main/js/bundle.js",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1,
       "changeable": 1,
       "ext": {
-        "site": "https://crs84e.com"
+        "site": "https://crs84e.com",
+        "pkg": "crs84e"
       },
       "timeout": 10,
       "playerType": 1
@@ -195,43 +209,46 @@
       "key": "kpkuang",
       "name": "看片狂人",
       "type": 3,
-      "api": "https://cdn.jsdelivr.net/gh/wsc7758/suoye@main/js/看片狂人.js",
+      "api": "https://fastly.jsdelivr.net/gh/wsc7758/suoye@main/js/bundle.js",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 0,
       "changeable": 1,
       "ext": {
-        "site": "https://kpkuang.fun"
+        "site": "https://kpkuang.fun",
+        "pkg": "kpkuang"
       },
-      "timeout": 12,
+      "timeout": 10,
       "playerType": 1
     },
     {
-      "key": "qinghe", 
-      "name": "青禾影视", 
+      "key": "qinghe",
+      "name": "青禾影视",
       "type": 3,
-      "api": "https://cdn.jsdelivr.net/gh/wsc7758/suoye@main/js/qinghe2.js",
-      "searchable": 1, 
-      "quickSearch": 1, 
-      "filterable": 1, 
+      "api": "https://fastly.jsdelivr.net/gh/wsc7758/suoye@main/js/bundle.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
       "changeable": 1,
-      "ext": { 
-        "site": "https://qh3.movie1080.online,https://qh2.movie1080.online,https://qh1.movie1080.online" 
+      "ext": {
+        "site": "https://qh3.movie1080.online,https://qh2.movie1080.online,https://qh1.movie1080.online",
+        "pkg": "qinghe"
       },
-      "timeout": 15, 
+      "timeout": 12,
       "playerType": 1
     },
     {
       "key": "gs4x7nq4",
       "name": "爱电影",
       "type": 3,
-      "api": "https://cdn.jsdelivr.net/gh/wsc7758/suoye@main/js/爱电影.js",
+      "api": "https://fastly.jsdelivr.net/gh/wsc7758/suoye@main/js/bundle.js",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 0,
       "changeable": 1,
       "ext": {
-        "site": "https://www.gs4x7nq4.com"
+        "site": "https://www.gs4x7nq4.com",
+        "pkg": "gs4x7nq4"
       },
       "timeout": 10,
       "playerType": 1
@@ -240,88 +257,88 @@
       "key": "tuxiaobei",
       "name": "📚儿童┃兔小贝",
       "type": 3,
-      "api": "https://cdn.jsdelivr.net/gh/wsc7758/suoye@main/js/兔小贝.js",
+      "api": "https://fastly.jsdelivr.net/gh/wsc7758/suoye@main/js/bundle.js",
       "searchable": 0,
       "quickSearch": 0,
       "filterable": 0,
       "changeable": 1,
       "ext": {
-        "site": "https://www.tuxiaobei.com"
+        "site": "https://www.tuxiaobei.com",
+        "pkg": "tuxiaobei"
       },
-      "timeout": 12,
+      "timeout": 10,
       "playerType": 1
     },
     {
       "key": "bili_kids",
       "name": "📚少儿┃教育",
       "type": 3,
-      "api": "https://cdn.jsdelivr.net/gh/wsc7758/suoye@main/js/B站教育.js",
+      "api": "https://fastly.jsdelivr.net/gh/wsc7758/suoye@main/js/bundle.js",
       "searchable": 0,
       "quickSearch": 0,
       "filterable": 0,
       "changeable": 1,
       "ext": {
         "site": "https://www.bilibili.com",
-        "preset": "kids"
+        "preset": "kids",
+        "pkg": "bili_kids"
       },
-      "timeout": 15,
+      "timeout": 12,
       "playerType": 1
     },
     {
       "key": "bili_primary",
       "name": "📚小学┃课堂",
       "type": 3,
-      "api": "https://cdn.jsdelivr.net/gh/wsc7758/suoye@main/js/B站教育.js",
+      "api": "https://fastly.jsdelivr.net/gh/wsc7758/suoye@main/js/bundle.js",
       "searchable": 0,
       "quickSearch": 0,
       "filterable": 0,
       "changeable": 1,
       "ext": {
         "site": "https://www.bilibili.com",
-        "preset": "primary"
+        "preset": "primary",
+        "pkg": "bili_primary"
       },
-      "timeout": 15,
+      "timeout": 12,
       "playerType": 1
     },
     {
       "key": "bili_junior",
       "name": "📚初中┃课堂",
       "type": 3,
-      "api": "https://cdn.jsdelivr.net/gh/wsc7758/suoye@main/js/B站教育.js",
+      "api": "https://fastly.jsdelivr.net/gh/wsc7758/suoye@main/js/bundle.js",
       "searchable": 0,
       "quickSearch": 0,
       "filterable": 0,
       "changeable": 1,
       "ext": {
         "site": "https://www.bilibili.com",
-        "preset": "junior"
+        "preset": "junior",
+        "pkg": "bili_junior"
       },
-      "timeout": 15,
+      "timeout": 12,
       "playerType": 1
     },
     {
       "key": "bili_senior",
       "name": "📚高中┃课堂",
       "type": 3,
-      "api": "https://cdn.jsdelivr.net/gh/wsc7758/suoye@main/js/B站教育.js",
+      "api": "https://fastly.jsdelivr.net/gh/wsc7758/suoye@main/js/bundle.js",
       "searchable": 0,
       "quickSearch": 0,
       "filterable": 0,
       "changeable": 1,
       "ext": {
         "site": "https://www.bilibili.com",
-        "preset": "senior"
+        "preset": "senior",
+        "pkg": "bili_senior"
       },
-      "timeout": 15,
+      "timeout": 12,
       "playerType": 1
     }
   ],
   "parses": [
-    {
-      "name": "Json并发",
-      "type": 2,
-      "url": "Parallel"
-    },
     {
       "name": "解析",
       "type": 0,
@@ -348,48 +365,6 @@
       "ips": [
         "119.29.29.29",
         "182.254.116.116"
-      ]
-    },
-    {
-      "name": "Google",
-      "url": "https://dns.google/dns-query",
-      "ips": [
-        "8.8.4.4",
-        "8.8.8.8"
-      ]
-    },
-    {
-      "name": "Cloudflare",
-      "url": "https://cloudflare-dns.com/dns-query",
-      "ips": [
-        "1.1.1.1",
-        "1.0.0.1",
-        "2606:4700:4700::1111",
-        "2606:4700:4700::1001"
-      ]
-    },
-    {
-      "name": "AdGuard",
-      "url": "https://dns.adguard.com/dns-query",
-      "ips": [
-        "94.140.140.140",
-        "94.140.14.141"
-      ]
-    },
-    {
-      "name": "DNSWatch",
-      "url": "https://resolver2.dns.watch/dns-query",
-      "ips": [
-        "84.200.69.80",
-        "84.200.70.40"
-      ]
-    },
-    {
-      "name": "Quad9",
-      "url": "https://dns.quad9.net/dns-query",
-      "ips": [
-        "9.9.9.9",
-        "149.112.112.112"
       ]
     }
   ],
