@@ -23,10 +23,12 @@ var CHANNELS = [
     { id: "popular", name: "热门", path: "/rank" }
 ];
 var HOME_CACHE = null;
+var LINE_CACHE = {};
 
 function init(cfg) {
     SITE_HOST = "https://zhu3.xiguatv.xyz";
     HOME_CACHE = null;
+    LINE_CACHE = {};
     var e = cfg;
     try {
         if (typeof e === "string") e = JSON.parse(e);
@@ -47,14 +49,18 @@ function asText(resp) {
     return String(resp == null ? "" : resp);
 }
 
-function httpGet(path, headers) {
+function httpGetUrl(url, headers) {
     var h = { "User-Agent": UA, "Referer": SITE_HOST + "/" };
     if (headers) {
         for (var k in headers) if (Object.prototype.hasOwnProperty.call(headers, k)) h[k] = headers[k];
     }
-    return asText(req(SITE_HOST + path, {
+    return asText(req(url, {
         async: false, timeout: 20000, method: "GET", headers: h
     }));
+}
+
+function httpGet(path, headers) {
+    return httpGetUrl(SITE_HOST + path, headers);
 }
 
 function unescapeHtml(s) {
@@ -216,24 +222,88 @@ function detail(ids) {
     return JSON.stringify({ list: [v] });
 }
 
+function isStream(url) {
+    return /^https?:\/\//i.test(String(url || "")) && /\.(m3u8|mp4)(?:\?|$)/i.test(String(url));
+}
+
+/* iframe 模式可能是 jx 中转页（?url=真实m3u8）或内联 sources 的播放页 */
+function extractStream(url) {
+    var u = String(url || "");
+    if (!u) return "";
+    var m = /[?&]url=([^&]+)/i.exec(u);
+    if (m) {
+        var inner = "";
+        try { inner = decodeURIComponent(m[1].replace(/\+/g, " ")); } catch (ex) { inner = m[1]; }
+        if (isStream(inner)) return inner;
+    }
+    if (isStream(u)) return u;
+    if (!/^https?:\/\//i.test(u)) return "";
+    var html = httpGetUrl(u);
+    var sm = /"sources"\s*:\s*(\[[\s\S]*?\])/.exec(html);
+    if (sm) {
+        try {
+            var arr = JSON.parse(sm[1]), i, su;
+            for (i = 0; i < arr.length; i++) {
+                su = String(arr[i] && arr[i].url || "");
+                if (isStream(su)) return su;
+            }
+        } catch (ex) {}
+    }
+    var rm = /https?:\\?\/\\?\/[^"'\s<>]+?\.m3u8(?:\?[^"'\s<>]*)?/i.exec(html);
+    if (rm) return rm[0].replace(/\\\//g, "/");
+    return "";
+}
+
+function getWorkLines(vid) {
+    if (LINE_CACHE[vid]) return LINE_CACHE[vid];
+    var html = httpGet("/work/" + vid), lines = [], sm;
+    var ore = /<option value="(\d+)"[^>]*>([^<]*)<\/option>/gi;
+    while ((sm = ore.exec(html)) !== null) {
+        if (lines.indexOf(sm[1]) < 0) lines.push(sm[1]);
+    }
+    if (!lines.length) {
+        var gre = /class="episode-grid"[^>]*data-line="(\d+)"/gi;
+        while ((sm = gre.exec(html)) !== null) {
+            if (lines.indexOf(sm[1]) < 0) lines.push(sm[1]);
+        }
+    }
+    LINE_CACHE[vid] = lines;
+    return lines;
+}
+
+function tryLine(vid, line, ep) {
+    var text = httpGet("/xg-play/" + vid + "/" + line + "/" + ep, { "X-Xigua-Work": vid });
+    var d = null;
+    try { d = JSON.parse(text); } catch (ex) { return { url: "", mode: "err", msg: "播放接口无响应" }; }
+    if (!d || !d.mode) return { url: "", mode: "err", msg: "播放接口无响应" };
+    if (d.mode === "hls" || d.mode === "video" || d.mode === "iframe") {
+        var stream = extractStream(d.url);
+        if (stream) return { url: stream, mode: d.mode, msg: "" };
+    }
+    if (d.mode === "verify") return { url: "", mode: "verify", msg: "上游要求人机验证" };
+    if (d.mode === "limited") return { url: "", mode: "limited", msg: "上游请求频繁，请稍后重试" };
+    return { url: "", mode: d.mode, msg: "该线路不可用" };
+}
+
 function play(flag, id, flags) {
     var parts = String(id || "").split("|");
     var vid = parts[0] || "", line = parts[1] || "", ep = parts[2] || "1";
     if (!/^\d+$/.test(vid)) return JSON.stringify({ parse: 0, url: "", msg: "无效播放标识" });
-    var path = "/xg-play/" + vid + "/" + line + "/" + ep;
-    var text = httpGet(path, { "X-Xigua-Work": vid });
-    var d = null;
-    try { d = JSON.parse(text); } catch (ex) {}
-    if (!d) return JSON.stringify({ parse: 0, url: "", msg: "播放接口无响应" });
-    if (d.mode === "hls" || d.mode === "video") {
-        return JSON.stringify({ parse: 0, url: String(d.url || ""), header: { "User-Agent": UA } });
+    var r = tryLine(vid, line, ep);
+    if (r.url) return JSON.stringify({ parse: 0, url: r.url, header: { "User-Agent": UA } });
+    if (r.mode === "verify") return JSON.stringify({ parse: 0, url: "", msg: "上游要求人机验证，TVBox 无法通过" });
+    if (r.mode === "limited") return JSON.stringify({ parse: 0, url: "", msg: "上游请求频繁，请稍后重试" });
+    /* 平台外链线路（爱奇艺/芒果TV等）不可用时，自动回退同片其它线路 */
+    var lines = getWorkLines(vid), tried = {}, i;
+    tried[line] = 1;
+    for (i = 0; i < lines.length; i++) {
+        if (tried[lines[i]]) continue;
+        tried[lines[i]] = 1;
+        r = tryLine(vid, lines[i], ep);
+        if (r.url) return JSON.stringify({ parse: 0, url: r.url, header: { "User-Agent": UA } });
+        if (r.mode === "limited") return JSON.stringify({ parse: 0, url: "", msg: "上游请求频繁，请稍后重试" });
     }
-    if (d.mode === "verify") return JSON.stringify({ parse: 0, url: "", msg: "上游要求人机验证，TVBox 无法通过" });
-    if (d.mode === "limited") return JSON.stringify({ parse: 0, url: "", msg: "上游请求频繁，请稍后重试" });
-    if (d.mode === "external" || d.mode === "unavailable") {
-        return JSON.stringify({ parse: 0, url: "", msg: "上游已改为外链播放，暂无可用直链" });
-    }
-    return JSON.stringify({ parse: 0, url: "", msg: "上游播放模式不支持: " + (d.mode || "unknown") });
+    return JSON.stringify({ parse: 0, url: "", msg: "该片所有线路均无可用直链" });
 }
 
 function search(keyword, quick, pg) {
