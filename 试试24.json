@@ -124,7 +124,7 @@
       "key": "xiguatv", 
       "name": "西瓜TV", 
       "type": 3,
-      "api": "https://cdn.jsdelivr.net/gh/wsc7758/suoye@main/js/xiguatv.js",
+      "api": "https://cdn.jsdelivr.net/gh/wsc7758/suoye@main/js/xiguatv1.js",
       "searchable": 1, 
       "quickSearch": 1, 
       "filterable": 1, 
